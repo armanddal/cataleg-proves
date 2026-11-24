@@ -46,7 +46,7 @@ figure img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; objec
 .et-fotoic { display: flex; gap: .05cm; align-items: center }
 .et-ico-f { height: .5cm }
 .et .c { background: var(--beix-etiqueta); padding: 0 .1cm }
-.et .fletxa { color: #cc0000; font-style: normal; font-size: 10pt }
+.et .fletxa { color: #cc0000; font-style: normal; font-size: 10pt; display: inline-flex; align-items: flex-end; margin-right: -.06cm; vertical-align: -.04cm }   /* fletxa vermella gruixuda enganxada al codi, com a l'original (Sergi 20/11) */
 .et-ico { height: .5cm }
 .nota-caixa { align-self: flex-end; margin: .1cm .8cm .2cm; border: 1px solid #000; display: flex; align-items: center; gap: .2cm; padding: .15cm; font-size: 9pt; flex: none }
 .nota-caixa img { height: 1.8cm }
@@ -214,7 +214,7 @@ th.ban .l-es { font: bold 8pt Arial, sans-serif } th.ban .l-x { font: bold 6.5pt
 .le.llarg .le-t .ml-s .l-es { font-size: 9pt } .le.llarg .le-t .ml-s .l-x { font-size: 6.2pt } .le.llarg .le-t .ml-s .lt { font-size: 5pt }
 .tau td.nw, .tau td.cod { white-space: nowrap }
 
-.titol-pag { flex: none; text-align: center; font: bold 17pt Arial, Helvetica, sans-serif; color: #111; padding: .25cm 1cm 0 4cm }
+.titol-pag { flex: none; text-align: center; font: 900 20pt Arial, Helvetica, sans-serif; letter-spacing: .04em; color: #000; padding: .25cm 1cm 0 4cm }   /* «HASTA FIN DE EXISTENCIAS»: més gran i ample, com a l'original */
 
 /* info FLUIDA (activada per AJUST_JS quan el text no hi cap amb el disseny absolut del .pub): fotos en fila a dalt, text en 2 columnes a sota */
 .page.fluid .fl-body { position: absolute; left: 1.2cm; right: 1.2cm; top: 2.9cm }

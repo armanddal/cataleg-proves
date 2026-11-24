@@ -10,19 +10,21 @@
 # de les portades generades no són com les originals (cosa «genèrica de les portades») -> totes les portades són l'original (cataleg_original_web.pdf).
 1:
   portada: {font: g1-portada.pdf, sencera: true, segell: true}
-  '3:1': {font: g1-p4.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '4:1': {font: g1-p6.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '5:1': {font: g1-p8.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '5:2': {font: g1-p9.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '6:1': {font: g1-p13.pdf, rects: [[3.6, 0, 21, 1.98], [3.4, 20.7, 17.2, 27.95]]}
-  '6:2': {font: g1-p14.pdf, rects: [[3.6, 0, 21, 1.98], [0, 20.9, 21, 28.25]]}
-  '7:1': {font: g1-p16.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '7:2': {font: g1-p17.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '8:1': {font: g1-p24.pdf, rects: [[3.6, 0, 21, 1.98], [0, 22.35, 21, 28.25], [0, 28.25, 9.6, 28.6], [11.4, 28.25, 21, 28.6]]}
-  '9:1': {font: g1-p27.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '10:1': {font: g1-p29.pdf, rects: [[3.6, 0, 21, 1.98]]}
-  '10:2': {font: g1-p30.pdf, rects: [[3.6, 0, 21, 1.98], [0, 23.73, 21, 27.95]]}
-  '11:1': {font: g1-p35.pdf, rects: [[3.6, 0, 21, 1.98]]}
+  '3:1': {font: g1-p4.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '4:1': {font: g1-p6.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '5:1': {font: g1-p8.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '5:2': {font: g1-p9.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '6:1': {font: g1-p13.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [3.4, 20.7, 17.2, 27.95]]}
+  '6:2': {font: g1-p14.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 20.9, 21, 28.25]]}
+  '7:1': {font: g1-p16.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '7:2': {font: g1-p17.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '8:1': {font: g1-p24.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 22.35, 21, 28.25], [0, 28.25, 9.6, 28.6], [11.4, 28.25, 21, 28.6]]}
+  # Sergi 20/11 (vídeo p.25-28): barbacoes sense peto amb les fotos alternades com a l'original (pàgina de producte -> clau pel títol)
+  'titol:BARBACOAS A GAS SIN PETO': {font: g1-p25.pdf, rects: [[3.6, 2.3, 21, 24.0], [0, 2.56, 3.6, 24.0]]}
+  '9:1': {font: g1-p27.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '10:1': {font: g1-p29.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
+  '10:2': {font: g1-p30.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 23.73, 21, 27.95]]}
+  '11:1': {font: g1-p35.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
   # Sergi 20/11: p.38-39 senceres de l'original (menys el peu): fotos ①-⑥, títol FR «CRÊPIÈRES» i números ben posats
   '12:1': {font: g1-p38.pdf, rects: [[0, 0, 21, 28.45]]}
   '12:2': {font: g1-p39.pdf, rects: [[0, 0, 21, 28.45]]}

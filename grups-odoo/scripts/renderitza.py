@@ -788,7 +788,7 @@ def etiqueta_foto(f):
         if k == 1 and mes: h += mes
         ic = ''.join(img(a, 'et-ico') for a in c.get('icones_etiqueta', []) or [])
         tx = f'<em>{E(c["text_etiqueta"])}</em>' if c.get('text_etiqueta') else ''
-        h += f'<span class="cx"><span class="cl"><i class="fletxa">&#9650;</i><span class="c">{codi_html(c["codi"])}</span>{ic}</span>{tx}</span>'
+        h += f'<span class="cx"><span class="cl"><i class="fletxa"><svg viewBox="0 0 10 14" width=".26cm" height=".36cm"><path d="M5 0L10 5.2H6.9V14H3.1V5.2H0Z" fill="#cc0000"/></svg></i><span class="c">{codi_html(c["codi"])}</span>{ic}</span>{tx}</span>'
     return f'<div class="et">{h}</div>'
 
 
@@ -1611,6 +1611,11 @@ def aplica_pegats(ctx, pdf):
             i = next((j for j, q in enumerate(ctx.pagines) if any(x.get('rol') == 'segell_data' for x in q.get('imatges', []) or [])), None)
             if i is None:
                 ctx.avisos.append('pegat portada: el grup no té portada amb segell de data; no es fa servir'); continue
+        elif str(k).startswith('titol:'):     # pàgina de producte (sense registre de pàgina d'Odoo): pel títol ES de la capçalera, la 1a que hi coincideixi
+            t_ = U.net(str(k)[6:]).upper()
+            i = next((j for j, q in enumerate(ctx.pagines) if U.net(((q.get('capcalera') or {}).get('titol') or {}).get('es') or '').upper() == t_), None)
+            if i is None:
+                ctx.avisos.append(f'pegat {k}: cap pàgina amb aquest títol; no es fa servir'); continue
         elif str(k) not in clau_de:
             ctx.avisos.append(f'pegat {k}: aquesta pàgina d\'Odoo ja no és al catàleg; no es fa servir'); continue
         else: i = clau_de.index(str(k))
