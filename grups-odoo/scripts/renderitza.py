@@ -1643,6 +1643,8 @@ def aplica_pegats(ctx, pdf):
             r = fitz.Rect(x0 * CM, y0 * CM, x1 * CM, y1 * CM)
             pg.draw_rect(r, color=None, fill=(1, 1, 1), overlay=True)
             pg.show_pdf_page(r, src, 0, clip=r)
+        for x0, y0, x1, y1 in pg_cfg.get('blancs') or []:      # tapa en blanc un tros que l'original porta i no ha de sortir (p. ex. la seva caixeta de sèrie)
+            pg.draw_rect(fitz.Rect(x0 * CM, y0 * CM, x1 * CM, y1 * CM), color=None, fill=(1, 1, 1), overlay=True)
         src.close(); fets.append(i + 1)
     if not fets: doc.close(); return
     tmp = pdf + '.peg.pdf'; doc.save(tmp, garbage=3, deflate=True); doc.close(); os.replace(tmp, pdf)
