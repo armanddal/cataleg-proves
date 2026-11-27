@@ -270,3 +270,6 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 .ser-mig:has(> .mat.buit) { align-self: center; margin: .2cm .2cm .1cm .2cm; padding-top: .2cm; border-top: 3px double #555 }
 .ser-mig > .mat.buit { flex: 0 0 0; min-width: 0; padding: 0 }
 .ser-mig:has(> .mat.buit) > .ser { margin-left: auto }
+/* Sergi 27/11: la caixeta de sèrie només de text («BAR23», «450 BAR») sortia gruixuda a les pàgines de producte i fina a les d'informació:
+   sempre com a l'original, una pestanya sota la franja vermella (0,51-3,51 cm × 1,78-2,51 cm) amb lletra normal */
+.chip:not(:has(img)) { left: .51cm; top: 1.78cm; width: 3cm; height: .73cm; padding: 0; display: flex; align-items: center; justify-content: center; font: 11pt 'Helvetica Neue', Arial, sans-serif; letter-spacing: .02em }

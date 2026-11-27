@@ -469,7 +469,20 @@ def th_text(ctx, c, nom=None):
 def taula_html(ctx, t, inline=False):
     cols = t['columnes']
     tot = sum(c['ample_cm'] for c in cols) or 1
-    h = f'<table class="tau{" hct" if OPC["capcalera"] == "text" else ""}"><colgroup>' + ''.join(f'<col style="width:{c["ample_cm"] / tot * 100:.2f}%">' for c in cols) + '</colgroup>'
+    # Sergi 27/11: una columna on un valor curt no hi cap («4 Kw 230/1V») s'eixampla amb l'espai que sobra a les altres, com a l'original
+    W = 19.3; amp = [c['ample_cm'] / tot * W for c in cols]
+    cal = []
+    for c in cols:
+        cl = c['clau']; vs = [f['cel_les'].get(cl) for f in t['files']]
+        cal.append(max([len(v) * .19 + .3 for v in vs if isinstance(v, str) and 0 < len(v) <= 18] or [0]))
+    falta = sum(max(0, n - a) for n, a in zip(cal, amp))
+    sobra = [max(0, a - max(n, 1.3)) if n <= a else 0 for n, a in zip(cal, amp)]
+    if falta > 0 and sum(sobra) > 0:
+        k = min(1, sum(sobra) and falta / sum(sobra))
+        amp = [(n if n > a else a - s_ * k) if n > a else a - s_ * k for n, a, s_ in zip(cal, amp, sobra)]
+        tf = sum(amp); amp = [a * W / tf for a in amp]
+    for c, a in zip(cols, amp): c['_amp'] = a
+    h = f'<table class="tau{" hct" if OPC["capcalera"] == "text" else ""}"><colgroup>' + ''.join(f'<col style="width:{a / W * 100:.2f}%">' for a in amp) + '</colgroup>'
     h += '<thead>'
     if t.get('banner'):
         h += f'<tr><th class="ban" colspan="{len(cols)}">{lang_lines(t["banner"], "ml-tit")}</th></tr>'
@@ -517,8 +530,12 @@ def taula_html(ctx, t, inline=False):
                 iv = ctx.d['plantilla'].get('icones_valor_energia', {})
                 h += '<td class="ico">' + ''.join(img(iv[x], 'cel-ico') for x in str(v).split('+') if x in iv) + '</td>'
             else:
-                nw = ' class="nw"' if isinstance(v, str) and 0 < len(v) <= 12 else ''      # valors curts («2 x 3,6»): no es parteixen si la taula s'estreny
-                h += f'<td{nw}>{cella_valor(v, inline)}</td>'
+                nw = ' class="nw"' if isinstance(v, str) and 0 < len(v) <= 18 else ''      # valors curts («2 x 3,6», «4,4 Kw 230/1V»): en una línia, com a l'original
+                st = ''
+                if nw:      # Sergi 27/11: «4 Kw 230/1V» sortia de la cel·la i «4,4 Kw 230/1V» es partia: si no hi cap, lletra més petita
+                    cal_ = len(v) * .19 + .25; hi = c.get('_amp', c['ample_cm'] / tot * 19.3)
+                    if cal_ > hi: st = f' style="font-size:{max(7.0, 10 * hi / cal_):.1f}pt"'
+                h += f'<td{nw}{st}>{cella_valor(v, inline)}</td>'
         h += '</tr>'
     return h + '</tbody></table>'
 
