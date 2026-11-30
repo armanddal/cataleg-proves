@@ -10,11 +10,13 @@
   python3 scripts/renderitza.py --grup 3 --idioma en     # noms de columna a les capçaleres en anglès (es|en|fr)
   python3 scripts/renderitza.py --grup 3 --data 2026/10  # força la data d'edició (defecte: mes de l'última modificació de les dades del grup a Odoo)
 """
-import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, types
+from urllib.parse import unquote
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import yaml
 import grup_util as U
+from caracteristiques import empremta
 
 def _chrome():
     if os.environ.get('CHROME_BIN'):
@@ -354,17 +356,41 @@ def peu(ctx, p, num_pag):
             f'<span class="num">{num_pag}</span>{enll}</div>')
 
 
+_LOGO_NEGRE = {}
+
+
+def _logo_negre(src):
+    """Logo de sèrie extret del .pub en negre sobre transparent (SERIE MASTER): a la tarifa surt en blanc sobre la franja (Sergi 30/11)."""
+    if not src: return False
+    if src not in _LOGO_NEGRE:
+        from PIL import Image
+        _LOGO_NEGRE[src] = False
+        f = os.path.join(ROOT, src)
+        if os.path.exists(f):
+            im = Image.open(f)
+            if 'A' in im.getbands() or 'transparency' in im.info:
+                im = im.convert('RGBA'); im.thumbnail((200, 200))
+                px = list(im.getdata()); opacs = [sum(q[:3]) / 3 for q in px if q[3] > 200]
+                _LOGO_NEGRE[src] = bool(opacs) and len(opacs) < .95 * len(px) and sum(opacs) / len(opacs) < 60
+    return _LOGO_NEGRE[src]
+
+
 def capcalera(ctx, p):
     c = p.get('capcalera', {})
     chip = ''
     if c.get('serie'):
-        chip = f'<div class="chip">{img(c.get("logo_serie"))}<div>{E(c["serie"])}</div></div>'
+        cls = ' '.join(x for x in ('blanc' if _logo_negre(c.get('logo_serie')) else '', 'marc' if re.search(r'logo-serie-\d', str(c.get('logo_serie'))) else '') if x)
+        chip = f'<div class="chip">{img(c.get("logo_serie"), cls)}<div>{E(c["serie"])}</div></div>'
     tit = U.trio_titol(c.get('titol', {})) if c.get('titol') else {}
     if c.get('titol') and not c['titol'].get('en') and tit['en'] == tit['es']: tit.pop('en')       # sense traducció (no es repeteix l'ES)
     if c.get('titol') and not c['titol'].get('fr') and tit['fr'] == tit['es']: tit.pop('fr')
     h = '<div class="cap">' + chip + '<div class="cap-tit">'
     if tit.get('es'): h += f'<div class="t-es">{E(U.repara_faltes_es(tit["es"]))}</div>'
-    de = titol_de(tit) if tit.get('es') else None
+    de = titol_de(tit) if tit.get('es') or tit.get('en') else None
+    if not tit.get('es') and tit.get('en') and not de: ctx.avisos.append(f'capçalera sense DE (només E/F): EN «{tit["en"]}»')
+    if tit.get('es'):      # comprovació (Sergi 30/11: EN+FR+DE a tots els títols; el mínim és EN+FR i mai se'n perd un en silenci)
+        falten = [x for x, v in (('EN', tit.get('en')), ('FR', tit.get('fr')), ('DE', de)) if not v]
+        if falten: ctx.avisos.append(f'capçalera sense {"/".join(falten)}: «{tit["es"]}»' + (f' | EN «{tit["en"]}»' if tit.get('en') else ''))
     if de and tit.get('en') and tit.get('fr'):
         tit['de'] = de
         h = h.replace('<div class="cap-tit">', '<div class="cap-tit amb-de">')
@@ -395,6 +421,249 @@ def titol_de(tit):
     return None
 
 
+# ----------------------------------------------------------------------------- títol de pàgina que ve com a text del cos
+# Al .pub, moltes pàgines d'informació porten el títol en un requadre damunt la franja (no al camp de títol): la pàgina generada i les
+# diapositives que se'n van fer el pintaven com a text de cos (negre o del color de la franja, trepitjant el requadre de sèrie).
+# Regla: tot text dins la franja és el títol de la capçalera i el pinta el generador (blanc, E/F/D, dins la franja, a la dreta de la sèrie).
+FRANJA_PT = 56.7                      # alçada de la franja de capçalera (2 cm)
+XIP_X = 101                           # punts: vora dreta del requadre de sèrie (0,5-3,5 cm)
+_MARCADOR = r'(?<!\S)[EF](?=\s)'      # lletra d'idioma solta (al .pub, un requadret)
+_BROSSA = r'[□•①-⑳]'      # □, vinyetes i ①②: són els requadrets d'idioma mal convertits
+
+
+def _alfanum(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFKD', t.lower()) if c.isalnum())
+
+
+def _net_titol(t):
+    return re.sub(r'\s+', ' ', re.sub(_MARCADOR, ' ', re.sub(_BROSSA, ' ', t))).strip()
+
+
+def _es_titol(t):
+    ll = [c for c in re.sub(r'\b(?:mm|cm|x|mod|cod)\b', '', t) if c.isalpha()]
+    return bool(ll) and sum(c.islower() for c in ll) < .2 * len(ll)
+
+
+def _idioma_titol(t, defecte):
+    w = set(re.findall(r'[a-zàâçéèêëîïôûùüœñáíóú]+', t.lower()))
+    punts = {l: len(w & set(v.split())) for l, v in (('es', 'y con para del los las'), ('en', 'and with for the of'), ('fr', 'et pour avec des du les à sur aux'))}
+    l = max(punts, key=punts.get)
+    return l if punts[l] else defecte
+
+
+def _segments(cos_html):
+    # trossos del cos d'Odoo (paràgrafs, □, E/F) amb la marca d'idioma que els precedeix
+    segs = []
+    for bloc in re.split(r'</(?:p|h\d|li)>|<br\s*/?>', cos_html or ''):
+        bloc = html.unescape(re.sub(r'<[^>]+>', '', bloc))
+        marca = None
+        for tros in re.split(r'(□|' + _MARCADOR + r')', bloc):
+            if tros in ('E', 'F', '□'): marca = {'E': 'en', 'F': 'fr'}.get(tros); continue
+            if _alfanum(tros): segs.append((_net_titol(tros), marca))
+    return segs
+
+
+def titol_del_cos(cos_html):
+    # Títol trilingüe amb què comença el cos d'Odoo (tres línies en majúscules: ES, EN, FR), o {} si no comença així.
+    s = _segments(cos_html)[:3]
+    if len(s) < 3 or not all(_es_titol(t) for t, _ in s): return {}
+    altres = [m or _idioma_titol(t, l) for (t, m), l in zip(s[1:], ('en', 'fr'))]
+    if 'es' in altres or not any(m or _idioma_titol(t, '') for t, m in s[1:]): return {}
+    return {l: t for l, (t, _) in zip(('es', 'en', 'fr'), s)}
+
+
+def parteix_titol(text, cos_html=''):
+    # text de la franja -> ({es, en, fr}, resta). Els talls entre idiomes surten del cos d'Odoo (paràgrafs, □, E/F); si el text
+    # no hi coincideix (diapositiva editada) va tot al primer idioma detectat. «resta» = text de cos que s'ha colat a la franja.
+    net = _net_titol(text)
+    cap = _alfanum(net)
+    segs, pos = _segments(cos_html), 0
+    presos = []
+    for s, marca in segs:
+        a = _alfanum(s)
+        if not (cap.startswith(a, pos) and _es_titol(s)): break
+        presos.append((pos, pos + len(a), marca)); pos += len(a)
+
+    def talla(a, b):      # tros de «net» entre els caràcters alfanumèrics a i b
+        n, ini, fi = 0, None, len(net)
+        for i, c in enumerate(net):
+            k = len(_alfanum(c))
+            if k and n >= a and ini is None: ini = i
+            if k and n >= b: fi = i; break
+            n += k
+        return '' if ini is None else net[ini:fi].strip(' /-')
+    parts = [(talla(a, b), marca) for a, b, marca in presos]
+    resta = talla(pos, 10 ** 6) if pos < len(cap) else ''
+    # el que sobra en majúscules és continuació del títol, tret que sigui un altre bloc del cos (un encapçalament: és cos)
+    altre_bloc = presos and any(cap.startswith(_alfanum(s), pos) for s, _ in segs[len(presos) + 1:] if len(_alfanum(s)) > 8)
+    if resta and _es_titol(resta) and not altre_bloc: parts.append((resta, None)); resta = ''
+    if not parts:
+        if not _es_titol(net): return {}, net
+        parts = [(net, None)]
+    tit = {}
+    for i, (t, marca) in enumerate(parts):
+        l = marca or (('es', 'en', 'fr')[i] if len(parts) == 3 else _idioma_titol(t, ('es', 'en', 'fr')[min(i, 2)]))
+        tit[l] = (tit[l] + ' ' + t) if l in tit else t
+    return tit, resta
+
+
+def titol_franja(ctx, tit, xip, n, sense_es=False):
+    # HTML del títol dins la franja. La mida de lletra s'ajusta (AJUST_TITOL_JS) fins que hi cap.
+    if not tit: return ''
+    tit = dict(tit)
+    if tit.get('es'): tit['es'] = U.repara_faltes_es(tit['es'])
+    if tit.get('fr'):      # la D va a la mateixa pàgina que la F (com a la resta del catàleg)
+        de = titol_de({'es': tit.get('es'), 'en': tit.get('en') or tit['fr']})
+        if de: tit['de'] = de
+        else: ctx.avisos.append(f'p{n}: capçalera sense alemany: «{tit.get("es") or tit.get("en") or tit["fr"]}»')
+    if sense_es: tit.pop('es', None)      # pàgina que només porta E i F (la dreta d'una doble pàgina)
+    h = ''
+    if tit.get('es'): h += f'<div class="ce-es{" amb" if len(tit) > 1 else ""}">{E(tit["es"])}</div>'
+    for l in ('en', 'fr', 'de'):
+        if tit.get(l): h += f'<div class="{"ce-x" if tit.get("es") else "ce-g"}"><span class="lt lt-w">{l[0].upper()}</span>{E(tit[l])}</div>'
+    esq = 3.9 if xip else 1.0
+    return f'<div class="cap-ext" style="left:{esq}cm;width:{20.5 - esq}cm"><div>{h}</div></div>'
+
+
+AJUST_TITOL_JS = ('<script>document.querySelectorAll(".cap-ext").forEach(function(c){var d=c.firstElementChild,k=1;'
+                  'while((d.offsetHeight>c.clientHeight-5||d.scrollWidth>d.clientWidth+1)&&k>.4){k-=.02;d.style.fontSize=k+"em";}});</script>')
+
+
+def _lum(c):
+    r, g, b = (v / 255 / 12.92 if v <= 10 else ((v / 255 + .055) / 1.055) ** 2.4 for v in c)
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def _contrast(a, b):
+    x, y = sorted((_lum(a), _lum(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+def _franja_pdf(pg):
+    # (és fosca la franja?, línies horitzontals que comencen dins la franja o s'hi encadenen, funció color de fons d'un requadre)
+    import collections
+    import fitz
+    pm = pg.get_pixmap(matrix=fitz.Matrix(2, 2), clip=fitz.Rect(0, 0, pg.rect.width, 110), colorspace=fitz.csRGB, alpha=False)
+    fosca = _lum(pm.pixel(pm.width - 8, 10)) < .3 and _lum(pm.pixel(pm.width - 8, 100)) < .3
+    linies = []
+    for b in pg.get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            if abs(l['dir'][1]) > .1 or l['bbox'][1] > 100: continue      # lletres girades (franja lateral de sèrie) no
+            linies += [s for s in l['spans'] if s['text'].strip()]
+
+    def fons(r):
+        c = collections.Counter(pm.pixel(x, y) for x in range(max(0, int(r[0] * 2)), min(pm.width, int(r[2] * 2) + 1))
+                                for y in range(max(0, int(r[1] * 2)), min(pm.height, int(r[3] * 2) + 1)))
+        return c.most_common(1)[0][0] if c else (255, 255, 255)
+    return fosca, linies, fons
+
+
+def _color(s): return (s['color'] >> 16 & 255, s['color'] >> 8 & 255, s['color'] & 255)
+
+
+def _files_franja(spans):
+    # files de text de la capçalera (sense el requadre de sèrie): les que comencen dins la franja i les que hi van encadenades
+    files = []
+    # a l'esquerra del requadre de sèrie només hi ha el text blanc del requadre; si és fosc, és continuació del títol (línies curtes
+    # com «DE VERRE», vinyetes), tret de les lletres E/F soltes que obren el cos just sota la franja
+    def es_titol(s):
+        return s['bbox'][2] > XIP_X or (_lum(_color(s)) < .5 and (s['bbox'][1] < FRANJA_PT - 3 or sum(c.isalpha() for c in s['text']) >= 2))
+    for s in sorted((s for s in spans if es_titol(s)), key=lambda s: (s['bbox'][1], s['bbox'][0])):
+        y0, y1 = s['bbox'][1], s['bbox'][3]
+        if files and abs(y0 - files[-1]['y0']) < 4: files[-1]['spans'].append(s); files[-1]['y1'] = max(files[-1]['y1'], y1)
+        elif y0 < FRANJA_PT - 3 or (files and y0 - files[-1]['y1'] <= 4): files.append({'y0': y0, 'y1': y1, 'spans': [s]})
+        else: break
+    for f in files: f['spans'].sort(key=lambda s: s['bbox'][0])
+    return files
+
+
+def refes_capcalera(ctx, q, src, num, dst, n_pag, cos_val):
+    # Pàgina d'un PDF extern (diapositiva) amb text de capçalera que no és blanc: es treu del PDF i es torna a pintar com a títol.
+    # Franja sense cap text: s'hi posa el títol amb què comença el cos d'Odoo, si n'hi ha i el registre és d'una sola doble pàgina
+    # (cos_val): en un registre llarg (botellers, G11) les pàgines següents són d'altres temes.
+    # Torna el HTML que va al damunt (i escriu «dst»), o None si la capçalera ja està bé.
+    import fitz
+    d = fitz.open(src); n = int(num) - 1; pg = d[n]
+    fosca, spans, fons = _franja_pdf(pg)
+    files = _files_franja(spans) if fosca else []
+    franja = fons((pg.rect.width - 20, 2, pg.rect.width - 2, 50)) if fosca else None
+    xip = bool((q.get('capcalera') or {}).get('serie'))
+    if fosca and not files and cos_val and q['tipus'] not in ('portada_grup', 'contraportada', 'index'):
+        tit = titol_del_cos(q.get('_cos'))
+        if tit:
+            d.save(dst, garbage=3, deflate=True); d.close()
+            idiomes = {c['idioma'] for c in q.get('columnes', [])}
+            return titol_franja(ctx, tit, xip, n_pag, sense_es=bool(idiomes) and 'es' not in idiomes)
+    if not any(_contrast(_color(s), franja) < 4.5 for f in files for s in f['spans'] if re.search(r'\w', s['text'])):
+        d.close(); return None
+    treure = [s for f in files for s in f['spans']]
+    text = ' '.join(''.join(s['text'] for s in f['spans']).strip() for f in files)
+    tit, resta = parteix_titol(text, q.get('_cos'))
+    # el requadre de sèrie (text blanc) pot solapar-se amb el títol: s'esborra per una tira fina de cada tros que no el toqui
+    queden = [fitz.Rect(s['bbox']) for s in spans if s not in treure]
+    for s in treure:
+        r = fitz.Rect(s['bbox'])
+        for fr in (.5, .85, .15, .95, .05):
+            y = r.y0 + r.height * fr
+            tira = fitz.Rect(r.x0 + .3, y - .2, r.x1 - .3, y + .2)
+            if not any(tira.intersects(k) for k in queden): break
+        else: ctx.avisos.append(f'capçalera: no es pot treure «{s["text"][:30]}» sense tocar el requadre de sèrie')
+        pg.add_redact_annot(tira, fill=False)
+    pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+    over = titol_franja(ctx, tit, xip, n_pag)
+    if not resta:
+        d.save(dst, garbage=3, deflate=True, incremental=False); d.close()
+        return over
+    # text de cos colat a la franja: passa sota la franja i el cos de la diapositiva baixa (comprimit) per fer-li lloc
+    cos_y = min([s['bbox'][1] for s in spans if s not in treure and s['bbox'][1] > FRANJA_PT]
+                + [i['bbox'][1] for i in pg.get_image_info() if i['bbox'][1] > FRANJA_PT] or [FRANJA_PT + 14]) - 3
+    mida = max(s['size'] for s in treure)
+    m = re.match(r'((?:[^a-z\s]+\s+)+)(?=\S*[a-z])', resta)
+    cap_, cos_ = (m.group(1).strip(), resta[m.end():]) if m else ('', resta)
+    amp = pg.rect.width - 50
+    nl = int(len(cos_) * mida * .5 // amp) + 1
+    alt = 8 + (nl + bool(cap_)) * mida * 1.45 + 4
+    out = fitz.open(); W, H = pg.rect.width, pg.rect.height
+    d.save(dst + '.net', garbage=3, deflate=True); d.close()
+    net = fitz.open(dst + '.net')
+    fi = fi_contingut(net[n], False)
+    p2 = out.new_page(width=W, height=H)
+    p2.show_pdf_page(fitz.Rect(0, 0, W, FRANJA_PT), net, n, clip=fitz.Rect(0, 0, W, FRANJA_PT))
+    p2.show_pdf_page(fitz.Rect(0, FRANJA_PT + alt, W, min(PEU_LIM, fi + FRANJA_PT + alt - cos_y)), net, n,
+                     clip=fitz.Rect(0, cos_y, W, fi), keep_proportion=False)
+    out.save(dst, garbage=3, deflate=True); out.close(); net.close(); os.remove(dst + '.net')
+    over += (f'<div style="position:absolute;left:25pt;top:{FRANJA_PT + 8}pt;width:{amp}pt;font:{mida}pt/1.4 Arial,sans-serif;color:#000;text-align:justify">'
+             + (f'<div style="font-weight:bold;color:var(--titol,var(--vermell-titols))">{E(cap_)}</div>' if cap_ else '')
+             + f'<div>• {E(cos_)}</div></div>')
+    return over
+
+
+def comprova_capcaleres(ctx, pdf):
+    # Comprovació del PDF acabat: tot text de la franja de capçalera ha de contrastar (>= 4,5), quedar dins la franja i no trepitjar
+    # el requadre de sèrie; una franja de pàgina interior sense cap títol també s'avisa.
+    import fitz
+    doc = fitz.open(pdf)
+    for i, pg in enumerate(doc):
+        fosca, spans, fons = _franja_pdf(pg)
+        if not fosca or i >= len(ctx.pagines): continue
+        q = ctx.pagines[i]
+        if q['tipus'] in ('portada_grup', 'contraportada', 'index'): continue
+        xip = bool((q.get('capcalera') or {}).get('serie'))
+        files = _files_franja(spans)
+        if not files: ctx.avisos.append(f'p{i + 1}: CAPÇALERA BUIDA'); continue
+        franja = fons((pg.rect.width - 20, 2, pg.rect.width - 2, 50))
+        mals = {}
+        for s in (s for f in files for s in f['spans']):
+            if not re.search(r'\w', s['text']) or s['size'] < 4: continue
+            r = s['bbox']
+            if _contrast(_color(s), fons(r)) < 4.5 and _contrast(_color(s), franja) < 4.5: mals.setdefault('CONTRAST', s['text'])
+            if r[3] > FRANJA_PT + 2.5 or r[2] > pg.rect.width + 1: mals.setdefault('FORA DE LA FRANJA', s['text'])
+            if xip and r[0] < XIP_X - 3: mals.setdefault('TREPITJA LA SÈRIE', s['text'])
+        ctx.avisos += [f'p{i + 1}: CAPÇALERA {k}: «{v.strip()[:60]}»' for k, v in mals.items()]
+    doc.close()
+
+
 # ----------------------------------------------------------------------------- taules
 def lang_inline(d, cls='ml-i'):
     """ES + [E] EN + [F] FR en línia (com les taules d'accessoris del .pub)."""
@@ -408,10 +677,16 @@ def lang_inline(d, cls='ml-i'):
 TIC_CREU = True     # retoc 3: els «ü»/«û» (caràcters de Wingdings que arriben d'Odoo) es pinten com a tic negre (Sergi 20/11) / creu vermella; False = es veu el caràcter cru
 
 
+def amb_alemany(tx):
+    """Text curt de taula d'accessoris amb ES i EN/FR: s'hi afegeix la D si és a dades/titols-de.yaml (Sergi 30/11)."""
+    if (tx.get('en') or tx.get('fr')) and not tx.get('de') and titol_de(tx): return {**tx, 'de': titol_de(tx)}
+    return tx
+
+
 def cella_valor(v, inline=False):
     if TIC_CREU and isinstance(v, str) and v.strip() in ('ü', 'û'):
         return '<span class="tic">&#10003;</span>' if v.strip() == 'ü' else '<span class="creu">&#10007;</span>'
-    if isinstance(v, dict): return lang_inline(v, 'ml-cell') if inline else lang_lines(v, 'ml-cell')
+    if isinstance(v, dict): return lang_inline(amb_alemany(v), 'ml-cell') if inline else lang_lines(v, 'ml-cell')
     return E(str(v)) if v is not None else ''
 
 
@@ -466,21 +741,27 @@ def th_text(ctx, c, nom=None):
     return ('<th class="hc">' + (img(ic, 'hci') if ic else '') + f'<div class="hcn" lang="{OPC["idioma"]}">{E(nom)}</div></th>')
 
 
-def taula_html(ctx, t, inline=False):
+def taula_html(ctx, t, inline=False, ample_cm=19.3):
     cols = t['columnes']
     tot = sum(c['ample_cm'] for c in cols) or 1
     # Sergi 27/11: una columna on un valor curt no hi cap («4 Kw 230/1V») s'eixampla amb l'espai que sobra a les altres, com a l'original
-    W = 19.3; amp = [c['ample_cm'] / tot * W for c in cols]
+    W = ample_cm; amp = [c['ample_cm'] / tot * W for c in cols]
     cal = []
     for c in cols:
         cl = c['clau']; vs = [f['cel_les'].get(cl) for f in t['files']]
         cal.append(max([len(v) * .19 + .3 for v in vs if isinstance(v, str) and 0 < len(v) <= 18] or [0]))
+        if c.get('base', cl) == 'codi':      # el codi mai no pot quedar tallat per la línia de la columna (Sergi 30/11)
+            cal[-1] = max([sum(.28 if ch in 'MW' else .2 for ch in str(f['cel_les'].get('codi' + ('_2' if c.get('bloc') == 2 else '')) or '')) + .35 for f in t['files']] or [0])      # M i W són molt més amples
     falta = sum(max(0, n - a) for n, a in zip(cal, amp))
     sobra = [max(0, a - max(n, 1.3)) if n <= a else 0 for n, a in zip(cal, amp)]
     if falta > 0 and sum(sobra) > 0:
         k = min(1, sum(sobra) and falta / sum(sobra))
         amp = [(n if n > a else a - s_ * k) if n > a else a - s_ * k for n, a, s_ in zip(cal, amp, sobra)]
         tf = sum(amp); amp = [a * W / tf for a in amp]
+    for i, c in enumerate(cols):
+        if c.get('base', c['clau']) == 'codi' and amp[i] < cal[i]:      # l'amplada que falta al codi surt de la columna més ampla
+            j = max((j for j in range(len(cols)) if cols[j].get('base', cols[j]['clau']) != 'codi'), key=lambda j: amp[j])
+            amp[j] -= cal[i] - amp[i]; amp[i] = cal[i]
     for c, a in zip(cols, amp): c['_amp'] = a
     h = f'<table class="tau{" hct" if OPC["capcalera"] == "text" else ""}"><colgroup>' + ''.join(f'<col style="width:{a / W * 100:.2f}%">' for a in amp) + '</colgroup>'
     h += '<thead>'
@@ -488,9 +769,12 @@ def taula_html(ctx, t, inline=False):
         h += f'<tr><th class="ban" colspan="{len(cols)}">{lang_lines(t["banner"], "ml-tit")}</th></tr>'
     if t.get('titol'):
         tt = t['titol']
+        falten = [x for x, v in (('FR', tt.get('fr') or not tt.get('en')), ('DE', not tt.get('en') or titol_de(tt))) if not v]
+        if inline and falten: ctx.avisos.append(f'títol de taula sense {"/".join(falten)}: «{tt.get("es")}» | EN «{tt.get("en")}»')
         if inline and tt.get('en'):
             h += (f'<tr><th class="tit" colspan="{len(cols)}"><div class="ml-tit"><div class="l-es">{E(U.repara_faltes_es(tt["es"]))}</div>'
-                  f'<div class="l-x"><span class="lt">E</span>{E(tt["en"])} <span class="lt">F</span>{E(tt.get("fr", ""))}</div></div></th></tr>')
+                  f'<div class="l-x"><span class="lt">E</span>{E(tt["en"])} <span class="lt">F</span>{E(tt.get("fr", ""))}'
+                  + (f' <span class="lt">D</span>{E(titol_de(tt))}' if titol_de(tt) else '') + '</div></div></th></tr>')
         else: h += f'<tr><th class="tit" colspan="{len(cols)}">{lang_lines(tt, "ml-tit")}</th></tr>'
     h += '<tr class="hdr">'
     # dues columnes de la mateixa taula amb el mateix nom visible («Fuegos gas» x2: dues zones de fogons): se les numera al visible (Odoo no canvia)
@@ -506,12 +790,15 @@ def taula_html(ctx, t, inline=False):
         base = c.get('base', c['clau'])
         if base == 'preu': h += '<th class="eur">€</th>'
         elif OPC['capcalera'] == 'text' and c.get('columna') and base != 'codi' and c.get('nom_capcalera'):
-            h += th_text(ctx, c, nv)
+            th, tx = th_text(ctx, c, nv), c.get('text_capcalera') or {}
+            if inline and '<img' not in th and (tx.get('en') or tx.get('fr')):      # capçalera només de text a les taules d'accessoris: amb E i F com a l'original
+                th = '<th>' + lang_inline(amb_alemany(tx), 'ml-h') + '</th>'
+            h += th
         elif c.get('icones_capcalera'):
             h += '<th>' + ''.join(img(i['asset'], 'hic') for i in c['icones_capcalera']) + '</th>'
         else:
             tx = c.get('text_capcalera') or {}
-            h += '<th>' + ((lang_inline(tx, 'ml-h') if inline else lang_lines(tx, 'ml-h')) if isinstance(tx, dict) and tx else '') + '</th>'
+            h += '<th>' + ((lang_inline(amb_alemany(tx), 'ml-h') if inline else lang_lines(tx, 'ml-h')) if isinstance(tx, dict) and tx else '') + '</th>'
     h += '</tr></thead><tbody>'
     for f in t['files']:
         h += '<tr>'
@@ -622,6 +909,24 @@ def pagina_portada(ctx, p, n):
     return h + '</div>'
 
 
+def franja_dos_logos(bl, toks):
+    """Franja amb dos logos de sèrie (G2: SERIE MASTER 450 · SERIE 5 550 SNACK): logos girats a la posició del .pub i textos entre mig,
+    de baix a dalt, amb la llargada fixada (no depèn de la lletra del sistema). bl: logos ordenats per y (bl[0] el de dalt)."""
+    dalt, baix = bl[0], bl[1]
+    h = ''
+    for l in (dalt, baix):
+        q = l['pos']; w, hh = q['h'], q['w']                  # girat 90°: l'ample de la imatge és l'alt del requadre
+        cx, cy = 2.0, q['y'] + q['h'] / 2
+        marc = '' if _logo_negre(l['asset']) else ';border:.07cm solid #fff;padding:.06cm'      # SERIE 5 porta marc blanc a l'original
+        h += (f'<img class="abs{" blanc" if _logo_negre(l["asset"]) else ""}" style="left:{cx - w / 2:.3f}cm;top:{cy - hh / 2:.3f}cm;width:{w}cm;height:{hh}cm;'
+              f'box-sizing:border-box;object-fit:contain;transform:rotate(-90deg){marc}" src="{BASE}{redueix(l["asset"])}">')
+    svg = '<svg style="position:absolute;left:0;top:0" width="4cm" height="29.7cm" viewBox="0 0 4 29.7">'
+    for text, y1, y0 in ((f'{toks[1]} {toks[2]}', dalt['pos']['y'] - .45, .85), (toks[0], baix['pos']['y'] - .2, dalt['pos']['y'] + dalt['pos']['h'] + .15)):
+        svg += (f'<text transform="translate(2.95 {y1:.2f}) rotate(-90)" textLength="{y1 - y0:.2f}" lengthAdjust="spacingAndGlyphs" fill="#fff" '
+                f'style="font-family:\'Avenir Next Condensed\',\'Roboto Condensed\',\'Liberation Sans Narrow\',\'Arial Narrow\',sans-serif;font-weight:bold;font-size:2.65px">{E(text)}</text>')
+    return h + svg + '</svg>'
+
+
 def pagina_index(ctx, p, n):
     bl = sorted(p.get('banda_logos', []), key=lambda l: l['pos']['y'])
     if bl: dreta = bl[0]['pos']['x'] > 10
@@ -638,7 +943,7 @@ def pagina_index(ctx, p, n):
     h = '<div class="page index">'
     h += f'<div class="franja {"dreta" if dreta else "esq"}">'
     if len(bl) == 2 and len(toks) == 3:
-        h += f'<div class="vt">{toks[2]} {toks[1]}</div>{img(bl[0]["asset"], "bl")}<div class="vt">{toks[0]}</div>{img(bl[1]["asset"], "bl")}'
+        h += franja_dos_logos(bl, toks)
     elif linies:
         llarg = max(len(x) for x in linies)
         h += f'<div class="vt" style="font-size:{max(18, min(34, 50 * 18 / llarg)):.1f}pt;line-height:1.1">' + '<br>'.join(E(x) for x in linies) + '</div>'
@@ -662,6 +967,14 @@ def pagina_index(ctx, p, n):
         et = t.get('etiqueta', {}).get('es')
         pre = re.sub(r'\s*G\d+ PAG.*$', '', et).strip() if et else ''
         h += f'<div class="card-bar" style="left:{pos["x"]}cm;top:{pos["y"]}cm;width:{pos["w"]}cm"><span class="pre">{E(pre)}</span><span>G{ctx.grup} PAG. {pg}</span></div>'
+        if t['fotos']:      # filet vertical granat sota la barra, al costat de la franja, com a l'original (Sergi 30/11); les barres sense fotos (accessoris) no en porten
+            ys = sorted(u['pos']['y'] for u in p['targetes'])
+            seg = [y for y in ys if y > pos['y'] + .1]
+            ant = [y for y in ys if y < pos['y'] - .1]
+            pas = (seg[0] - pos['y']) if seg else (pos['y'] - ant[-1]) if ant else 7.0
+            alt = min(5.3, .76 * pas, 28.2 - pos['y'])
+            x = pos['x'] + pos['w'] - .13 if dreta else pos['x']
+            h += f'<div class="card-vora" style="left:{x:.3f}cm;top:{pos["y"]}cm;height:{alt:.2f}cm"></div>'
         for f in t['fotos']:
             fp = f['pos']
             aj = ';object-fit:contain' if f.get('ajust') == 'contain' else ''   # fotos d'Odoo (targetes automàtiques)
@@ -774,7 +1087,15 @@ def pagina_info(ctx, p, n):
     if p.get('blocs'):
         return '<div class="page info blocs">' + capcalera(ctx, p) + blocs_html(p['blocs'], ctx.grup, p['n']) + peu(ctx, p, n) + '</div>'
     h = '<div class="page info">' + capcalera(ctx, p)
-    for c in p['columnes']:
+    dalt = [c for c in p['columnes'] if c['pos']['y'] < 1 and c['pos']['y'] + c['pos']['h'] <= 2.2]      # requadre dins la franja = títol
+    if dalt:
+        tit, resta = parteix_titol(' '.join(q['text'] for c in dalt for q in c['paragrafs']), p.get('_cos'))
+        h += titol_franja(ctx, tit, bool((p.get('capcalera') or {}).get('serie')), n)
+    cols = [c for c in p['columnes'] if c not in dalt]
+    if dalt and resta:      # text de cos que venia dins el requadre del títol: passa a dalt de la primera columna
+        if cols: cols[0] = {**cols[0], 'paragrafs': [{'role': 'text', 'text': resta}] + cols[0]['paragrafs']}
+        else: ctx.avisos.append(f'p{n}: text de cos dins la capçalera: «{resta[:60]}»')
+    for c in cols:
         pos = c['pos']
         mida = None
         for q in c['paragrafs']:
@@ -940,7 +1261,20 @@ def nota_linies(t):
     return [U.trio_titol({'es': txt})] if re.search(r'\s[EF]\s', txt) else [{'es': txt}]
 
 
-def nota_html(t):
+def mides_forn_html(t, p):
+    """Requadre de mides interiors del forn com a l'original (dibuix + «660 x 400 x 315») amb rètol en 4 idiomes (Sergi 30/11)."""
+    ic = next((i for i in p.get('icones_soltes') or [] if i.get('significat') == 'mesures_interiors_forn'), None)
+    if not ic: return ''
+    mides = ' '.join(x for l in nota_linies(t) for x in [l.get('es') or ''] if x).strip()
+    if not re.search(r'\d+ ?x ?\d+', mides): return ''
+    return (f'<div class="mides-forn">{img(ic["asset"])}<div class="mf-txt"><b>{E(mides)}</b><div class="mf-es">Medidas interior horno</div>'
+            '<div><span class="lt">E</span>Inside oven measures</div><div><span class="lt">F</span>Mesures à l\'intérieur du four</div>'
+            '<div><span class="lt">D</span>Innenmaße des Backofens</div></div></div>')
+
+
+def nota_html(t, p=None):
+    forn = mides_forn_html(t, p) if p else ''
+    if forn: return forn
     col = t['columnes'][0]
     if not OPC['caixes_ull'] and col.get('icones_capcalera'): return ''      # caixa amb l'ull + foto (enllaç a accessoris d'un altre grup): fora
     ample = ' wide' if t.get('pos', {}).get('w', 0) > 10 else ''
@@ -972,21 +1306,37 @@ def agrupa_fotos(fotos):
     return out
 
 
-def columnes_fotos(n, ratios=None, alt_cm=None):
-    """Com més fotos, més columnes: amb 2 columnes fixes, 13 fotos quedaven en tires de 2 cm.
-    Fins a 6 fotos, si es coneixen les proporcions i l'alçada lliure, tria les columnes que fan les fotos més grans
-    (2 fotos apaïsades ocupen més apilades en una columna que una al costat de l'altra)."""
+def columnes_fotos(n, ratios=None, per_series=False, alt_cm=None):
+    """Quadrícula per REGLA (Sergi 30/11): mateix nombre de fotos i mateixa forma de producte = mateix format.
+    1-3 fotos de productes apaïsats: apilades en una columna. 3 fotos de productes drets (més alts que amples): 2+1.
+    Productes molt alts (armaris, vitrines): de costat fins a 3, només si així es veuen clarament més grans (si no, omplint l'alçada). Pàgines amb dues sèries separades per banda: 2 columnes (una sèrie per fila).
+    4: 2x2; 5-6: 2 columnes; 7-9: 3; 10-16: 4; més: 5."""
     if n <= 1: return 1
-    if n > 6 or not ratios or not alt_cm: return 2 if n <= 6 else 3 if n <= 9 else 4 if n <= 16 else 5
-    ample = 16.6
-    millor, nc = -1, 2
-    for c in range(1, min(n, 3) + 1):
-        files = -(-n // c)
-        w, h = (ample - .3 * (c - 1)) / c, (alt_cm - .2 * (files - 1)) / files - .9     # .9 cm = etiqueta de sota
-        if h < 1.5: continue
-        area = sum(min(w, h * r) * min(w / r, h) for r in ratios)
-        if area > millor * 1.04: millor, nc = area, c        # 4 % de marge: a igualtat es queda amb la disposició amb menys columnes
-    return nc
+    if n <= 3:
+        med = sorted(ratios)[len(ratios) // 2] if ratios else 1.3
+        if med < .75:
+            def area(c):        # cm2 de la foto típica amb c columnes (0,9 cm d'etiqueta per fila)
+                files = -(-n // c)
+                w, h = (16.6 - .3 * (c - 1)) / c, ((alt_cm or 17) - .2 * (files - 1)) / files - .9
+                return min(w, h * med) * min(w / med, h)
+            altres = 2 if n == 3 else 1
+            return n if area(n) > 1.15 * area(altres) else altres
+        return 2 if n == 3 and (med < .95 or per_series) else 1
+    return 2 if n <= 6 else 3 if n <= 9 else 4 if n <= 16 else 5
+
+
+def ample_producte(p, f):
+    """(amplada real en mm, «fons x alt») del producte d'una foto, de la columna de mides («800x550x850») de la seva fila; None si no se sap."""
+    codis = [c.get('codi') for c in (f.get('codis') or [{'codi': f.get('codi')}])]
+    for codi in codis:
+        for t in p.get('taules', []):
+            for r in t.get('files') or []:
+                cel = r.get('cel_les') or {}
+                if codi and cel.get('codi') == codi:
+                    for v in cel.values():
+                        m = isinstance(v, str) and re.fullmatch(r'\s*(\d{3,4})\s*[xX×]\s*(\d{2,4})\s*[xX×]\s*(\d{2,4})\s*', v)
+                        if m: return int(m.group(1)), f'{m.group(2)}x{m.group(3)}'
+    return None
 
 
 def ratio_foto(asset):
@@ -1042,22 +1392,30 @@ def pagina_producte(ctx, p, n):
         files_tau = sum(CAP_TAULA_CM + FILA_CM * len(t['files']) for t in p.get('taules', []) if t['format'] == 'taula_producte')
         notes_h, notes_alt = notes_soltes_g1(p)
         alt_fotos = ALT_UTIL_CM - files_tau - .8 * len(series_extra_g1(p)) - (LLEGENDA_CM if llegenda_html(p) and not llegenda_html(p).startswith('<div class="ser-top"') else 0) - notes_alt - .6
-        nc = columnes_fotos(len(fotos), [ratio_foto(f['asset']) for f in fotos], alt_fotos)
+        nc = columnes_fotos(len(fotos), [ratio_foto(f['asset']) for f in fotos], bool(series_extra_g1(p)), alt_fotos)
         h += f'<div class="fotos n{len(fotos)} c{nc}" style="grid-template-columns:repeat({nc},1fr)">'
         extra = series_extra_g1(p)
+        files_g, col = [], 0
         for k, f in enumerate(fotos):
             while extra and ((f.get('pos') or {}).get('y', 99) >= extra[0][0] - 1.5):      # G1: banner de la 2a sèrie, a tot l'ample, davant la seva foto
                 h += extra.pop(0)[1]
+                files_g.append('auto'); col = 0
             # l'última foto d'una fila incompleta s'estira fins al final de la fila (centrada), com abans amb 3, 5, 7...
             sobra = len(fotos) % nc
             est = f' style="grid-column:span {nc - sobra + 1}"' if sobra and k == len(fotos) - 1 else ''
+            am = ample_producte(p, f)
+            if am: est += f' data-ample="{am[0]}" data-fons="{am[1]}"'
             h += f'<figure{est}>{img(retalla(f["asset"]))}{etiqueta_foto(f) if f.get("codi") else ""}</figure>'
+            if col == 0: files_g.append('minmax(0,1fr)')
+            col = (col + 1) % nc
+        if 'auto' in files_g:
+            h = h.replace(f'<div class="fotos n{len(fotos)} c{nc}" style="', f'<div class="fotos n{len(fotos)} c{nc}" style="grid-template-rows:{" ".join(files_g)};')
         h += '</div></div>'
         amb_foto = {c['codi'] for f in p.get('fotos', []) for c in (f.get('codis') or [{'codi': f.get('codi')}])}
         sense_foto = sorted(set(ordre_codis) - amb_foto)
         if sense_foto: ctx.avisos.append(f'p{p["n"]}: codis sense foto (només a la taula): {", ".join(sense_foto)}')
         for t in p.get('taules', []):
-            if t['format'] == 'nota': h += nota_html(t)
+            if t['format'] == 'nota': h += nota_html(t, p)
         h += llegenda_html(p) + notes_h
     for t in p.get('taules', []):
         if t['format'] == 'taula_producte': h += '<div class="tau-box">' + taula_html(ctx, t) + '</div>'
@@ -1068,7 +1426,7 @@ def parteix_accessoris(p, k=0):
     """Pàgines d'accessoris amb massa taules (G10 p.32: 14 taules, se superposaven): es reparteixen en pàgines que hi càpiguen."""
     taules = list(enumerate([t for t in p['taules'] if t['format'] == 'taula_producte'], 1))     # mateixa numeració que taula_ordre de les fotos
     altres = [t for t in p['taules'] if t['format'] != 'taula_producte']
-    if len(taules) <= 1: return [p]
+    if len(taules) <= 1 or files_pub(p): return [p]
 
     def alt(kt, t):
         doble = 2 if any(c.get('bloc') == 2 for c in t['columnes']) else 1      # taula doble: ocupa les dues columnes
@@ -1087,15 +1445,56 @@ def parteix_accessoris(p, k=0):
     return out
 
 
+def files_pub(p):
+    """Disposició d'accessoris de la tarifa original, de les posicions del .pub: [[(k, taula, fotos)] per fila, d'esquerra a dreta].
+    None si alguna taula no té posició (afegida a Odoo), si dues se sobreposen o si no hi cap en una pàgina -> quadrícula automàtica."""
+    taules = [t for t in p['taules'] if t['format'] == 'taula_producte']
+    if not taules or not all((t.get('pos') or {}).get('w') for t in taules): return None
+    files = []
+    for k, t in sorted(enumerate(taules, 1), key=lambda x: (x[1]['pos']['y'], x[1]['pos']['x'])):
+        fots = sorted((f for f in p.get('fotos', []) if f.get('taula_ordre') == k), key=lambda f: (f.get('pos') or {}).get('x', 0))
+        if files and abs(files[-1][0][1]['pos']['y'] - t['pos']['y']) < 1.5: files[-1].append((k, t, fots))
+        else: files.append([(k, t, fots)])
+    total = 0
+    for fila in files:
+        fila.sort(key=lambda x: x[1]['pos']['x'])
+        if any(a[1]['pos']['x'] + a[1]['pos']['w'] > b[1]['pos']['x'] + .1 for a, b in zip(fila, fila[1:])): return None
+        total += max(2.2 + .85 * len(t['files']) + (2.0 if fots else 0) for _, t, fots in fila)
+    return files if total <= 25.5 else None
+
+
 def pagina_accessoris(ctx, p, n):
     h = '<div class="page accessoris">' + capcalera(ctx, p)
     taules = [t for t in p['taules'] if t['format'] == 'taula_producte']
+    disposicio = files_pub(p)
+    if disposicio:
+        h += '<div class="acc-pub estret">' if p.get('estret') else '<div class="acc-pub">'
+        for fila in disposicio:
+            h += '<div class="acc-fila">'
+            dreta = 0
+            for k, t, fots in fila:
+                q = t['pos']
+                h += f'<div class="acc-card" style="width:{q["w"]}cm;margin-left:{q["x"] - dreta:.3f}cm">'
+                if fots:
+                    alt = max((f.get('pos') or {}).get('h', 3) for f in fots)
+                    h += f'<div class="acc-fotos" style="height:{alt}cm">'
+                    for f in fots:
+                        fp = f.get('pos') or {}
+                        src = redueix(retalla(f['asset']))
+                        h += f'<img style="width:{fp.get("w", 4)}cm;height:{fp.get("h", 3)}cm" src="{BASE}{E(src)}">'
+                    h += '</div>'
+                h += taula_html(ctx, t, True, q['w']) + '</div>'
+                dreta = q['x'] + q['w']
+            h += '</div>'
+        h += '</div>'
+        return h + peu(ctx, p, n) + '</div>'
     cols = 1 if len(taules) <= 1 else 2
     h += f'<div class="acc-grid c{cols}">'
     for k, t in enumerate(taules, 1):
         fots = [f for f in p.get('fotos', []) if f.get('taula_ordre') == k]
         ample = ' full' if any(c.get('bloc') == 2 for c in t['columnes']) else ''
-        h += f'<div class="acc-card{ample}"><div class="acc-fotos">' + ''.join(img(retalla(f['asset'])) for f in fots) + '</div>' + taula_html(ctx, t, True) + '</div>'
+        amp_t = 19.0 if ample else 13.0 if cols == 1 else 9.2
+        h += f'<div class="acc-card{ample}"><div class="acc-fotos">' + ''.join(img(retalla(f['asset'])) for f in fots) + '</div>' + taula_html(ctx, t, True, amp_t) + '</div>'
     h += '</div>'
     return h + peu(ctx, p, n) + '</div>'
 
@@ -1179,7 +1578,9 @@ def pagina_condicions(ctx, p, n):
     for s in p['seccions']:
         if 'barra_idiomes' in s:
             b = s['barra_idiomes']
-            h += f'<div class="barra-id"><span class="lt lt-w">E</span>{E(b.get("en", ""))}<span class="sp"></span><span class="lt lt-w">F</span>{E(b.get("fr", ""))}</div>'
+            de = b.get('de') or titol_de(b)
+            h += (f'<div class="barra-id"><span class="lt lt-w">E</span>{E(b.get("en", ""))}<span class="sp"></span><span class="lt lt-w">F</span>{E(b.get("fr", ""))}'
+                  + (f'<span class="sp d"></span><span class="lt lt-w">D</span>{E(de)}' if de else '') + '</div>')
             pas = 'bi'; continue
         tx = s['textos']
         if pas == 'es':
@@ -1212,6 +1613,35 @@ TIPUS = {'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_
 # Les fonts del .pub (Franklin Gothic...) no són aquí: les columnes de text d'una pàgina d'informació poden sortir més altes; es redueix
 # la mida de lletra fins que no passen del peu de pàgina.
 AJUST_JS = '''
+/* Escala de les fotos segons l'amplada real del producte (Sergi 30/11: un de 800 mm no es pot veure més gran que un de 1200 mm).
+   Només entre mobles de terra comparables (mateix fons i alt, alt de 700 mm o més, amplada almenys un 20 % diferent) i només si queden invertits: el més estret
+   es dibuixa tan ample o més que el més ample. Llavors (i només llavors) es redueix l'estret; mai per sota del 75 %. */
+window.addEventListener('load', function(){
+  document.querySelectorAll('.page.producte .fotos').forEach(function(g){
+    var d = Array.from(g.querySelectorAll('figure[data-ample]')).filter(function(f){ return f.querySelector('img'); }).map(function(f){
+      var i = f.querySelector('img'), w = Math.min(i.clientWidth, i.clientHeight * i.naturalWidth / i.naturalHeight);
+      return {i: i, a: +f.dataset.ample, fons: f.dataset.fons, w: w, t: w}; });
+    d.sort(function(a, b){ return b.a - a.a; }).forEach(function(x){
+      d.forEach(function(y){
+        if (x.w && y.w && y.fons === x.fons && +x.fons.split('x')[1] >= 700 && y.a >= 1.2 * x.a && x.w >= y.w)
+          x.t = Math.max(.75 * x.w, Math.min(x.t, y.t * Math.sqrt(x.a / y.a))); }); });
+    /* Només es redueix el dibuix (transform): la graella, els codis i les alineacions no es mouen. */
+    d.forEach(function(x){ if (x.t < x.w - 1) { x.i.style.transformOrigin = 'center bottom'; x.i.style.transform = 'scale(' + (x.t / x.w) + ')'; x.i.dataset.escala = (x.t / x.w).toFixed(2); } });
+  });
+});
+/* Capçaleres: tot ha de cabre dins la franja (2 cm) amb qualsevol lletra (al núvol no hi ha les del Mac i els títols llargs es partien i
+   empenyien la línia F fora de la franja, Sergi 30/11): 1) l'ES en una línia; 2) les línies E/F/D en una línia; 3) tot més petit. */
+document.querySelectorAll('.cap-tit').forEach(function(c){
+  var lim = c.closest('.page').getBoundingClientRect().top + 1.97 * 37.795;
+  function mal(){ var l = c.lastElementChild; return l && l.getBoundingClientRect().bottom > lim; }
+  function una(e){ e.style.whiteSpace = 'nowrap'; var f = parseFloat(getComputedStyle(e).fontSize), n = 0;
+    while (e.scrollWidth > c.clientWidth && n++ < 60) { f -= 0.2; e.style.fontSize = f + 'px'; } }
+  if (!mal()) return;
+  c.querySelectorAll('.t-es').forEach(una);
+  if (mal()) c.querySelectorAll('.t-x').forEach(una);
+  var n = 0;
+  while (mal() && n++ < 30) Array.from(c.children).forEach(function(e){ e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) - 0.25) + 'px'; });
+});
 /* Portada: el títol vertical fa la llargada que té a la tarifa publicada (data-len, cm): la mida de lletra s'hi ajusta entre un 85 % i un 125 % de la base. */
 document.querySelectorAll('.grup-nom[data-len]').forEach(function(t){
   var base = parseFloat(t.dataset.mida), tgt = parseFloat(t.dataset.len) * 37.795, h = t.getBoundingClientRect().height;
@@ -1307,7 +1737,7 @@ CSS = open(os.path.join(HERE, 'estil.css'), encoding='utf8').read()
 
 def expandeix(p, k):
     if p['tipus'] == 'producte': return parteix_pagina(p, k)
-    if p['tipus'] == 'accessoris': return parteix_accessoris(p, k)
+    if p['tipus'] == 'accessoris': return [dict(q, estret=k) for q in parteix_accessoris(p, k)]
     return [p]
 
 
@@ -1318,8 +1748,8 @@ def construeix_html(dades, preus, estrenyer=None):
     ctx = Ctx(dades, preus)
     vars_ = ':root{' + ''.join(f'--{k.replace("_", "-")}:{v};' for k, v in ctx.colors.items()) + '}'
     cos = [TIPUS[p['tipus']](ctx, p, i) for i, p in enumerate(dades['pagines'], 1)]
-    doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarifa Eurast - Grupo %s</title><style>%s\n%s</style></head><body>%s<script>%s</script></body></html>'
-           % (ctx.grup, vars_, CSS, '\n'.join(cos), AJUST_JS))
+    doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarifa Eurast - Grupo %s</title><style>%s\n%s</style></head><body>%s<script>%s</script>%s</body></html>'
+           % (ctx.grup, vars_, CSS, '\n'.join(cos), AJUST_JS, AJUST_TITOL_JS))
     doc = re.sub(r'(TARIFA|PRICE LIST|TARIF) □ ', r'\1 · ', doc)      # portada: separador d'idiomes
     doc = re.sub(r' {2,}', ' ', doc.replace('\u25a1', ''))          # □ = glifo que no existeix (número de referència del .pub): mai ha de sortir al paper
     return doc, ctx
@@ -1341,10 +1771,18 @@ MESURA_JS = r'''<script>window.addEventListener('load', function(){ var CM = 37.
     var mal = Array.from(pg.querySelectorAll('.tau tr, .acc-card, .llegenda, .nota-caixa')).some(function(e){ var b = e.getBoundingClientRect(); return b.height > 0 && (b.bottom > lim || b.right > pg.getBoundingClientRect().right + 2); });
     if (mal) r.push(Array.prototype.indexOf.call(document.querySelectorAll('.page'), pg) + 1);
   });
+  var av = [], pags = Array.from(document.querySelectorAll('.page'));
+  pags.forEach(function(pg, i){
+    pg.querySelectorAll('.tau td.cod').forEach(function(td){ var g = document.createRange(); g.selectNodeContents(td);
+      if (td.textContent && g.getBoundingClientRect().width > td.getBoundingClientRect().width - 1) av.push('p' + (i + 1) + ': CODI TALLAT per la columna: ' + td.textContent); });
+    pg.querySelectorAll('.cap-tit').forEach(function(c){ var l = c.lastElementChild;
+      if (l && l.getBoundingClientRect().bottom > pg.getBoundingClientRect().top + 2 * CM + 1) av.push('p' + (i + 1) + ': CAPÇALERA que no cap a la franja'); });
+  });
+  var pa = document.createElement('pre'); pa.id = 'avisos'; pa.textContent = encodeURIComponent(JSON.stringify(av)); document.body.appendChild(pa);
   var pre = document.createElement('pre'); pre.id = 'mesura'; pre.textContent = JSON.stringify(r); document.body.appendChild(pre); });</script>'''
 
 
-def pagines_desbordades(html_path):
+def pagines_desbordades(html_path, avisos=None):
     """Mesura real al Chrome: pàgines (1..N) on alguna fila o targeta passa per sota del peu o fora del full."""
     doc = open(html_path, encoding='utf8').read().replace('</body>', MESURA_JS + '</body>')
     tmp = html_path + '.mesura.html'
@@ -1356,6 +1794,8 @@ def pagines_desbordades(html_path):
     finally:
         shutil.rmtree(perfil, ignore_errors=True); os.remove(tmp)
     m = re.search(r'<pre id="mesura">(.*?)</pre>', r.stdout, re.S)
+    a = re.search(r'<pre id="avisos">(.*?)</pre>', r.stdout, re.S)
+    if avisos is not None: avisos += json.loads(unquote(a.group(1))) if a else ['no s\'ha pogut fer la mesura de codis i capçaleres']
     return json.loads(m.group(1)) if m else []
 
 
@@ -1367,18 +1807,24 @@ def renderitza(dades, preus, sortida):
     for passada in range(4):
         doc, ctx = construeix_html(dades, preus, estrenyer)
         open(sortida + '.html', 'w', encoding='utf8').write(doc)
-        desb = pagines_desbordades(sortida + '.html')
+        manca = sorted({x for x in re.findall(r'<img[^>]*? src="([^"]+)"', doc) if not x.startswith('data:')
+                        and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(sortida)), html.unescape(x)))})
+        mesura = []
+        desb = pagines_desbordades(sortida + '.html', mesura)
         if not desb: break
         for i in desb:
             n = ctx.pagines[i - 1]['n']
             if ctx.pagines[i - 1]['tipus'] in ('producte', 'accessoris'): estrenyer[n] = estrenyer.get(n, 0) + 1
         if passada == 3 or not any(ctx.pagines[i - 1]['tipus'] in ('producte', 'accessoris') for i in desb):
             ctx.avisos += [f'p{i} (renderitzada): el contingut no hi cap i queda tallat' for i in desb]; break
+    ctx.avisos += mesura
+    ctx.avisos += [f'IMATGE QUE FALTA: {x[len(BASE):] if x.startswith(BASE) else x}' for x in manca]
     if os.path.exists(sortida + '.pdf'): os.remove(sortida + '.pdf')
     genera_pdf(sortida + '.html', sortida + '.pdf')
     posa_pagines_slides(ctx, sortida + '.pdf')
     aplica_pegats(ctx, sortida + '.pdf')
     etiqueta_serie_visible(ctx, sortida + '.pdf')
+    comprova_capcaleres(ctx, sortida + '.pdf')
     return ctx
 
 
@@ -1548,6 +1994,183 @@ def retalla_fotos_slide(src, dst, retalls):
     return n
 
 
+CAP_D_MAX = 1.52      # cm: posició més baixa de la línia D dins la franja de capçalera
+
+
+def linia_de_capcalera(ctx, pagina_pdf, pdf_car):
+    """Línia «D» (alemany) per a la capçalera d'una pàgina de característiques original que només porta E i F (Sergi 30/11: alemany a tots els títols)."""
+    import fitz
+    doc = fitz.open(pdf_car)
+    trossos = []      # sense «clip»: tallaria lletres de les capçaleres que comencen abans dels 4 cm; el text del logo de sèrie acaba abans dels 3,6 cm
+    for b in doc[pagina_pdf].get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            t = ''.join(x['text'] for x in l['spans']).replace('\u25a1', '').strip()
+            x0, y0, x1, y1 = (v * 2.54 / 72 for v in l['bbox'])
+            if t and y0 < 2.05 and x1 > 3.6 and not re.match(r'SERIE\b', t): trossos.append((y0, x0, t, x1, y1))
+    doc.close()
+    linies = []      # el marcador (E/F) pot venir separat del seu text: s'ajunten els trossos de la mateixa alçada
+    for y0, x0, t, x1, y1 in sorted(trossos):
+        if linies and abs(linies[-1][0] - y0) < .15: linies[-1][1].append((x0, t, x1, y1))
+        else: linies.append((y0, [(x0, t, x1, y1)]))
+    baix = max((v[3] for _, l in linies for v in l), default=0)
+    linies = [(y0, min(l)[0], ' '.join(v[1] for v in sorted(l)), max(v[2] for v in l)) for y0, l in linies]
+    lletres = {x[2].split()[0] for x in linies}      # a les pàgines ES+E la D ja va a la pàgina parella (F+D)
+    if 'F' not in lletres or 'D' in lletres or any(' D ' in x[2] for x in linies): return ''
+    clau_l = 'E' if 'E' in lletres else 'F'          # pàgina que només porta la F: la D es busca pel títol francès
+    en, dins = [], False
+    for _, _, t, _ in linies:
+        if t.startswith(clau_l + ' '): dins = True; t = t[2:]
+        elif t[:2] in ('E ', 'F '): dins = False
+        if dins: en.append(t.strip())
+    if not en: return ''
+    de = titol_de({'en': ' '.join(en)})
+    if not de:
+        ctx.avisos.append(f'capçalera sense alemany (pàgina de característiques): {" ".join(en)}'); return ''
+    y, x = max(linies[-1][0] + .52, baix + .01), next(l[1] for l in linies if l[2].startswith(clau_l + ' ')) + .03
+    ample = max(len(de) * .23, 1)
+    # La franja acaba als 2 cm i les lletres de la línia D ocupen de y+0,13 a y+0,46: com a màxim y = 1,52 (el text és blanc i, si surt, no es veu)
+    if baix - .13 <= CAP_D_MAX: y = min(y, CAP_D_MAX)
+    if y > CAP_D_MAX:      # no hi ha franja per a una línia més: la D va a la dreta de la línia E o F més curta, si hi ha lloc
+        y, final = min(((l[0] - .04, l[3]) for l in linies[1:] or linies), key=lambda v: v[1])
+        y = min(y, CAP_D_MAX)      # també aquí dins la franja; si puja, queda a la dreta de totes les línies que passa a tocar
+        x = max([final] + [l[3] for l in linies if l[0] < y + .46 and l[0] + .4 > y + .13]) + .8
+        if 20.6 - x - .68 < len(de) * .17:
+            ctx.avisos.append(f'capçalera sense alemany: no hi cap la línia D sota «{" ".join(en)}»'); return ''
+    ample = min(ample, 20.6 - x - .68)
+    ajust = f' textLength="{ample * 37.795:.0f}" lengthAdjust="spacingAndGlyphs"' if len(de) * .23 > ample else ''      # els títols llargs es comprimeixen
+    return (f'<div style="position:absolute;left:{x:.2f}cm;top:{y + .04:.2f}cm;color:#fff"><span class="lt lt-w">D</span></div>'
+            f'<svg style="position:absolute;left:{x + .68:.2f}cm;top:{y:.2f}cm" width="{20.7 - x - .68:.2f}cm" height=".5cm"><text x="0" y=".38cm" fill="#fff" '
+            f'style="font:10pt \'Franklin Gothic Book\',\'Libre Franklin\',sans-serif"{ajust}>{E(de)}</text></svg>')
+
+
+_SIMB_DE = None
+
+
+def clau_simbol(t):
+    """Clau d'un nom de la simbologia: els PDF originals perden la lligadura «ti» («automa c», «Sta3c») i en troquen «tt» («BoHles»)."""
+    import unicodedata
+    t = unicodedata.normalize('NFKC', t or '')
+    t = re.sub(r'(?<=[a-z])[HO](?=[a-z])', 'tt', t)
+    t = re.sub(r'(?<=[a-z])[368](?=[a-z])', '', t)
+    return re.sub(r'tti|ti|tt|[^a-zø0-9]', '', t.lower())
+
+
+def simbologia_alemany(ctx, pdf_src, num):
+    """Línies «D» sota cada «F» de la pàgina de simbologia que només porta E i F (com la de G1, que ja les duu)."""
+    global _SIMB_DE
+    import fitz
+    if _SIMB_DE is None:
+        f = os.path.join(ROOT, 'dades', 'simbologia-de.yaml')
+        _SIMB_DE = {clau_simbol(k): v for k, v in ((yaml.safe_load(open(f, encoding='utf8')) or {}) if os.path.exists(f) else {}).items()}
+    with fitz.open(pdf_src) as d:
+        W = d[num].rect.width
+        # icones i requadres (imatges i dibuixos petits): la línia D no els pot trepitjar
+        caixes = [fitz.Rect(i['bbox']) for i in d[num].get_image_info()] + [x['rect'] for x in d[num].get_drawings()]
+        caixes = [c for c in caixes if 8 < c.width < W * .45 and 18 < c.height < 150 and c.y1 > PEU_CAP]      # 18: ni línies ni restes del peu original
+        L = [(fitz.Rect(l['bbox']), ''.join(s['text'] for s in l['spans']).replace('\u25a1', '').strip())
+             for b in d[num].get_text('dict')['blocks'] for l in b.get('lines', [])]
+    L = [(r, t) for r, t in L if t]
+    marca = lambda t: re.match(r'([EFD])(\s+|$)', t)
+    if any(marca(t) and t[0] == 'D' and r.y0 > PEU_CAP for r, t in L): return ''
+    def text_de(r, t):      # el text d'una línia amb marcador; si el marcador va sol, el text és el tros de la dreta a la mateixa alçada
+        resta = t[1:].strip()
+        if resta: return resta, r
+        for r2, t2 in sorted(L, key=lambda x: x[0].x0):
+            if abs(r2.y0 - r.y0) < 3 and r.x1 - 2 <= r2.x0 < r.x1 + 15: return t2, r | r2
+        return '', r
+    def seguit(r):          # línies de continuació (text massa llarg per a una línia)
+        text, caixa = '', fitz.Rect(r)
+        for r2, t2 in sorted(L, key=lambda x: x[0].y0):
+            if not marca(t2) and caixa.y1 - 3 < r2.y0 < caixa.y1 + 2 and r.x0 + 6 < r2.x0 < r.x0 + 40: text += ' ' + t2; caixa |= r2
+        return text, caixa
+    out = ''
+    for r, t in L:
+        if not (marca(t) and t[0] == 'F') or r.y0 <= PEU_CAP: continue
+        ang = [(r2, t2) for r2, t2 in L if marca(t2) and t2[0] == 'E' and abs(r2.x0 - r.x0) < 4 and 0 < r.y0 - r2.y0 < 32]
+        if not ang: continue
+        re_, te = max(ang, key=lambda x: x[0].y0)
+        en, caixa_en = text_de(re_, te)
+        if re_.y1 < r.y0 - 4: en += seguit(caixa_en)[0]
+        _, caixa_fr = text_de(r, t)
+        baix = seguit(caixa_fr)[1].y1
+        de = _SIMB_DE.get(clau_simbol(en))
+        if not de:
+            ctx.avisos.append(f'simbologia sense alemany: «{en}»'); continue
+        pas, alt = r.y0 - re_.y0 if re_.y1 < r.y0 + 4 else r.height, r.height
+        def lliure(x, y):      # fins on es pot escriure cap a la dreta d'una línia que comença a (x, y)
+            talls = [r2.x0 - 38 for r2, _ in L if r2.x0 > x + 60 and r2.y0 < y + alt and r2.y1 > y]
+            talls += [c.x0 - 3 for c in caixes if c.x0 > x + 20 and c.y0 < y + alt * .8 and c.y1 > y + alt * .25]
+            return min(talls + [W - 8])
+
+        def ocupat(x, y, x1):
+            zona = fitz.Rect(x, y + alt * .25, x1, y + alt * .85)
+            return y + alt * .85 > PEU_LIM + 3 or any(zona.intersects(c) and c.x0 >= x - 2 for c in caixes) or any(zona.intersects(r2) and r2.y0 > y - 2 for r2, _ in L)
+        mida = min(11.5, alt * .9)
+        x, y = r.x0, baix - 1
+        cal = len(de) * mida * .52 + mida * 1.35
+        dreta = lliure(x, y)
+        if ocupat(x, y, min(dreta, x + cal)):      # sense lloc a sota (últim símbol de la columna): a la dreta de la línia F
+            x, y = caixa_fr.x1 + 6, r.y0
+            dreta = lliure(x, y)
+            if dreta - x < cal * .7:
+                ctx.avisos.append(f'simbologia: no hi cap la línia D de «{en}»'); continue
+        ample = max(dreta - x - mida * 1.35, 20)
+        ajust = f' textLength="{ample * 4 / 3:.0f}" lengthAdjust="spacingAndGlyphs"' if len(de) * mida * .52 > ample else ''
+        cm = 2.54 / 72
+        out += (f'<svg style="position:absolute;left:{x * cm:.3f}cm;top:{y * cm:.3f}cm;overflow:visible" width="{(dreta - x) * cm:.2f}cm" height="{alt * cm:.3f}cm">'
+                f'<rect x=".4pt" y="{alt * .16:.1f}pt" width="{mida * .9:.1f}pt" height="{mida * .9:.1f}pt" rx="1" fill="none" stroke="#222" stroke-width=".6pt"/>'
+                f'<g style="font-family:\'Franklin Gothic Book\',\'Libre Franklin\',sans-serif" fill="#222">'
+                f'<text x="{mida * .45 + .4:.1f}pt" y="{alt * .16 + mida * .74:.1f}pt" text-anchor="middle" style="font-size:{mida * .75:.1f}pt">D</text>'
+                f'<text x="{mida * 1.35:.1f}pt" y="{alt * .16 + mida * .82:.1f}pt" style="font-size:{mida:.1f}pt"{ajust}>{E(de)}</text></g></svg>')
+    return out
+
+
+# Pàgines que venen d'un PDF extern (diapositiva o tarifa original): el peu nou en tapa la franja de baix (1,45 cm).
+PEU_CAP, PEU_LIM, PEU_FI = 56.7, 800.0, 835.0      # punts: fi de la capçalera, límit del contingut sota el peu, fins on es busca contingut
+
+
+def fi_contingut(pg, tarifa=True):
+    """Última fila (punts) amb tinta, mirant la pàgina dibuixada (també fotos fora del full). Les fotos de la tarifa original poden baixar
+    fins al costat del peu: per sota de 800 només es descarta la franja central on hi ha el peu original (grup/data, logo i número);
+    a les diapositives (tarifa=False), que no porten peu, només el quadret del número."""
+    import fitz
+    z, y0 = 2, 600
+    pix = pg.get_pixmap(matrix=fitz.Matrix(z, z), clip=fitz.Rect(0, y0, pg.rect.width, PEU_FI), colorspace=fitz.csGRAY, alpha=False)
+    w, dades = pix.width, pix.samples
+    for f in range(pix.height - 1, -1, -1):
+        fila = bytearray(dades[f * pix.stride:f * pix.stride + w])
+        if (pix.y + f) / z >= PEU_LIM:
+            a_, b_ = (105, 325) if tarifa else (282, 314)
+            fila[a_ * z:b_ * z] = b'\xff' * ((b_ - a_) * z)
+        if min(fila) < 235: return (pix.y + f + 1) / z
+    return y0
+
+
+def encaixa_peu(src, num, dst, lim=PEU_LIM, tarifa=True):
+    """Si el contingut de la pàgina `num` de `src` baixa fins sota del peu nou, escriu a `dst` la mateixa pàgina amb el cos
+    (sota la capçalera) una mica comprimit en vertical perquè hi càpiga sencer. Torna True si ha calgut."""
+    import fitz
+    d = fitz.open(src); n = int(num) - 1; pg = d[n]; W, H = pg.rect.width, pg.rect.height
+    fi = fi_contingut(pg, tarifa)
+    if fi <= lim: d.close(); return False
+    if tarifa:
+        # El peu antic (data, logo i quadret del número) cau dins del retall que es comprimeix i en sortiria un filet:
+        # es tapa de blanc, deixant intactes les fotos de contingut que hi baixen.
+        fotos = [i['bbox'] for i in pg.get_image_info() if i['bbox'][1] < PEU_LIM]
+        for x0, y0, x1 in ((105, 817, 325), (283, 813.4, 312.5)):
+            trossos = [(x0, x1)]
+            for f in fotos:
+                if f[3] <= y0: continue
+                trossos = [t for a, b in trossos for t in ((a, min(b, f[0])), (max(a, f[2]), b)) if t[1] > t[0]]
+            for a, b in trossos:
+                pg.draw_rect(fitz.Rect(a, y0, b, H), color=None, fill=(1, 1, 1), width=0)
+    out = fitz.open(); q = out.new_page(width=W, height=H)
+    q.show_pdf_page(fitz.Rect(0, 0, W, PEU_CAP), d, n, clip=fitz.Rect(0, 0, W, PEU_CAP))
+    q.show_pdf_page(fitz.Rect(0, PEU_CAP, W, lim), d, n, clip=fitz.Rect(0, PEU_CAP, W, fi), keep_proportion=False)
+    out.save(dst, garbage=3, deflate=True); out.close(); d.close()
+    return True
+
+
 def posa_pagines_slides(ctx, pdf):
     """Pàgines dissenyades a Google Slides (slides-pagines.yaml: grup -> {pàgina renderitzada: id de la presentació}).
     El PDF de la diapositiva substitueix aquella pàgina tal qual; el peu (data, número de pàgina, enllaç) el posa el generador
@@ -1571,37 +2194,69 @@ def posa_pagines_slides(ctx, pdf):
             for i, q in enumerate(ctx.pagines, 1):
                 if q['tipus'] == 'simbologia' and i not in mapa: mapa[i] = 'file:' + orig
     if not mapa: return
+    # Pàgines de característiques com a l'original (Sergi 30/11): mentre la diapositiva no s'ha editat des que es va lligar amb la pàgina de la
+    # tarifa (dades/caracteristiques-original.yaml, scripts/lliga_caracteristiques.py), surt la pàgina original; si s'edita, surt la diapositiva.
+    f_car = os.path.join(ROOT, 'dades', 'caracteristiques-original.yaml')
+    carac = (yaml.safe_load(open(f_car, encoding='utf8')) or {}).get(ctx.grup) or {} if os.path.exists(f_car) else {}
+    pdf_car = os.path.join(ROOT, 'assets', 'pagines-originals', 'caracteristiques.pdf')
+    ctx.originals = set()
     html_p = pdf[:-4] + '.html'
     cap = open(html_p, encoding='utf8').read().split('<body', 1)[0]
-    fetes = []
+    fetes = []; extra = {}
     for pag, sid in sorted(mapa.items(), key=lambda x: -int(x[0])):
         pag = int(pag)
         src = sid[5:] if str(sid).startswith('file:') else baixa_slide(sid, ctx, pag)
         if not src:
             ctx.avisos.append(f'p{pag}: no hi ha el PDF de la diapositiva {sid}; es deixa la pàgina generada'); continue
         rec = pdf + f'.rec{pag}.pdf'      # colors del grup (fred = blau, neutres/campanes = lila); als grups de cocció no fa res
-        if recolora_pdf(src, rec, ctx.grup): src = rec
         q = ctx.pagines[pag - 1]
-        if q['tipus'] == 'informacio_general':        # fotos amb el retall de la tarifa original (la diapositiva porta la foto sencera)
+        num_src, ori = '1', carac.get(str(clau_de[pag - 1]))
+        if ori and os.path.exists(pdf_car) and empremta(src) == ori['empremta']:
+            src, num_src = pdf_car, str(ori['pagina'] + 1)
+            ctx.originals.add(clau_de[pag - 1])
+            extra[pag] = linia_de_capcalera(ctx, ori['pagina'], pdf_car)
+        elif ori:
+            print(f'p{pag}: la diapositiva {sid} s\'ha editat des que es va lligar amb l\'original (pàg. {ori["tarifa"]}): surt la diapositiva')
+        if num_src == '1' and recolora_pdf(src, rec, ctx.grup): src = rec
+        if clau_de[pag - 1] not in ctx.originals and q['tipus'] == 'informacio_general':        # fotos amb el retall de la tarifa original (la diapositiva porta la foto sencera)
             ret = pdf + f'.ret{pag}.pdf'
             k = retalla_fotos_slide(src, ret, retalls_pagina(ctx, q))
             if k: src = ret; print(f'p{pag}: {k} foto(s) de la diapositiva {sid} amb el retall de la tarifa original')
+        cap_n = pdf + f'.cap{pag}.pdf'
+        refet = None
+        ctx.avisos[:] = [a for a in ctx.avisos if not a.startswith(f'p{pag}: capçalera sense alemany')]      # eren de la pàgina generada que se substitueix
+        if clau_de[pag - 1] not in ctx.originals and not str(sid).startswith('file:'):
+            registre = str(clau_de[pag - 1]).split(':')[0]
+            refet = refes_capcalera(ctx, q, src, num_src, cap_n, pag, sum(str(c).split(':')[0] == registre for c in clau_de) <= 2)
+        if refet is not None: src, num_src, extra[pag] = cap_n, '1', refet
+        if pag not in extra: extra[pag] = linia_de_capcalera(ctx, 0, src)      # diapositives i simbologia: també la línia D
+        enc = pdf + f'.enc{pag}.pdf'
+        # a la simbologia que només porta E i F cal deixar lloc a baix per a la línia D de l'últim símbol de cada columna
+        amb_d = q['tipus'] == 'simbologia' and bool(simbologia_alemany(types.SimpleNamespace(avisos=[]), src, int(num_src) - 1))
+        de_tarifa = clau_de[pag - 1] in ctx.originals or str(sid).startswith('file:')
+        if encaixa_peu(src, num_src, enc, PEU_LIM - (13 if amb_d else 0), de_tarifa):
+            src, num_src = enc, '1'
+            import fitz
+            with fitz.open(enc) as d_:
+                fi = fi_contingut(d_[0], de_tarifa)
+            if fi > PEU_LIM + .6: ctx.avisos.append(f'p{pag}: CONTINGUT TALLAT PEL PEU (arriba a {fi:.0f} pt, límit {PEU_LIM:.0f})')
+        if q['tipus'] == 'simbologia': extra[pag] += simbologia_alemany(ctx, src, int(num_src) - 1)
         tmp = pdf + '.tmp.pdf'
-        parts = ([pdf, f'1-{pag - 1}'] if pag > 1 else []) + [src, '1'] + [pdf, f'{pag + 1}-z']
+        parts = ([pdf, f'1-{pag - 1}'] if pag > 1 else []) + [src, num_src] + [pdf, f'{pag + 1}-z']
         r = subprocess.run(['qpdf', '--empty', '--pages'] + parts + ['--', tmp], capture_output=True, text=True)
         if r.returncode not in (0, 3):
             ctx.avisos.append(f'p{pag}: no s\'ha pogut posar la diapositiva ({r.stderr.strip()[:200]})'); continue
         os.replace(tmp, pdf)
-        for f_ in (pdf + f'.rec{pag}.pdf', pdf + f'.ret{pag}.pdf'):
+        for f_ in (pdf + f'.rec{pag}.pdf', pdf + f'.ret{pag}.pdf', cap_n, enc):
             if os.path.exists(f_): os.remove(f_)
         fetes.append(pag)
     if not fetes: return
     fetes.sort()
     peus = ''.join('<div class="page" style="background:transparent !important;page-break-after:always">'
                    '<div style="position:absolute;left:0;bottom:0;width:21cm;height:1.45cm;background:#fff"></div>'
-                   + peu(ctx, ctx.pagines[p - 1], p) + '</div>' for p in fetes)
+                   + extra.get(p, '') + peu(ctx, ctx.pagines[p - 1], p) + '</div>' for p in fetes)
     sob_html = pdf[:-4] + '.peus.html'; sob_pdf = pdf[:-4] + '.peus.pdf'
-    open(sob_html, 'w', encoding='utf8').write(cap + '<body><style>html,body{background:transparent !important}</style>' + peus + '</body></html>')
+    open(sob_html, 'w', encoding='utf8').write(cap + '<body><style>html,body{background:transparent !important}</style>' + peus + AJUST_TITOL_JS + '</body></html>')
     genera_pdf(sob_html, sob_pdf)
     tmp = pdf + '.tmp.pdf'
     r = subprocess.run(['qpdf', pdf, '--overlay', sob_pdf, '--from=1-' + str(len(fetes)), '--to=' + ','.join(map(str, fetes)), '--', tmp], capture_output=True, text=True)
@@ -1637,7 +2292,8 @@ def aplica_pegats(ctx, pdf):
             ctx.avisos.append(f'pegat {k}: aquesta pàgina d\'Odoo ja no és al catàleg; no es fa servir'); continue
         else: i = clau_de.index(str(k))
         pg = doc[i]
-        for m in pg_cfg.get('marques') or []:      # número de referència (cercle vermell): al final d'una frase del text o a la cantonada d'una foto
+        # una pàgina que ja és l'original porta els seus números: no s'hi tornen a dibuixar les marques
+        for m in (pg_cfg.get('marques') or []) if str(k) not in getattr(ctx, 'originals', ()) else []:      # número de referència (cercle vermell): al final d'una frase del text o a la cantonada d'una foto
             if m.get('busca'):
                 trobats = pg.search_for(m['busca'])
                 if not trobats: ctx.avisos.append(f'pegat {k}: no trobo «{m["busca"]}» per posar-hi el {m["n"]}'); continue
@@ -1648,21 +2304,36 @@ def aplica_pegats(ctx, pdf):
             pg.draw_circle(c_, d_ / 2, color=vm, fill=(1, 1, 1), width=max(.6, d_ / 14), overlay=True)
             pg.insert_textbox(fitz.Rect(c_.x - d_, c_.y - d_ * .42, c_.x + d_, c_.y + d_), str(m['n']), fontsize=d_ * .72, fontname='hebo', color=vm, align=1)
         if pg_cfg.get('marques') and not pg_cfg.get('font'): fets.append(i + 1); continue
+        # un pegat només de títol (supleix el de la diapositiva) no va damunt una pàgina original: ja el porta i li taparia la línia D
+        rects_ = pg_cfg.get('rects') or []
+        if str(k) in getattr(ctx, 'originals', ()) and rects_ and all(r_[0] >= 3.6 and r_[3] <= 1.98 for r_ in rects_): continue
         src_p = os.path.join(ROOT, 'assets', 'pagines-originals', pg_cfg['font'])
         if not os.path.exists(src_p):
             ctx.avisos.append(f'pegat {k}: falta {src_p}'); continue
+        # un tros d'una pàgina que baixa fins sota el peu nou s'hi enganxa amb la mateixa compressió vertical que les pàgines senceres (encaixa_peu)
+        enc = pdf + '.enc.pdf'; baix = PEU_FI
+        # només si algun tros arriba a la part baixa (els pegats de la part de dalt es queden a lloc)
+        if not pg_cfg.get('sencera') and max([r_[3] for r_ in pg_cfg.get('rects') or []] or [0]) * CM > 760:
+            with fitz.open(src_p) as d_: baix = fi_contingut(d_[0])
+            if encaixa_peu(src_p, '1', enc): src_p = enc
+        def y_encaixada(y):
+            if pg_cfg.get('sencera') or baix <= PEU_LIM or y <= PEU_CAP: return y
+            return min(PEU_LIM, PEU_CAP + (y - PEU_CAP) * (PEU_LIM - PEU_CAP) / (baix - PEU_CAP))
         src = fitz.open(src_p)
         if pg_cfg.get('sencera'):
             pg.draw_rect(pg.rect, color=None, fill=(1, 1, 1), overlay=True)
             pg.show_pdf_page(pg.rect, src, 0)
             if pg_cfg.get('segell'): segells.append(i)
         for x0, y0, x1, y1 in pg_cfg.get('rects') or []:
-            r = fitz.Rect(x0 * CM, y0 * CM, x1 * CM, y1 * CM)
+            r = fitz.Rect(x0 * CM, y_encaixada(y0 * CM), x1 * CM, y_encaixada(y1 * CM))
+            if not pg_cfg.get('sencera'): r.y1 = min(r.y1, PEU_LIM)      # mai damunt del peu
+            if r.is_empty: continue
             pg.draw_rect(r, color=None, fill=(1, 1, 1), overlay=True)
             pg.show_pdf_page(r, src, 0, clip=r)
         for x0, y0, x1, y1 in pg_cfg.get('blancs') or []:      # tapa en blanc un tros que l'original porta i no ha de sortir (p. ex. la seva caixeta de sèrie)
             pg.draw_rect(fitz.Rect(x0 * CM, y0 * CM, x1 * CM, y1 * CM), color=None, fill=(1, 1, 1), overlay=True)
         src.close(); fets.append(i + 1)
+        if os.path.exists(enc): os.remove(enc)
     if not fets: doc.close(); return
     tmp = pdf + '.peg.pdf'; doc.save(tmp, garbage=3, deflate=True); doc.close(); os.replace(tmp, pdf)
     print(f'pegats de la tarifa original a les pàgines {fets}')

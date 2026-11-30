@@ -69,6 +69,8 @@ def codes(doc, pno):
             if t:
                 all_lines.append((ln['bbox'][0], ln['bbox'][1], t))
             c = t.replace(' ', '').upper()
+            if DIMS_RE.match(c):      # «320 x 260» no és una referència
+                continue
             if CODE_RE.match(c) and len(re.findall(r'[0-9]', c)) >= 3:
                 items.append((ln['bbox'][0], ln['bbox'][1], c,
                               len(re.findall(r'[0-9]', c)), False))

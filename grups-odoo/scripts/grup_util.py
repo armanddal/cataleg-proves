@@ -107,7 +107,7 @@ def trio_titol(t, accessori=False):
             m = re.split(r'\s+E\s+', es, maxsplit=1)
             if len(m) == 2: es, en = net(m[0]), net(m[1])
         if en and not fr:
-            m = re.split(r'\s+F\s+', en, maxsplit=1)
+            m = re.split(r'\s+F\s+|\s*□\s*', en.lstrip('□ '), maxsplit=1)
             if len(m) == 2: en, fr = net(m[0]), net(m[1])
         elif not fr and es:
             m = re.split(r'\s+F\s+', es, maxsplit=1)

@@ -1,0 +1,649 @@
+# Generat per scripts/lliga_caracteristiques.py. Diapositives que surten com la pàgina de la tarifa original mentre no s'editin.
+# grup -> clau de slides-pagines.yaml -> pàgina (0 = 1a de caracteristiques.pdf), pàgina de la tarifa i empremta de la diapositiva.
+1:
+  '10:1':
+    empremta: af1dc16435175e8ad53b8d3ab5cb920abeeddd03
+    pagina: 10
+    tarifa: 29
+  '10:2':
+    empremta: 21a5be3fc5f3efe5b09975c73c1f500cdc1a9e9c
+    pagina: 11
+    tarifa: 30
+  '11:1':
+    empremta: e00288e0f61d688e8dc44a61b40e059e2ccc7dc5
+    pagina: 12
+    tarifa: 35
+  '12:1':
+    empremta: 9f6c987766f8da4c3e8ab4b4dac89936343e248d
+    pagina: 13
+    tarifa: 38
+  '12:2':
+    empremta: 1941ef418ecab95cbd106486c7d8ebf634df2ae5
+    pagina: 14
+    tarifa: 39
+  '3:1':
+    empremta: 1b6ba3c85d0c4d9a5cba4f95fb08232b28cdc32d
+    pagina: 0
+    tarifa: 4
+  '4:1':
+    empremta: e8a7a068172007e4b3692193a9f8a5989301483f
+    pagina: 1
+    tarifa: 6
+  '5:1':
+    empremta: 1f5f3e6c6f6759bdab57785fe3a5a1fd2bb30212
+    pagina: 2
+    tarifa: 8
+  '5:2':
+    empremta: 9ff83f3f180233062f78dc452994880e6548f117
+    pagina: 3
+    tarifa: 9
+  '6:1':
+    empremta: 8befd0f7ca91aabe40c3bccc192cc80292977228
+    pagina: 4
+    tarifa: 13
+  '6:2':
+    empremta: 42d0aafccc69ce654ba9902aafa4fabd4f1a1f07
+    pagina: 5
+    tarifa: 14
+  '7:1':
+    empremta: 4ad4f97d30369eb348409228991ba337b7580089
+    pagina: 6
+    tarifa: 16
+  '7:2':
+    empremta: 6839f6901e7c3b75af8d261592e63b90f51955f3
+    pagina: 7
+    tarifa: 17
+  '8:1':
+    empremta: 5f44a9e435047d647da9735ff81b0a334ff7c02c
+    pagina: 8
+    tarifa: 24
+  '9:1':
+    empremta: 5a8fdf57c5398725311c1638e81c14f6c6e834ce
+    pagina: 9
+    tarifa: 27
+2:
+  '17:1':
+    empremta: 870cc8e9546df4be942a0acaff87075c984e959b
+    pagina: 15
+    tarifa: 50
+  '17:2':
+    empremta: 9849c86065133e355ba54de2d079cb41e59e394e
+    pagina: 16
+    tarifa: 51
+  '18:1':
+    empremta: 26df0603d078f17da583d039ed846fb781ad54f1
+    pagina: 17
+    tarifa: 55
+  '18:2':
+    empremta: 722ae7f1f1c8ecf9d8e8b7ba3113bd3d9488c57d
+    pagina: 18
+    tarifa: 56
+3:
+  '24:1':
+    empremta: 6bfe773857c7dab36ef35db4e7a839bddc181106
+    pagina: 19
+    tarifa: 68
+  '24:2':
+    empremta: 8fbc5ed9c5f511fcfebb1200cab1aaa731beb2ac
+    pagina: 20
+    tarifa: 69
+  '25:1':
+    empremta: 57d5caff9ba1f682460844eb417b397d05810376
+    pagina: 21
+    tarifa: 75
+  '26:1':
+    empremta: 63f7019fc568057703e71f8c253a6b634398121e
+    pagina: 22
+    tarifa: 80
+  '26:2':
+    empremta: 7e1f13d72622b4d77240773de1cb7e3a3656950d
+    pagina: 23
+    tarifa: 81
+4:
+  '33:1':
+    empremta: 9d104a6d44537abb1cab20b7eff7cbce6d02e0bf
+    pagina: 24
+    tarifa: 109
+  '33:2':
+    empremta: 613cfeee1453f6824aaf34e601e51e0377022ef4
+    pagina: 25
+    tarifa: 110
+  '34:1':
+    empremta: 747dd3d6f5acae9345021f9ecd4493a9cea2f3df
+    pagina: 26
+    tarifa: 114
+  '34:2':
+    empremta: c85a91797b5d443a345104784712a56c864db5f4
+    pagina: 27
+    tarifa: 115
+  '35:1':
+    empremta: 81203105677299af6d008135edab450cb1d7c823
+    pagina: 28
+    tarifa: 122
+  '35:2':
+    empremta: bd4276b98a9ef15b015bb08e9d6cba839f4c4684
+    pagina: 29
+    tarifa: 123
+  '36:1':
+    empremta: 1fd5d0f0de56d1dfc5fb38763111c35c0c78959a
+    pagina: 30
+    tarifa: 127
+  '36:2':
+    empremta: ff2e19bb97c8687023798eeaac8d62ccf78847bb
+    pagina: 31
+    tarifa: 128
+  '37:1':
+    empremta: e4a6f4a1c26625fa466e23ec554de172b9102279
+    pagina: 32
+    tarifa: 135
+  '37:2':
+    empremta: e381d2da15f6d2d5ba34277793cb30f0d6d99240
+    pagina: 33
+    tarifa: 136
+  '38:1':
+    empremta: e58dc014432dc499faef234e2fbecb39f9fc4dfa
+    pagina: 34
+    tarifa: 140
+  '38:2':
+    empremta: 94791954aa49d321644db27931f5496409728342
+    pagina: 35
+    tarifa: 141
+5:
+  '44:1':
+    empremta: 7aa1f4512c36d239d7ba575ea9f5fb73012c90cb
+    pagina: 36
+    tarifa: 154
+  '44:2':
+    empremta: ef57e3c721ad40b7e43319f1d16d407505cf9ef2
+    pagina: 37
+    tarifa: 155
+  '45:1':
+    empremta: cf476afe868dfe058d169fe99c7f8777cc8e0cd6
+    pagina: 38
+    tarifa: 166
+  '46:1':
+    empremta: b2edacb33952ba09f39a5b21864e531ecf3a9523
+    pagina: 39
+    tarifa: 171
+  '46:2':
+    empremta: 368d6793ce58efc7fb73f64d083a7c4a2ea93387
+    pagina: 40
+    tarifa: 172
+  '47:1':
+    empremta: e04b091232f3a8106fbfe9497206bb750a79aefd
+    pagina: 41
+    tarifa: 179
+  '47:2':
+    empremta: ca2ceaa0ae049738ecc4d8a51a7674dcf20a1299
+    pagina: 42
+    tarifa: 180
+  '48:1':
+    empremta: 23a8280d6e3d518489eb8c82e29948406f2a2b37
+    pagina: 43
+    tarifa: 185
+  '48:2':
+    empremta: 78a029045f1f4004841acf2ae17f06dd63f9cef3
+    pagina: 44
+    tarifa: 186
+  '49:1':
+    empremta: 1a42be5af41c9c75710da0c92ec51953d1fb5520
+    pagina: 45
+    tarifa: 192
+  '49:2':
+    empremta: d0b3e004edc18a457fe5c678fa7e673bd717983d
+    pagina: 46
+    tarifa: 193
+  '50:1':
+    empremta: b7a1f9d30b7e6000864c28b1dd82c15c07d5025c
+    pagina: 47
+    tarifa: 196
+  '50:2':
+    empremta: ab2ed9cc2b3c3bf149595721fb1006b83c744d8c
+    pagina: 48
+    tarifa: 197
+6:
+  '56:1':
+    empremta: 1848e72fd2724eb38316bc9765895e69184e7da6
+    pagina: 49
+    tarifa: 210
+  '57:2':
+    empremta: 2a465d88e3705e4b55fd1423507ffdb5b36e07fa
+    pagina: 50
+    tarifa: 218
+  '58:2':
+    empremta: d558336bd413b23f251aeddcef7227e92add2444
+    pagina: 51
+    tarifa: 224
+  '59:1':
+    empremta: 944863f658072efae92970f690c4956569e4a963
+    pagina: 52
+    tarifa: 232
+  '59:2':
+    empremta: b2c7f5fe0026f687f336677d6e7e45b68a7fd1c5
+    pagina: 53
+    tarifa: 233
+  '60:1':
+    empremta: bd1adc5f6e27f65ed7c4b73f1642ace3a12ea05b
+    pagina: 54
+    tarifa: 239
+7:
+  '66:1':
+    empremta: 733f3fd5ed4846134d7d7cc25ba7e4df0e258ba4
+    pagina: 55
+    tarifa: 251
+  '66:2':
+    empremta: cf0b40e75e25e7acb8e5713563feda5dd5e5c685
+    pagina: 56
+    tarifa: 256
+  '66:3':
+    empremta: fb93d95123b5723513ae920df6941467364f81cb
+    pagina: 57
+    tarifa: 257
+  '68:1':
+    empremta: f744bbf2d99119a1051d0d3b99e0de698b47095c
+    pagina: 58
+    tarifa: 267
+  '68:2':
+    empremta: a0dd6690eeb01b2e441d6e02328db0f2ad27e5d4
+    pagina: 59
+    tarifa: 268
+  '69:1':
+    empremta: 300e34288081634ea1732d98744919da12971668
+    pagina: 60
+    tarifa: 272
+  '69:2':
+    empremta: 276837d6f1d326d298465e5ffce21ffce8ce7b43
+    pagina: 61
+    tarifa: 273
+  '70:1':
+    empremta: 6fc58db0dfc4f1d64f39d6547921a213882c0cac
+    pagina: 62
+    tarifa: 278
+8:
+  '76:1':
+    empremta: 8427414d5e84e55b7599dc0a4d4fbad61d5f96db
+    pagina: 63
+    tarifa: 289
+  '76:2':
+    empremta: 09c8f307aa7c89b175d1d3f298c64838fd16d2e4
+    pagina: 64
+    tarifa: 290
+  '77:1':
+    empremta: 40515923e15e8a67262f3dd39595c3c85a5e9769
+    pagina: 65
+    tarifa: 293
+  '78:1':
+    empremta: 8636add271bb20c032d20af602e086853d38c54f
+    pagina: 66
+    tarifa: 300
+  '79:1':
+    empremta: e85cb97a04b2fb884ed4136c8b68d19e59b718c7
+    pagina: 67
+    tarifa: 305
+  '80:1':
+    empremta: d53a87c923126eae63ffe6c527e87fde549fa345
+    pagina: 68
+    tarifa: 301
+  '80:2':
+    empremta: 4a6c519af444b1f9de5c77df66634b6b2877b5a6
+    pagina: 69
+    tarifa: 307
+  '81:1':
+    empremta: ea72febf711eaff2b80ed95166734bf48d200d0b
+    pagina: 70
+    tarifa: 314
+  '83:1':
+    empremta: 6a72d9216f899b822097003ec0857135aa769644
+    pagina: 71
+    tarifa: 316
+  '84:1':
+    empremta: bee2390d5aedc94d52442f2794ae7a937feee8d7
+    pagina: 72
+    tarifa: 321
+  '85:2':
+    empremta: d46b473b1da8dc14c4f4e8ce063cb072c1203158
+    pagina: 73
+    tarifa: 323
+  '85:3':
+    empremta: 5804f2b600a2683179dca4898774da93da1186f8
+    pagina: 74
+    tarifa: 324
+9:
+  '100:2':
+    empremta: a9436cd8d5f84b10855b4406e85bc000a632cb26
+    pagina: 80
+    tarifa: 381
+  '95:1':
+    empremta: bb8f0b06e3ab117ae4ca1157069679d3c766bb21
+    pagina: 75
+    tarifa: 345
+  '97:1':
+    empremta: c7b38c0c24b0b206e43ba4fedfd3cf7aa8648828
+    pagina: 76
+    tarifa: 369
+  '98:1':
+    empremta: 853ea67c6dc0f41bc4791262f3e897f863a4a849
+    pagina: 77
+    tarifa: 371
+  '99:1':
+    empremta: 236044c12a9f6187c3505dbd84befec025b250f1
+    pagina: 78
+    tarifa: 376
+  '99:2':
+    empremta: 7f5c009297b554aa544f3b6aaf10298b955c422c
+    pagina: 79
+    tarifa: 377
+10:
+  '106:1':
+    empremta: d71d23f08e490250baeb59311a79edfdabaf76ee
+    pagina: 81
+    tarifa: 394
+  '109:1':
+    empremta: 74ee3b13e497686639543f3cc36d743d2f19a067
+    pagina: 82
+    tarifa: 404
+  '111:1':
+    empremta: 2d2b09f80f7f470b842742079c64337fe9c25381
+    pagina: 83
+    tarifa: 413
+12:
+  '139:1':
+    empremta: 4717d83923b0c0fb3fff40a84a9ed322a6018e6c
+    pagina: 84
+    tarifa: 501
+  '140:1':
+    empremta: 325cb027609c811dbc4879aaa47f2d35d3d5a814
+    pagina: 85
+    tarifa: 502
+  '141:1':
+    empremta: 81062899958cd3775a19923df0ef4f81d243d976
+    pagina: 86
+    tarifa: 503
+  '142:1':
+    empremta: a1e8ecdadb9d3dd48857f09a95da565a6dbc79b1
+    pagina: 87
+    tarifa: 510
+  '142:5':
+    empremta: e4e5fd8d05e499992fec1d8a38d2031ca28f123a
+    pagina: 88
+    tarifa: 519
+  '143:1':
+    empremta: 8209002d4fae54c845a5af182ace8d01254bb6b3
+    pagina: 89
+    tarifa: 520
+  '143:2':
+    empremta: dbcc5ffca92f059485f6fbbfc45a83b7372ed32e
+    pagina: 90
+    tarifa: 523
+  '144:1':
+    empremta: 59d788d8aa225b970a8ceb7d7ad8cfa93a4e2b47
+    pagina: 91
+    tarifa: 540
+  '144:11':
+    empremta: c0dfccd6191519e8c32c6a7f847afd13960b4df9
+    pagina: 95
+    tarifa: 570
+  '144:2':
+    empremta: ac8e7fe0cc1f180d38e476c3d28e4c881855d905
+    pagina: 92
+    tarifa: 541
+  '144:3':
+    empremta: 97789be325d7f2f56f4f880820c20de99152e098
+    pagina: 93
+    tarifa: 542
+  '144:9':
+    empremta: 7e1515de5f82943d4b7144273f2e20c36faef8ed
+    pagina: 94
+    tarifa: 563
+  '145:2':
+    empremta: 948910cf9133fb4f48f1115499bdb9a8ac0f0808
+    pagina: 96
+    tarifa: 574
+  '145:3':
+    empremta: 5e6ddbbc8da05bfe510a6c07053630d0975066e2
+    pagina: 97
+    tarifa: 575
+  '145:4':
+    empremta: a4c23ebdfb3bc98faaf3f7c9ee0bbba2f073f343
+    pagina: 98
+    tarifa: 578
+  '145:6':
+    empremta: 5edcb0e1d489796818cd18d8c05f643ecce5ad96
+    pagina: 99
+    tarifa: 582
+13:
+  '151:1':
+    empremta: 68cd0ea0cf82d30f6adb62d96e177d8afabb2abd
+    pagina: 100
+    tarifa: 593
+  '151:3':
+    empremta: 86fcd0ab465688061911132194e42da63642fb63
+    pagina: 101
+    tarifa: 595
+  '152:1':
+    empremta: b66c358b4d559f58b2ca70827ca68618c6fc9daa
+    pagina: 102
+    tarifa: 607
+  '152:2':
+    empremta: 862dd954f7036093739a3b73a4308c1e2c8ca407
+    pagina: 103
+    tarifa: 608
+  '153:1':
+    empremta: 78fb9ef6f1d90e632a964e647ed5aa64fa95e983
+    pagina: 104
+    tarifa: 611
+  '154:1':
+    empremta: 50d912b8bd42c486f193550a659401140c8f7c3d
+    pagina: 105
+    tarifa: 612
+  '155:1':
+    empremta: 062d7524bd35f528ea4e3524578d1a834d8abda4
+    pagina: 106
+    tarifa: 616
+  '156:1':
+    empremta: 6a98310f586be2854adb40425b0127b257d393c8
+    pagina: 107
+    tarifa: 617
+  '157:1':
+    empremta: b8e92eba7aa96dce20a5a95ebccfc7c721278f2d
+    pagina: 108
+    tarifa: 620
+  '157:2':
+    empremta: 26b3acbf0ebd3051c2459e3b265c394fadb6a1d7
+    pagina: 109
+    tarifa: 621
+  '159:1':
+    empremta: aacf25a0ca74843bdd563c33072f176afb19aeed
+    pagina: 110
+    tarifa: 634
+  '159:2':
+    empremta: f87feed7be2b18c418f364ac25bc6b1f5d963a95
+    pagina: 111
+    tarifa: 635
+  '160:1':
+    empremta: 293e023d6c6362a9a10d9192c1262cb26dab4d19
+    pagina: 112
+    tarifa: 639
+14:
+  '166:2':
+    empremta: aee43c1500dc88de0d9c54231d356bd13b019ee1
+    pagina: 113
+    tarifa: 666
+  '167:2':
+    empremta: 36a3992f3447aea8178a0156a7b1e1911ec7bc40
+    pagina: 114
+    tarifa: 670
+  '168:1':
+    empremta: 20cb3a3a496c9f85ec95ad61008d6d0339efd298
+    pagina: 115
+    tarifa: 676
+  '170:1':
+    empremta: c9ea2f61d7e9723b0bed1e8b4dabe725977d199b
+    pagina: 116
+    tarifa: 678
+  '171:1':
+    empremta: 13dc0cf9f8e922a7dbfd367a24bdb2388a8546ff
+    pagina: 117
+    tarifa: 679
+  '172:1':
+    empremta: 347121562d631a00bf67f5df1afb681e1059eea7
+    pagina: 118
+    tarifa: 692
+  '173:1':
+    empremta: bff6b484fa228f0baadd6682ff8b1e5e67f9f71b
+    pagina: 119
+    tarifa: 694
+  '174:1':
+    empremta: 3a3b0f6508768986e81e9206aee9a8872fbb8bf6
+    pagina: 120
+    tarifa: 695
+  '175:1':
+    empremta: c9bb1879f021a10cdd1f9a404f561972647fb91d
+    pagina: 121
+    tarifa: 701
+  '175:2':
+    empremta: 3d8e2dbeb834f393ead37b0ef8ec0dca6b33c9a7
+    pagina: 122
+    tarifa: 702
+  '176:1':
+    empremta: 3843e1651b5d3dc3ff1875007819f75287809122
+    pagina: 123
+    tarifa: 712
+  '176:2':
+    empremta: 729a9f23b4e36f2f500c1f18a817a4f5f70bd442
+    pagina: 124
+    tarifa: 713
+  '177:1':
+    empremta: 7d6f5f8322eb3c8115be2f1916b1fe912eab74d9
+    pagina: 125
+    tarifa: 718
+  '178:1':
+    empremta: 330ff57b410e71898c46f7df7cd05e2e6dbe41fe
+    pagina: 126
+    tarifa: 719
+  '179:1':
+    empremta: e4ef68c8a679f50032e295566cdcb9744b7c44b8
+    pagina: 127
+    tarifa: 723
+  '180:1':
+    empremta: 17338bfeff7a538c12d36db64157d7a1a495c383
+    pagina: 128
+    tarifa: 724
+15:
+  '186:1':
+    empremta: 3fae9fe43b20084c06e3ca324dd634469d4484ec
+    pagina: 129
+    tarifa: 736
+  '186:2':
+    empremta: 0345c773ea5abd6f5b3ece5394d4a45bdcb9c797
+    pagina: 130
+    tarifa: 737
+  '187:1':
+    empremta: fdf14625766fa7ab012d2bf86b6ea58731a240ac
+    pagina: 131
+    tarifa: 740
+  '189:1':
+    empremta: 430c72d9796716093b4556114e53ce18f382d365
+    pagina: 132
+    tarifa: 745
+  '190:1':
+    empremta: daf33b2275313f53b330746b6b5b9bb314a1f901
+    pagina: 133
+    tarifa: 746
+  '191:1':
+    empremta: 2360b75660c7cf9787597d6ff265930eef183e51
+    pagina: 134
+    tarifa: 751
+  '191:2':
+    empremta: 3fd66e5af9dacbd069469202f91e056dd8851e4e
+    pagina: 135
+    tarifa: 752
+  '192:1':
+    empremta: 3ed76440e8b979b266e15c73d721439fe14da02f
+    pagina: 136
+    tarifa: 755
+  '193:1':
+    empremta: d5c4610814c8cd29694770c0b0454a78d056091d
+    pagina: 137
+    tarifa: 757
+  '195:1':
+    empremta: c2415da22efd28620671723e14b177789e0d038b
+    pagina: 138
+    tarifa: 759
+  '196:1':
+    empremta: 3c174029843a8ecfaa97e1e868634bf59f7d858d
+    pagina: 139
+    tarifa: 760
+  '197:1':
+    empremta: eb5f1ea7d9a0dc945638fea53c8876a38820152c
+    pagina: 140
+    tarifa: 767
+  '199:1':
+    empremta: 724fcc9284de4ba41bb669e7f90b301c169efc0d
+    pagina: 141
+    tarifa: 769
+  '201:1':
+    empremta: 7d4dccc44ba2d0e37d9f738d7271bdc9de1deee1
+    pagina: 142
+    tarifa: 774
+  '202:1':
+    empremta: 49ca4c12e36c4e031943c3476f35007a4a1e0f72
+    pagina: 143
+    tarifa: 776
+  '203:1':
+    empremta: d756dcf5e72e21369a147e14a68a0b9e69260d8f
+    pagina: 144
+    tarifa: 777
+  '204:1':
+    empremta: 708bd4455ae69d0e38a62ffe75c68a010b0bc720
+    pagina: 145
+    tarifa: 778
+  '205:1':
+    empremta: c896bc23e92b6833a296528a602814e9dae9ec82
+    pagina: 146
+    tarifa: 781
+  '206:1':
+    empremta: 6511d9786aa2b3d2e15b3b04f76f75e45452843c
+    pagina: 147
+    tarifa: 782
+  '207:1':
+    empremta: 771d8682aecf3081766463aafa79436e99c63414
+    pagina: 148
+    tarifa: 783
+  '208:1':
+    empremta: 1f3730194a0b6a3c10f7d0bf691f553f3864a262
+    pagina: 149
+    tarifa: 787
+  '210:1':
+    empremta: c559e52f5d35cac8d9c129ed7104fd59ef00f86a
+    pagina: 150
+    tarifa: 790
+  '211:1':
+    empremta: 84da45de9280205bede982d6c6e39ca181db3d89
+    pagina: 151
+    tarifa: 795
+  '211:2':
+    empremta: a9380dd174421e0a08d30a39c548b4c46c8c3d0b
+    pagina: 152
+    tarifa: 796
+  '214:1':
+    empremta: 3071c0cd662d738cce284b3a878634c769e6e817
+    pagina: 153
+    tarifa: 802
+  '215:1':
+    empremta: 7c32bbdf9a554a0b5648f39afe97ce06d604b85c
+    pagina: 154
+    tarifa: 803
+  '216:1':
+    empremta: 1416f7b87ce79ca32801908c6d4228939a7d8ef1
+    pagina: 155
+    tarifa: 809
+16:
+  '226:1':
+    empremta: 0b3c5c1f4b66b3c0094193cbda97aa99226bae62
+    pagina: 156
+    tarifa: 842
+  '230:1':
+    empremta: 300e64f4a34832d9fbe8f55faf5980f8802207a7
+    pagina: 157
+    tarifa: 852

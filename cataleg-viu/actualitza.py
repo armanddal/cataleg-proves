@@ -134,6 +134,9 @@ def regenera_grup(cfg, n):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=1800)
     if r.returncode != 0 or not os.path.exists(sortida + '.pdf'):
         raise RuntimeError('el generador ha fallat (codi %s): %s' % (r.returncode, (r.stderr or r.stdout)[-600:]))
+    for l in r.stdout.splitlines():     # avisos de maquetació del generador: han de sortir al registre (si no, es perden en silenci)
+        if re.search(r"IMATGE QUE FALTA|CODI TALLAT|CAPÇALERA que no cap|capçalera sense (EN|FR|DE|alemany)|títol de taula sense|queda tallat|s'ha editat", l):
+            print('    G%02d: %s' % (n, l))
     pags = pagines_pdf(sortida + '.pdf')
     if pags < 1:
         raise RuntimeError('el PDF generat no té pàgines')
