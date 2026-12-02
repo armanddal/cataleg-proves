@@ -22,6 +22,10 @@ img { display: block }
 .cap-ext > div { width: 100%; line-height: 1.18 }
 .cap-ext .ce-es.amb { border-bottom: 1px solid #fff; padding-bottom: .03cm; margin-bottom: .06cm }
 .cap-ext .ce-x { font-size: .66em; line-height: 1.2; margin-top: .02cm }
+/* capçalera E/F/D d'una pàgina de la tarifa tornada a escriure (refes_capcalera_ef): la lletra de la tarifa, no la del títol ES */
+.cap-ext.cap-ef { font: 400 12.5pt 'Franklin Gothic Book', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif }
+.cap-ext.cap-ef > div { line-height: 1.3 }
+.cap-ext.cap-ef .lt { font-size: 7pt; margin-right: .25cm }
 
 /* peu */
 .peu { position: absolute; left: 0; bottom: 0; width: 21cm; height: 1.4cm }
@@ -58,6 +62,9 @@ figure img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; objec
 .nota-caixa img { height: 1.8cm }
 .tau-box { padding: 0 .7cm; flex: none; margin-top: .2cm }
 .tau { width: 100%; border-collapse: collapse; table-layout: fixed; font: 10pt Calibri, Carlito, Arial, sans-serif }
+/* --esc: taula amb massa columnes per a la lletra normal (taula_html): tota la lletra es redueix igual */
+.tau[style*="--esc"] { font-size: calc(10pt * var(--esc)) } .tau[style*="--esc"] td.cod { font-size: calc(10pt * var(--esc)) }
+.accessoris .tau[style*="--esc"] { font-size: calc(9pt * var(--esc)) } .tau[style*="--esc"] th.eur { font-size: calc(20pt * var(--esc)) }
 .tau th, .tau td { border: 1px solid #000; text-align: center; padding: 0 .08cm }
 .tau thead th { background: var(--taronja-icones); color: #fff; height: 1.25cm; font-weight: normal }
 .tau th.eur { background: #0a0acd; font-size: 20pt; font-weight: bold }
@@ -285,7 +292,8 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 
 /* accessoris amb la disposició de la tarifa original (posicions del .pub): files repartides per tota l'alçada, fotos grans (Sergi 30/11) */
 .acc-pub { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding-top: .1cm }
-.acc-fila { display: flex; align-items: flex-end; flex: 0 1 auto; min-height: 0 }
+.acc-fila { display: flex; align-items: flex-start; flex: 0 1 auto; min-height: 0 }
+.acc-pub.una { justify-content: flex-start; padding-top: .6cm }
 .acc-pub .acc-card { flex: none; min-height: 0; max-height: 100% }
 .acc-pub .acc-fotos { flex: 0 1 auto; min-height: 1.6cm; justify-content: space-evenly; gap: .2cm; padding-bottom: .15cm }
 .acc-pub .acc-fotos img { max-width: 100%; max-height: 100%; flex: 0 1 auto; min-width: 0; min-height: 0; object-fit: contain }
@@ -302,3 +310,8 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 .page:has(.chip:not(:has(img))) .insig { padding-top: .75cm }
 .chip img.marc { box-sizing: border-box; border: 1.2pt solid #fff; padding: .12cm .1cm }
 .card-bar, .card-vora { z-index: 2 }      /* les fotos de l'índex porten fons blanc: mai tapen la barra ni el filet (Sergi 30/11) */
+
+/* 1/12: pàgina d'accessoris de la tarifa amb moltes taules (G16 p856-857): files baixes i lletra petita, com l'original, en lloc de partir-la */
+.acc-pub.compacte { justify-content: flex-start; gap: .3cm; padding-top: .3cm }
+.acc-pub.compacte .tau tbody td { height: .47cm; font-size: 8pt } .acc-pub.compacte .tau td.cod { font-size: 8pt }
+.acc-pub.compacte .tau thead th { height: .6cm } .acc-pub.compacte .tau th.eur { font-size: 11pt }

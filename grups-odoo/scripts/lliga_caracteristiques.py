@@ -9,7 +9,9 @@ Només es lliguen les diapositives amb el text equivalent al de l'original (mate
 Escriu dades/caracteristiques-original.yaml i assets/pagines-originals/caracteristiques.pdf (només les pàgines lligades).
 Cal executar-lo al Mac (necessita la tarifa original sencera) i les diapositives baixades a treball/slides/:
     python scripts/lliga_caracteristiques.py [--tarifa ~/dev/tarifa-nova/cataleg_original_web.pdf]
-Tornar-lo a executar després d'editar diapositives NO les torna a l'original si el text ha canviat."""
+Tornar-lo a executar després d'editar diapositives NO les torna a l'original si el text ha canviat.
+dades/caracteristiques-forcades.yaml: diapositives amb un error de contingut que es lliguen igualment a la pàgina de la tarifa indicada
+(mentre ningú no corregeixi la diapositiva: si se n'edita, l'empremta canvia i surt la diapositiva)."""
 import argparse, collections, difflib, hashlib, json, os, re, sys, unicodedata
 import fitz
 import yaml
@@ -24,7 +26,12 @@ CM = 72 / 2.54
 def paraules(pg):
     """Paraules del cos (sense capçalera ni peu), comparables entre l'export de Slides i la tarifa: les lligadures («ti», «tt», «fi»...)
     s'extreuen malament a totes dues, així que es treuen les lletres t, i, f, l i els dígits enganxats dins d'una paraula."""
-    t = pg.get_text('text', clip=fitz.Rect(0, 2.7 * CM, pg.rect.width, pg.rect.height - 1.5 * CM))
+    # el peu («Grupo N - AAAA/MM» i el número) es treu per contingut: a la tarifa l'última línia de text arriba a tocar del peu
+    # i un retall fix de 1,5 cm la deixava fora (G4 p4-5, 1/12)
+    baix = pg.rect.height - 1.5 * CM
+    peu = [w for w in pg.get_text('words', clip=fitz.Rect(0, pg.rect.height - 3 * CM, pg.rect.width, pg.rect.height)) if w[4] == 'Grupo']
+    if peu: baix = min(w[1] for w in peu) - 1
+    t = pg.get_text('text', clip=fitz.Rect(0, 2.7 * CM, pg.rect.width, baix))
     t = re.sub(r'-[ \t]*\n', '', t)
     t = unicodedata.normalize('NFKD', t).lower().replace('&', '')
     t = ''.join(c for c in t if not unicodedata.combining(c))
@@ -41,19 +48,31 @@ def diferencies(a, b):
     """(paraules de la diapositiva que no són a l'original, paraules de l'original que no són a la diapositiva), tolerant petites
     diferències d'extracció (paraula partida o amb una lligadura mal llegida)."""
     sa, sb = list((a - b).elements()), list((b - a).elements())
+    # a la tarifa les lligadures («tt», «ti») sovint s'extreuen com a xifres enganxades a la paraula («ac2», «6me», «s2un22ror2»):
+    # en una paraula de l'original amb 2 lletres o més, les xifres són brossa i es treuen (a la diapositiva, no: allà una xifra és dada)
+    brossa = lambda v: re.sub(r'\d', '', v) if sum(c.isalpha() for c in v) >= 2 and any(c.isdigit() for c in v) else v
+    junk = [brossa(v) for v in sb if brossa(v) != v]
+    sb = [brossa(v) for v in sb]
     for w in list(sa):
-        m = next((v for v in sb if difflib.SequenceMatcher(None, w, v).ratio() >= .85 and re.sub(r'\D', '', w) == re.sub(r'\D', '', v)), None)
+        if w in sb:
+            sa.remove(w); sb.remove(w); continue
+        # una lligadura també surt com una lletra de més (g, d, v o h): «ed»/«ved», «boom»/«bovom»
+        m = next((v for v in sb if (difflib.SequenceMatcher(None, w, v).ratio() >= .85 and re.sub(r'\D', '', w) == re.sub(r'\D', '', v))
+                  or (len(v) == len(w) + 1 and len(w) >= 2 and any(v[:k] + v[k + 1:] == w and v[k] in 'gdvh' for k in range(len(v))))), None)
         if m:
             sa.remove(w); sb.remove(m); continue
         for i, v in enumerate(sb):          # una paraula partida en dues en una de les extraccions
             v2 = next((u for u in sb[i + 1:] + sb[:i] if v + u == w), None)
             if v2:
                 sa.remove(w); sb.remove(v); sb.remove(v2); break
-    junt = ''.join(sb)
-    for w in list(sa):
+    junt = ''.join(v for v in sb if not (v.isdigit() and int(v) <= 30))     # els números d'etiqueta (a sota) no compten
+    junt_brossa = ''.join(v for v in junk if v in sb)       # paraules curtes: només dins d'una paraula de l'original amb lligadures
+    for w in sorted(sa, key=len, reverse=True):
         if len(w) >= 4 and w in junt:
-            sa.remove(w); junt = junt.replace(w, '', 1)
-    sb = [junt] if len(junt) > 3 else []
+            sa.remove(w); junt = junt.replace(w, '', 1); junt_brossa = junt_brossa.replace(w, '', 1)
+        elif len(w) >= 2 and not w.isdigit() and w in junt_brossa:
+            sa.remove(w); junt = junt.replace(w, '', 1); junt_brossa = junt_brossa.replace(w, '', 1)
+    sb = [junt] if len(junt) > (6 if not sa else 3) else []      # restes curtes només a l'original: trossos de paraules partides per lligadures
     # els números solts de 1 a 30 són les etiquetes de les fotos (a l'original van enganxats a una paraula o són dibuix)
     etiqueta = lambda w: w.isdigit() and int(w) <= 30
     sa = [w for w in sa if not etiqueta(w)]
@@ -82,6 +101,8 @@ def main():
     grups = grups_tarifa(orig)
     cache = {}
     mapa = yaml.safe_load(open(os.path.join(ROOT, 'slides-pagines.yaml'), encoding='utf8'))
+    f_forc = os.path.join(ROOT, 'dades', 'caracteristiques-forcades.yaml')
+    forcades = (yaml.safe_load(open(f_forc, encoding='utf8')) or {}) if os.path.exists(f_forc) else {}
     lligades, no = {}, []
     pagines = {}      # índex original -> índex dins del PDF de sortida
     for grup, claus in mapa.items():
@@ -100,6 +121,10 @@ def main():
                 no.append((grup, clau, sid, 'grup no trobat a la tarifa')); continue
             i = max(cands, key=lambda j: 2 * sum((w & cache[j]).values()) / (n + sum(cache[j].values()) + 1e-9))
             sa, sb = diferencies(w, cache[i])
+            forc = forcades.get(int(grup), {}).get(str(clau))
+            if forc:        # la diapositiva té un error de contingut (p. ex. castellà a la columna E): surt l'original, que és el bo
+                i, sa, sb = forc['tarifa'] - 1, [], []
+                print(f'FORÇADA {grup} {clau} -> pàg. {forc["tarifa"]}: {forc.get("motiu", "")}')
             if sa or sb:
                 no.append((grup, clau, sid, f'text diferent de la pàg. {i + 1}: només a la diapositiva {sa[:6]}, només a l\'original {[x[:40] for x in sb]}')); continue
             lligades.setdefault(int(grup), {})[str(clau)] = {'pagina': pagines.setdefault(i, len(pagines)), 'tarifa': i + 1, 'empremta': empremta(f)}

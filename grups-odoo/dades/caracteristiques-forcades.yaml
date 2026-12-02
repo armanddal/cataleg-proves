@@ -1,0 +1,7 @@
+# Diapositives de característiques que es lliguen a la pàgina de la tarifa original encara que el text no coincideixi,
+# perquè la diapositiva té un error de contingut i l'original és el correcte. Ho llegeix scripts/lliga_caracteristiques.py.
+# grup -> clau de slides-pagines.yaml -> {tarifa: pàgina de cataleg_original_web.pdf, motiu}
+3:
+  '25:2':
+    tarifa: 76
+    motiu: la columna E de la diapositiva porta el text en castellà; l'original (p76) el porta en anglès (1/12)
