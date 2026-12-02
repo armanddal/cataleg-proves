@@ -112,7 +112,7 @@ def main():
                 no.append((grup, clau, sid, 'sense còpia baixada')); continue
             s = fitz.open(f)
             w = paraules(s[0]); n = sum(w.values())
-            if n < 20:
+            if n < 20 and not forcades.get(int(grup), {}).get(str(clau)):
                 no.append((grup, clau, sid, 'diapositiva sense text comparable')); continue
             for i in grups.get(int(grup), []):
                 cache.setdefault(i, paraules(orig[i]))

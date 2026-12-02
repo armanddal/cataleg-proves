@@ -5,3 +5,7 @@
   p41:wok: assets/g1/icona-gofres.png
   p42:wok: assets/g1/icona-crepera.png
   p43:wok: assets/g1/icona-crepera.png
+# G10 p30 (1/12 tercera volta): la columna «PARA / FOR / POUR» és el diàmetre (Ø) a l'original (p420), no el tub de conductes.
+10:
+  p30:diametre_conducte: assets/g10/icona-diametre-o.png
+  p30:para: assets/g10/icona-diametre-o.png

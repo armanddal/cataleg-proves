@@ -37,6 +37,7 @@ icones:
   dimensions_cesta:    icona-dimensions_cesta.jpg          # 7
   mesures_interiors:   icona-mesures_interiors.jpg         # 5
   portes:              icona-portes.jpg                    # 3
+  altura_mm:           icona-altura.png                    # G16 taula GN 2/3 (2/12): l'original hi porta la fletxa ↕, no el text de 5 línies
 
 alies:
   mesures_text: mesures

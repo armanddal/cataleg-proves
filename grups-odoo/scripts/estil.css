@@ -69,6 +69,8 @@ figure img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; objec
 .tau thead th { background: var(--taronja-icones); color: #fff; height: 1.25cm; font-weight: normal }
 .tau th.eur { background: #0a0acd; font-size: 20pt; font-weight: bold }
 .tau th.tit { text-align: left; height: auto; padding: .08cm .2cm }
+body:not(.g1):not(.g2) .tau th.tit { padding-bottom: .14cm }      /* 2/12: el títol de 3 línies no toca la vora (G14 p92, G16 p41); G1 i G2 no canvien */
+body:not(.g1):not(.g2) .tau th.tit .ml-tit .l-x { line-height: 1.18 }
 .tau tbody td { height: .85cm; background: #fff }
 .tau td.preu { background: var(--beix-etiqueta) }
 .tau td.cod { font-size: 10pt }
@@ -292,7 +294,7 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 
 /* accessoris amb la disposició de la tarifa original (posicions del .pub): files repartides per tota l'alçada, fotos grans (Sergi 30/11) */
 .acc-pub { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding-top: .1cm }
-.acc-fila { display: flex; align-items: flex-start; flex: 0 1 auto; min-height: 0 }
+.acc-fila { display: flex; align-items: flex-start; flex: 0 0 auto; min-height: 0 }
 .acc-pub.una { justify-content: flex-start; padding-top: .6cm }
 .acc-pub .acc-card { flex: none; min-height: 0; max-height: 100% }
 .acc-pub .acc-fotos { flex: 0 1 auto; min-height: 1.6cm; justify-content: space-evenly; gap: .2cm; padding-bottom: .15cm }

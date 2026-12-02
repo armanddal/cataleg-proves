@@ -5,3 +5,36 @@
   '25:2':
     tarifa: 76
     motiu: la columna E de la diapositiva porta el text en castellà; l'original (p76) el porta en anglès (1/12)
+11:
+  '125:30':
+    tarifa: 452
+    motiu: la diapositiva és buida (només capçalera); a l'original la p452 és el text anglès de la p451 (G11 p59, 2/12)
+  '125:31':
+    tarifa: 453
+    motiu: la diapositiva és buida i amb fotos retallades; a l'original la p453 és el text francès de la p451 (G11 p60, 2/12)
+12:
+  '142:3':
+    tarifa: 515
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '143:5':
+    tarifa: 530
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '143:7':
+    tarifa: 531
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '143:8':
+    tarifa: 535
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '144:7':
+    tarifa: 553
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+13:
+  '151:2':
+    tarifa: 594
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '158:1':
+    tarifa: 628
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)
+  '161:1':
+    tarifa: 647
+    motiu: diferències només d'extracció (lligadures); l'original té fotos amb marc i número en quadret (2/12)

@@ -141,47 +141,16 @@ def foto_odoo(codi, grup, lect=None, img_cat=None):
         if r: return r
     p = os.path.join(IMG_ODOO, f'{codi}.jpg')
     if os.path.exists(p): return f'treball/img-odoo/{codi}.jpg'
-    if lect is None or codi in _SENSE_FOTO: return None
+    if lect is None: return None
     r = lect('product.template', 'search_read', domain=[['default_code', '=', codi]], fields=['image_1920'])
-    if not r or not r[0]['image_1920']:
-        _SENSE_FOTO.add(codi); return None
-    return _desa_foto_odoo(codi, r[0]['image_1920'])
-
-
-_SENSE_FOTO = set()     # codis dels quals Odoo no té imatge de producte (no es torna a preguntar)
-
-
-def _desa_foto_odoo(codi, b64):
+    if not r or not r[0]['image_1920']: return None
     from PIL import Image
-    p = os.path.join(IMG_ODOO, f'{codi}.jpg')
-    im = Image.open(io.BytesIO(base64.b64decode(b64)))
+    im = Image.open(io.BytesIO(base64.b64decode(r[0]['image_1920'])))
     if im.mode in ('RGBA', 'LA', 'P'):
         im = im.convert('RGBA'); fons = Image.new('RGB', im.size, 'white'); fons.paste(im, mask=im.split()[-1]); im = fons
     im = im.convert('RGB'); im.thumbnail((900, 900))
-    os.makedirs(IMG_ODOO, exist_ok=True); tmp = os.path.join(IMG_ODOO, '.%d-%s.jpg' % (os.getpid(), codi)); im.save(tmp, 'JPEG', quality=88); os.replace(tmp, p)
+    os.makedirs(IMG_ODOO, exist_ok=True); im.save(p, 'JPEG', quality=88)
     return f'treball/img-odoo/{codi}.jpg'
-
-
-def prefetch_fotos(codis, grup, lect, img_cat=None, lot=12, fils=4):
-    """Baixa en paral·lel i per lots les imatges de producte d'Odoo (image_1920) dels codis que no tenen foto de catàleg ni
-    asset: sense això es baixarien d'una en una (molt lent). Només lectura."""
-    from concurrent.futures import ThreadPoolExecutor
-    falten = []
-    for c in dict.fromkeys(codis):
-        if not c or (img_cat or {}).get(c) or c in _SENSE_FOTO: continue
-        if os.path.exists(os.path.join(IMG_ODOO, f'{c}.jpg')): continue
-        if any(U.cerca_asset(grup, f'foto-{c}.{ext}') for ext in ('jpg', 'png')): continue
-        falten.append(c)
-    lots = [falten[i:i + lot] for i in range(0, len(falten), lot)]
-
-    def baixa(l):
-        got = set()
-        for r in lect('product.template', 'search_read', domain=[['default_code', 'in', l]], fields=['default_code', 'image_1920']):
-            if r['image_1920'] and r['default_code'] in l and r['default_code'] not in got:
-                _desa_foto_odoo(r['default_code'], r['image_1920']); got.add(r['default_code'])
-        _SENSE_FOTO.update(c for c in l if c not in got)
-    if lots:
-        with ThreadPoolExecutor(max_workers=fils) as ex: list(ex.map(baixa, lots))
 
 
 # ----------------------------------------------------------------------------- plantilles del .pub
@@ -429,7 +398,6 @@ class Constructor:
         est = self.est; cfg = self.cfg
         fams = est['families']; claus = claus_families_odoo(fams)
         self.prod_per_codi = {p['default_code']: p for p in est['productes']}
-        prefetch_fotos(list(self.prod_per_codi), self.grup, self.lect, self.img_cat)
         per_fam = {}
         ids_fam = {f['id'] for f in fams}
         for p in est['productes']:
@@ -565,17 +533,24 @@ class Constructor:
     # -------------------------------------------------------------- pàgines d'accessoris
     def pagines_accessoris(self, src, grup):
         cap = self.cfg['capacitats']; cards = []   # (clau, taula, fotos)
+        fotos_usades = set()      # taules de la plantilla que ja han dut les seves fotos: dues famílies d'Odoo sobre la mateixa taula de la tarifa no les dupliquen (G14 p93, anelles)
         for it in grup:
             pl = it['pl']; t = copy.deepcopy(pl['taula'])
             t['titol'] = dict(it['noms'])
             columnes = self.columnes_taula(it['f'], pl, 'accessoris')
             t['columnes'] = self.amplia_bloc2(columnes) if pl['blocs'] == 2 else columnes
             files = self.files_familia(it['prods'], columnes, it['clau'], pl['blocs'])
-            fots_orig = self.fotos_acc.get(pl['taula']['id'], [])
+            fots_orig = [] if pl['taula']['id'] in fotos_usades else self.fotos_acc.get(pl['taula']['id'], [])
+            fotos_usades.add(pl['taula']['id'])
             maxim = max(cap['accessoris_files_per_targeta'], len(pl['taula']['files']))
             trossos_ = trocejar(files, maxim) if pl['blocs'] == 1 else [files]
             for j, ch in enumerate(trossos_):
                 t2 = copy.deepcopy(t); t2['files'] = ch
+                if j and (t2.get('pos') or {}).get('w'):
+                    # el tros següent d'una família llarga va al costat del primer, a la mateixa fila (com les taules veïnes de la tarifa), si hi cap:
+                    # abans anava a una pàgina nova gairebé buida (G13 p22, 2/12)
+                    q = t2['pos']; x = q['x'] + j * (q['w'] + .35)
+                    if x + q['w'] <= 19.7: t2['pos'] = dict(q, x=x); t2['_costat'] = True
                 cards.append((it['clau'], t2, copy.deepcopy(fots_orig) if j == 0 else [], pl['taula']['pos']['y']))
         for tn in src['taules']:                      # rètols de grup (taules «nota» sense codis) -> a la primera targeta que els segueix
             nom = U.corr('banners_manuals', self.grup, tn['id'])
@@ -583,7 +558,7 @@ class Constructor:
             for k_, c in enumerate(cards):
                 if c[3] > tn['pos']['y'] and 'banner' not in c[1]:
                     c[1]['banner'] = dict(nom); break
-        out = []; per = max(cap['accessoris_targetes_per_pagina'], len([t for t in src['taules'] if t['format'] == 'taula_producte']))
+        out = []; per = max(cap['accessoris_targetes_per_pagina'], len([t for t in src['taules'] if t['format'] == 'taula_producte']) + sum(1 for c in cards if c[1].get('_costat')))
         for j in range(0, len(cards), per):
             lot = cards[j:j + per]
             pg = copy.deepcopy(src)

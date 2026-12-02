@@ -843,7 +843,7 @@ def taula_html(ctx, t, inline=False, ample_cm=19.3):
     h += '<thead>'
     if t.get('banner'):
         h += f'<tr><th class="ban" colspan="{len(cols)}">{lang_lines(t["banner"], "ml-tit")}</th></tr>'
-    if t.get('titol'):
+    if t.get('titol') and not (inline and ample_cm < 4.0):     # targeta de menys de 4 cm (G13 p21, 2/12): el títol hi fa 4-8 línies i l'original no el porta (és el títol de la pàgina)
         tt = t['titol']
         falten = [x for x, v in (('FR', tt.get('fr') or not tt.get('en')), ('DE', not tt.get('en') or titol_de(tt))) if not v]
         if inline and falten: ctx.avisos.append(f'títol de taula sense {"/".join(falten)}: «{tt.get("es")}» | EN «{tt.get("en")}»')
@@ -1560,9 +1560,12 @@ def files_pub(p, compacte=False):
 
 
 def pagina_accessoris(ctx, p, n):
+    ctx.pag_actual = p.get('n')
     h = '<div class="page accessoris">' + capcalera(ctx, p)
     taules = [t for t in p['taules'] if t['format'] == 'taula_producte']
     disposicio, compacte = files_pub(p), False
+    if os.environ.get('DEBUG_ACC'):
+        print('ACC', p.get('n'), 'taules', len(taules), 'pos', [bool((t.get('pos') or {}).get('w')) for t in taules], 'estret', p.get('estret'), 'cont', p.get('continuacio'), 'fp', bool(disposicio), 'fpc', bool(files_pub(p, True)), file=sys.stderr)
     if not disposicio and not p.get('estret') and not p.get('continuacio'):
         disposicio = files_pub(p, True); compacte = bool(disposicio)
     if disposicio:
@@ -1578,10 +1581,10 @@ def pagina_accessoris(ctx, p, n):
             for k, t, fots in fila:
                 q = t['pos']
                 # les taules d'una fila comencen a la mateixa alçada (com a l'original), encara que tinguin més o menys files o fotos
-                h += f'<div class="acc-card" style="width:{q["w"]}cm;margin-left:{q["x"] - dreta:.3f}cm;padding-top:{sostre - alt_fotos(fots):.2f}cm">'
+                h += f'<div class="acc-card" style="width:{q["w"]}cm;margin-left:{q["x"] - dreta:.3f}cm;padding-top:calc({sostre - alt_fotos(fots):.2f}cm * var(--f,1))">'
                 if fots:
                     alt = max((f.get('pos') or {}).get('h', 3) for f in fots)
-                    h += f'<div class="acc-fotos" style="height:{alt}cm">'
+                    h += f'<div class="acc-fotos" style="height:calc({alt}cm * var(--f,1))">'
                     for f in fots:
                         fp = f.get('pos') or {}
                         src = redueix(retalla(f['asset']))
@@ -1717,6 +1720,15 @@ TIPUS = {'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_
 # Les fonts del .pub (Franklin Gothic...) no són aquí: les columnes de text d'una pàgina d'informació poden sortir més altes; es redueix
 # la mida de lletra fins que no passen del peu de pàgina.
 AJUST_JS = '''
+/* Accessoris amb la disposició del .pub (G10 p30, 2/12): les files no es comprimeixen (les fotos tapaven files de taula); si no hi caben,
+   les fotos es redueixen (factor --f, fins al 45 %) i la separació entre files s'estreny. */
+window.addEventListener('load', function(){
+  document.querySelectorAll('.acc-pub').forEach(function(a){
+    function alt(){ var k = a.children, u = k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top; return u; }
+    var f = 1, n = 0;
+    while (alt() > a.clientHeight - 2 && f > .45 && n++ < 40) { f -= .03; a.style.setProperty('--f', f.toFixed(2)); }
+  });
+});
 /* Escala de les fotos segons l'amplada real del producte (Sergi 30/11: un de 800 mm no es pot veure més gran que un de 1200 mm).
    Només entre mobles de terra comparables (mateix fons i alt, alt de 700 mm o més, amplada almenys un 20 % diferent) i només si queden invertits: el més estret
    es dibuixa tan ample o més que el més ample. Llavors (i només llavors) es redueix l'estret; mai per sota del 75 %. */
@@ -1854,8 +1866,8 @@ def construeix_html(dades, preus, estrenyer=None):
     ctx = Ctx(dades, preus)
     vars_ = ':root{' + ''.join(f'--{k.replace("_", "-")}:{v};' for k, v in ctx.colors.items()) + '}'
     cos = [TIPUS[p['tipus']](ctx, p, i) for i, p in enumerate(dades['pagines'], 1)]
-    doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarifa Eurast - Grupo %s</title><style>%s\n%s</style></head><body>%s<script>%s</script>%s</body></html>'
-           % (ctx.grup, vars_, CSS, '\n'.join(cos), AJUST_JS, AJUST_TITOL_JS))
+    doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarifa Eurast - Grupo %s</title><style>%s\n%s</style></head><body class="g%s">%s<script>%s</script>%s</body></html>'
+           % (ctx.grup, vars_, CSS, ctx.grup, '\n'.join(cos), AJUST_JS, AJUST_TITOL_JS))
     doc = re.sub(r'(TARIFA|PRICE LIST|TARIF) □ ', r'\1 · ', doc)      # portada: separador d'idiomes
     doc = re.sub(r' {2,}', ' ', doc.replace('\u25a1', ''))          # □ = glifo que no existeix (número de referència del .pub): mai ha de sortir al paper
     return doc, ctx
@@ -1913,6 +1925,7 @@ def renderitza(dades, preus, sortida):
     for passada in range(4):
         doc, ctx = construeix_html(dades, preus, estrenyer)
         open(sortida + '.html', 'w', encoding='utf8').write(doc)
+        if passada == 0 and os.environ.get('DEBUG_P0'): open(sortida + '.p0.html', 'w', encoding='utf8').write(doc)
         manca = sorted({x for x in re.findall(r'<img[^>]*? src="([^"]+)"', doc) if not x.startswith('data:')
                         and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(sortida)), html.unescape(x)))})
         mesura = []
