@@ -2379,6 +2379,40 @@ def clau_simbol(t):
     return re.sub(r'tti|ti|tt|[^a-zø0-9]', '', t.lower())
 
 
+def refes_capcalera_simbologia(src, num, dst):
+    """Capçalera de la simbologia original amb E i F i sense D (G2-G16): a sota de la F no hi cap una línia més, i la D quedava a la dreta de
+    «SYMBOLS» (Alex 18/12, G2 p16). Es treuen les línies E/F del PDF i es tornen a escriure E, F i D en tres línies més juntes, com la del G1.
+    Escriu «dst» (una pàgina) i torna el HTML que va al damunt; None si no cal."""
+    import fitz
+    d = fitz.open(src); pg = d[num]
+    lin = []
+    for b in pg.get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            sps = [s for s in l['spans'] if s['text'].strip()]
+            if not sps or l['bbox'][3] > PEU_CAP: continue
+            if 'gamekeys' in sps[0]['font'].lower() and sps[0]['text'].strip() in ('E', 'F', 'D'):
+                lin.append((fitz.Rect(l['bbox']), sps[0]['text'].strip(), ' '.join(s['text'].strip() for s in sps[1:]).strip(), sps[-1]['size']))
+    lletres = [x[1] for x in lin]
+    if 'D' in lletres or 'E' not in lletres or 'F' not in lletres: d.close(); return None
+    en = next(x[2] for x in lin if x[1] == 'E'); fr = next(x[2] for x in lin if x[1] == 'F')
+    de = titol_de({'es': 'SIMBOLOGÍA', 'en': en}) or 'SYMBOLOGIE'      # com la del G1
+    x0, y_e, mida = min(x[0].x0 for x in lin), min(x[0].y0 for x in lin), min(x[3] for x in lin)
+    out = fitz.open(); out.insert_pdf(d, from_page=num, to_page=num, links=False, annots=False); d.close()
+    q = out[0]
+    for r, *_ in lin: q.add_redact_annot(r + (-1, -.5, 1, .5), fill=False)
+    q.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+    out.save(dst, garbage=3, deflate=True); out.close()
+    y_e = max(y_e - 3.5, 23)      # just sota la ratlla del títol (a 22,4 pt): les tres línies hi caben amb lletra de 9 pt
+    pas = min(11.5, (PEU_CAP - 1.5 - y_e) / 3)
+    mida = min(mida, pas * .82)
+    cm = 2.54 / 72
+    h = ''.join(f'<div style="position:absolute;left:{x0 * cm:.3f}cm;top:{(y_e + i * pas) * cm:.3f}cm;height:{pas * cm:.3f}cm;display:flex;align-items:center;white-space:nowrap;'
+                f'color:#fff;font:400 {mida:.2f}pt \'Franklin Gothic Book\',\'Libre Franklin\',\'Helvetica Neue\',Helvetica,Arial,sans-serif">'
+                f'<span class="lt lt-w" style="font-size:{mida * .62:.2f}pt;margin-right:{mida * .45:.2f}pt">{l}</span>{E(t)}</div>'
+                for i, (l, t) in enumerate((('E', en), ('F', fr), ('D', de))))
+    return h
+
+
 def simbologia_alemany(ctx, pdf_src, num):
     """Línies «D» sota cada «F» de la pàgina de simbologia que només porta E i F (com la de G1, que ja les duu)."""
     global _SIMB_DE
@@ -2407,6 +2441,27 @@ def simbologia_alemany(ctx, pdf_src, num):
         for r2, t2 in sorted(L, key=lambda x: x[0].y0):
             if not marca(t2) and caixa.y1 - 3 < r2.y0 < caixa.y1 + 2 and r.x0 + 6 < r2.x0 < r.x0 + 40: text += ' ' + t2; caixa |= r2
         return text, caixa
+    with fitz.open(pdf_src) as d:
+        SP = [(fitz.Rect(l['bbox']), l['spans']) for b in d[num].get_text('rawdict')['blocks'] for l in b.get('lines', [])]
+        def tinta(rr):      # requadre real (tinta) del marcador E/F: el glif és més petit que la seva caixa
+            pix = d[num].get_pixmap(matrix=fitz.Matrix(4, 4), clip=rr, colorspace=fitz.csGRAY, alpha=False)
+            xs, ys = [], []
+            for j in range(pix.height):
+                fila = pix.samples[j * pix.stride:j * pix.stride + pix.width]
+                for i_, v in enumerate(fila):
+                    if v < 140: xs.append(i_); ys.append(j)
+            if not xs: return fitz.Rect(rr)
+            return fitz.Rect(rr.x0 + min(xs) / 4, rr.y0 + min(ys) / 4, rr.x0 + (max(xs) + 1) / 4, rr.y0 + (max(ys) + 1) / 4)
+        estil_f = {}
+        for rr, sps in SP:
+            if rr.y0 <= PEU_CAP: continue
+            cs = [(c, s) for s in sps for c in s['chars'] if c['c'].strip()]      # caràcters visibles (el marcador i el text poden anar en un sol tros)
+            if len(cs) < 2 or cs[0][0]['c'] != 'F': continue
+            (cm_, sm), (c0, s0) = cs[0], cs[1]
+            if c0['bbox'][0] - cm_['bbox'][2] < 1.5: continue      # «F» seguida d'una lletra: no és el marcador
+            # requadre del marcador: el glif de SWGamekeys (G2, G10) o una «F» de text dins d'un requadre dibuixat (G3)
+            zona_mk = fitz.Rect(cm_['bbox'][0] - 3, sm['bbox'][1] - 2, min(cm_['bbox'][0] + sm['size'] * 1.1, c0['bbox'][0] - 1), sm['bbox'][3] + 2)
+            estil_f[(round(rr.x0), round(rr.y0))] = (tinta(zona_mk), c0['bbox'][0], c0['origin'][1], s0['size'], s0['font'].split(',')[0].split('+')[-1])
     out = ''
     for r, t in L:
         if not (marca(t) and t[0] == 'F') or r.y0 <= PEU_CAP: continue
@@ -2429,6 +2484,28 @@ def simbologia_alemany(ctx, pdf_src, num):
         def ocupat(x, y, x1):
             zona = fitz.Rect(x, y + alt * .25, x1, y + alt * .85)
             return y + alt * .85 > PEU_LIM + 3 or any(zona.intersects(c) and c.x0 >= x - 2 for c in caixes) or any(zona.intersects(r2) and r2.y0 > y - 2 for r2, _ in L)
+        ef = estil_f.get((round(r.x0), round(r.y0)))
+        if ef and re_.y1 < r.y0 + 4:
+            # Alex 18/12 (G2 p16): la D, una línia més avall amb el mateix pas que E→F, el requadre de la mateixa mida i el text alineat amb el de E i F
+            caixa, tx0, base, tsz, font = ef
+            if 'calibri' in font.lower(): tsz *= .92      # sense Calibri, la Helvetica es veu més gran
+            dy = (baix - caixa_fr.y1) + pas
+            zona = fitz.Rect(caixa.x0, caixa.y0 + dy, tx0 + len(de) * tsz * .5, base + dy)
+            lloc = base + dy < PEU_LIM + 3 and not any(zona.intersects(c) and c.x0 >= caixa.x0 - 2 for c in caixes) \
+                and not any(zona.intersects(r2) and r2.y0 > r.y1 - 1 for r2, _ in L)
+            if lloc:
+                dreta = lliure(tx0, caixa.y0 + dy)
+                ample = dreta - tx0
+                ajust = f' textLength="{ample:.1f}" lengthAdjust="spacingAndGlyphs"' if len(de) * tsz * .5 > ample else ''
+                cm = 2.54 / 72
+                x0, y0 = caixa.x0 - 1, caixa.y0 + dy - 1
+                w, h = dreta - x0, base + dy + tsz * .3 - y0
+                out += (f'<svg style="position:absolute;left:{x0 * cm:.3f}cm;top:{y0 * cm:.3f}cm;overflow:visible" width="{w:.1f}pt" height="{h:.1f}pt" viewBox="0 0 {w:.1f} {h:.1f}">'
+                        f'<rect x="{caixa.x0 - x0 + .3:.2f}" y="{caixa.y0 + dy - y0 + .3:.2f}" width="{caixa.width - .6:.2f}" height="{caixa.height - .6:.2f}" rx=".8" fill="none" stroke="#000" stroke-width=".6"/>'
+                        f'<text x="{caixa.x0 - x0 + caixa.width / 2:.2f}" y="{caixa.y1 + dy - y0 - caixa.height * .2:.2f}" text-anchor="middle" fill="#000" '
+                        f'style="font:400 {caixa.height * .72:.2f}px \'Helvetica Neue\',Helvetica,Arial,sans-serif">D</text>'
+                        f'<text x="{tx0 - x0:.2f}" y="{base + dy - y0:.2f}" fill="#000" style="font:400 {tsz:.2f}px \'{font}\',\'Franklin Gothic Book\',\'Libre Franklin\',\'Helvetica Neue\',Helvetica,Arial,sans-serif"{ajust}>{E(de)}</text></svg>')
+                continue
         mida = min(11.5, alt * .9)
         x, y = r.x0, baix - 1
         cal = len(de) * mida * .52 + mida * 1.35
@@ -2581,6 +2658,10 @@ def posa_pagines_slides(ctx, pdf):
             registre = str(clau_de[pag - 1]).split(':')[0]
             refet = refes_capcalera(ctx, q, src, num_src, cap_n, pag, sum(str(c).split(':')[0] == registre for c in clau_de) <= 2)
         if refet is not None: src, num_src, extra[pag] = cap_n, '1', refet
+        if q['tipus'] == 'simbologia' and pag not in extra:
+            cap_s = pdf + f'.caps{pag}.pdf'
+            h_s = refes_capcalera_simbologia(src, int(num_src) - 1, cap_s)
+            if h_s is not None: src, num_src, extra[pag] = cap_s, '1', h_s
         if pag not in extra: extra[pag] = linia_de_capcalera(ctx, 0, src)      # diapositives i simbologia: també la línia D
         enc = pdf + f'.enc{pag}.pdf'
         # a la simbologia que només porta E i F cal deixar lloc a baix per a la línia D de l'últim símbol de cada columna
@@ -2599,7 +2680,7 @@ def posa_pagines_slides(ctx, pdf):
         if r.returncode not in (0, 3):
             ctx.avisos.append(f'p{pag}: no s\'ha pogut posar la diapositiva ({r.stderr.strip()[:200]})'); continue
         os.replace(tmp, pdf)
-        for f_ in (pdf + f'.rec{pag}.pdf', pdf + f'.ret{pag}.pdf', pdf + f'.amp{pag}.pdf', pdf + f'.net{pag}.pdf', cap_n, enc, pdf + f'.capef{pag}.pdf'):
+        for f_ in (pdf + f'.rec{pag}.pdf', pdf + f'.ret{pag}.pdf', pdf + f'.amp{pag}.pdf', pdf + f'.net{pag}.pdf', cap_n, enc, pdf + f'.capef{pag}.pdf', pdf + f'.caps{pag}.pdf'):
             if os.path.exists(f_): os.remove(f_)
         fetes.append(pag)
     if not fetes: return
