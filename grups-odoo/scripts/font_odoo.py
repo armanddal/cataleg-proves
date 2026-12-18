@@ -342,29 +342,63 @@ class Constructor:
         if blocs == 1:
             return [self.fila(p, columnes) for _, _, p in llista]
         esq = [p for o, _, p in llista if o < 1000]; dre = [p for o, _, p in llista if o >= 1000]
+        return self.files_dobles(esq, dre, columnes)
+
+    def files_dobles(self, esq, dre, columnes):
+        """Files d'una taula doble: la fila i-èsima uneix l'i-èsim producte de cada bloc (`esq` a l'esquerra, `dre` a la dreta)."""
+        return self.files_blocs([esq, dre], columnes)
+
+    def files_blocs(self, llistes, columnes):
+        """Files d'una taula de N blocs: la fila i-èsima uneix l'i-èsim producte de cada llista (els blocs 2.. porten el sufix _2, _3...).
+        Un forat (None) o una llista curta deixa el bloc en blanc a aquella fila."""
         files = []
-        for i in range(max(len(esq), len(dre))):
+        for i in range(max(len(l) for l in llistes)):
             cel = {}; codi = ''
-            if i < len(esq):
-                c1, f1 = self.cel_les(esq[i], columnes); cel.update(c1); cel['codi'] = codi = esq[i]['default_code']
-                if f1: self.av(f'{codi}: sense valor a Odoo per a les columnes {", ".join(f1)} (en blanc)')
-            else:
-                cel.update({c['clau']: '' for c in columnes}); cel['codi'] = ''
-            if i < len(dre):
-                c2, f2 = self.cel_les(dre[i], columnes, '_2'); cel.update(c2); cel['codi_2'] = dre[i]['default_code']
-                if f2: self.av(f'{dre[i]["default_code"]}: sense valor a Odoo per a les columnes {", ".join(f2)} (en blanc)')
-                if not codi: codi = dre[i]['default_code']
-            else:
-                cel.update({c['clau'] + '_2': '' for c in columnes}); cel['codi_2'] = ''
+            for k, l in enumerate(llistes, 1):
+                suf = '' if k == 1 else f'_{k}'
+                prod = l[i] if i < len(l) else None
+                if prod is not None:
+                    c1, f1 = self.cel_les(prod, columnes, suf); cel.update(c1); cel['codi' + suf] = prod['default_code']
+                    if f1: self.av(f'{prod["default_code"]}: sense valor a Odoo per a les columnes {", ".join(f1)} (en blanc)')
+                    if not codi: codi = prod['default_code']
+                else:
+                    cel.update({c['clau'] + suf: '' for c in columnes}); cel['codi' + suf] = ''
             files.append({'codi': codi, 'cel_les': cel})
         return files
 
     def amplia_bloc2(self, columnes):
         """Columnes d'una taula doble: el bloc 1 i la seva còpia (clau_2, base = la clau original)."""
+        return self.amplia_blocs(columnes, 2)
+
+    def amplia_blocs(self, columnes, n):
+        """Columnes d'una taula de n blocs: el bloc 1 i les seves còpies (clau_2, clau_3...; base = la clau original)."""
         out = [dict(c, bloc=1, base=c['clau']) for c in columnes]
-        for c in columnes:
-            d = copy.deepcopy(dict(c, bloc=2, base=c['clau'])); d['clau'] = c['clau'] + '_2'; d['idx'] = len(out); out.append(d)
+        for k in range(2, n + 1):
+            for c in columnes:
+                d = copy.deepcopy(dict(c, bloc=k, base=c['clau'])); d['clau'] = f"{c['clau']}_{k}"; d['idx'] = len(out); out.append(d)
         return out
+
+    def pivota(self, prods, columnes, cfg_piv):
+        """Taula en blocs per valor d'una columna (G14 prestatgeries de duralumini: una fila per mida, un bloc per nombre d'estants 3/4/5, com a la
+        tarifa original). `cfg_piv`: {bloc_per: clau de la columna que tria el bloc, agrupa_per: clau de la columna que identifica la fila}.
+        Retorna (files, nombre de blocs) o None si no es pot pivotar (llavors la família surt com una taula normal)."""
+        kb, kg = cfg_piv['bloc_per'], cfg_piv['agrupa_per']
+        ordenats = sorted(prods, key=lambda p: (p['ordre'] or 9999, p['default_code']))
+        def txt(v): return v.get('es', '') if isinstance(v, dict) else str(v)
+        def num(v):
+            try: return float(str(v).replace(',', '.'))
+            except ValueError: return None
+        info = []
+        for p in ordenats:
+            c, _ = self.cel_les(p, columnes)
+            info.append((p, txt(c.get(kb)), txt(c.get(kg))))
+        valors = sorted({b for _, b, _ in info if b}, key=lambda v: (num(v) is None, num(v) or 0, v))
+        if len(valors) < 2 or any(not b or not g for _, b, g in info): return None
+        grups = {}
+        for p, b, g in info:
+            if b in grups.setdefault(g, {}): return None      # dos productes amb la mateixa mida i el mateix valor: no es pot pivotar
+            grups[g][b] = p
+        return self.files_blocs([[grups[g].get(v) for g in grups] for v in valors], columnes), len(valors)
 
     # -------------------------------------------------------------- fotos
     def fotos_de(self, pagina, codis):
@@ -461,9 +495,16 @@ class Constructor:
                     for c in claus_pg: mapa_pagines.setdefault(c, []).append(pg['n'])
                 anterior = src
             else:
-                pgs = self.pagines_producte(it, anterior if (anterior and anterior['tipus'] == 'producte') else None, ref_defecte)
-                for pg in pgs: pagines.append(pg)
-                mapa_pagines[it['clau']] = [pg['n'] for pg in pgs]
+                parell = self.parella_a_costat(it, items[i + 1] if i + 1 < len(items) else None)
+                if parell:
+                    pgs = self.pagines_producte_a_costat(it, parell)
+                    for pg in pgs: pagines.append(pg)
+                    mapa_pagines[it['clau']] = mapa_pagines[parell['clau']] = [pg['n'] for pg in pgs]
+                    i += 1
+                else:
+                    pgs = self.pagines_producte(it, anterior if (anterior and anterior['tipus'] == 'producte') else None, ref_defecte)
+                    for pg in pgs: pagines.append(pg)
+                    mapa_pagines[it['clau']] = [pg['n'] for pg in pgs]
                 if pl: anterior = pl['pagina']
                 elif pgs: anterior = pgs[0]
             i += 1
@@ -512,23 +553,67 @@ class Constructor:
         if not pl:
             self.av(f"família nova «{it['noms']['es']}» (Odoo id {it['f']['id']}): pàgina nova amb la plantilla de producte; "
                     f"capçalera/peu copiats de la pàgina anterior; columnes: {', '.join(c['clau'] for c in columnes)}")
-        files = self.files_familia(it['prods'], columnes, clau, blocs)
-        trossos_ = trocejar(files, maxim) if blocs == 1 else [files]
+        piv = U.corr('families_en_blocs', self.grup, clau)
+        pivotat = self.pivota(it['prods'], columnes, piv) if piv and blocs == 1 else None
+        if piv and not pivotat: self.av(f"família «{it['noms']['es']}»: no es pot pivotar en blocs (valors repetits o buits); surt com una taula normal")
+        if pivotat:
+            files, nb = pivotat
+            trossos_ = [files]
+            self.av(f"família «{it['noms']['es']}»: {len(it['prods'])} productes en {len(files)} files de {nb} blocs (com a la tarifa original)")
+        else:
+            nb = 2 if blocs == 2 else 1
+            files = self.files_familia(it['prods'], columnes, clau, blocs)
+            trossos_ = trocejar(files, maxim) if blocs == 1 else [files]
         pgs = []
         for j, ch in enumerate(trossos_):
             pg = copy.deepcopy(base)
             pg['n'] = (base['n'] if (pl and j == 0) else self.nou_n())
             pg['_clau'] = clau
             pg['capcalera']['titol'] = dict(it['noms'])
-            t2 = copy.deepcopy(taula); t2['columnes'] = copy.deepcopy(self.amplia_bloc2(columnes) if blocs == 2 else columnes); t2['files'] = ch
+            t2 = copy.deepcopy(taula); t2['columnes'] = copy.deepcopy(self.amplia_blocs(columnes, nb) if nb > 1 else columnes); t2['files'] = ch
+            if pivotat and piv.get('compacta'): t2['compacta'] = True
             pg['taules'] = [t for t in pg['taules'] if t['format'] == 'nota'] + [t2]
-            codis = [r['codi'] for r in ch] + ([r['cel_les'].get('codi_2') for r in ch] if blocs == 2 else [])
+            codis = [r['cel_les'].get('codi' + ('' if k == 1 else f'_{k}')) for k in range(1, nb + 1) for r in ch] if nb > 1 else [r['codi'] for r in ch]
             pg['fotos'] = self.fotos_de(base if pl else None, codis)
             if not pl: pg['insignies'] = []
             pgs.append(pg)
         if len(pgs) > 1:
             self.av(f"família «{it['noms']['es']}»: {len(files)} files -> {len(pgs)} pàgines (capçalera repetida)")
         return pgs
+
+    # -------------------------------------------------------------- dues famílies a la mateixa pàgina, una al costat de l'altra
+    def parella_a_costat(self, it, nxt):
+        """Si la família `it` i la següent `nxt` són, a la tarifa original, dues taules una al costat de l'altra de la mateixa pàgina de producte
+        (G14 p19-p24, p28, p46, p56: 550|600, 600|700...), retorna `nxt`; si no, None. Només als grups de correccions.yaml «families_a_costat».
+        Condicions: mateixa pàgina de plantilla, mateix y i x disjuntes, una sola taula de bloc per família i mateixes columnes d'Odoo."""
+        if not nxt or not U.corr('families_a_costat', self.grup): return None
+        pl, pl2 = it['pl'], nxt['pl']
+        if not pl or not pl2 or pl['tipus'] != 'producte' or pl2['tipus'] != 'producte' or pl['pagina'] is not pl2['pagina']: return None
+        if pl['blocs'] != 1 or pl2['blocs'] != 1 or not it['prods'] or not nxt['prods']: return None
+        a, b = (pl['taula'].get('pos') or {}), (pl2['taula'].get('pos') or {})
+        if not a.get('w') or not b.get('w') or abs(a['y'] - b['y']) > .3 or not (a['x'] + a['w'] <= b['x'] + .3): return None
+        ca, cb = self.columnes_taula(it['f'], pl, 'producte'), self.columnes_taula(nxt['f'], pl2, 'producte')
+        if [c['clau'] for c in ca] != [c['clau'] for c in cb]:
+            self.av(f"famílies «{it['noms']['es']}» i «{nxt['noms']['es']}»: columnes diferents; surten en pàgines separades")
+            return None
+        return nxt
+
+    def pagines_producte_a_costat(self, it, nxt):
+        """Una sola pàgina amb una taula doble: les files de `it` al bloc esquerre i les de `nxt` al dret (com a la tarifa original)."""
+        pl = it['pl']; base = pl['pagina']; taula = pl['taula']
+        columnes = self.columnes_taula(it['f'], pl, 'producte')
+        ordre = lambda prods, clau: [p for _, _, p in sorted(((p['ordre'] or 9999, p['default_code'], p) for p in prods), key=lambda x: (x[0], x[1]))]
+        esq, dre = ordre(it['prods'], it['clau']), ordre(nxt['prods'], nxt['clau'])
+        files = self.files_dobles(esq, dre, columnes)
+        pg = copy.deepcopy(base)
+        pg['n'] = base['n']; pg['_clau'] = it['clau']
+        pg['capcalera']['titol'] = dict(it['noms'])
+        t2 = copy.deepcopy(taula); t2['columnes'] = copy.deepcopy(self.amplia_bloc2(columnes)); t2['files'] = files
+        pg['taules'] = [t for t in pg['taules'] if t['format'] == 'nota'] + [t2]
+        codis = [r['cel_les'].get('codi') for r in files] + [r['cel_les'].get('codi_2') for r in files]
+        pg['fotos'] = self.fotos_de(base, codis)
+        self.av(f"famílies «{it['noms']['es']}» i «{nxt['noms']['es']}»: a la mateixa pàgina, una taula al costat de l'altra (com a la tarifa original)")
+        return [pg]
 
     # -------------------------------------------------------------- pàgines d'accessoris
     def pagines_accessoris(self, src, grup):

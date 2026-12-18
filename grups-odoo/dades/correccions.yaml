@@ -8,10 +8,19 @@
 #  ml_manual         «ES EN FR» enganxat -> {es,en,fr}: valors multillengua que l'extractor dóna enganxats
 #  banners_manuals   «gN:id_taula_nota» -> {es,en,fr}: rètol de grup d'una pàgina d'accessoris que el .pub no porta com a text
 #  faltes_text       paraula mal escrita a les dades originals -> forma correcta, NOMÉS en castellà i NOMÉS al render (no toca Odoo ni la config de càrrega)
+#  families_a_costat «gN» -> true: les famílies consecutives que a la tarifa original són dues taules una al costat de l'altra de la mateixa pàgina (mateixa pàgina de plantilla, mateix y, mateixes columnes) surten en UNA pàgina amb taula doble, no una pàgina per família (G14: -9 pàgines, 18/12)
+#  families_en_blocs «gN:CLAU_FAMÍLIA» -> {bloc_per, agrupa_per, compacta}: una fila per valor de `agrupa_per` (la mida) i un bloc per cada valor de `bloc_per` (nombre d'estants), com a la tarifa original; `compacta` = files de 0,5 cm (G14 duralumini: 16 pàgines -> 4-6)
 faltes_text:
   ACCESSORIOS: ACCESORIOS
   Accessorios: Accesorios
   accessorios: accesorios
+families_a_costat:
+  g14: true
+families_en_blocs:
+  "g14:ESTANTERÍAS METÁLICAS DE DURALUMINIO, CON 4 MONTANTES": {bloc_per: estants, agrupa_per: mesures, compacta: true}
+  "g14:ESTANTERÍAS METÁLICAS DE DURALUMINIO, CON 6 MONTANTES": {bloc_per: estants, agrupa_per: mesures, compacta: true}
+  "g14:ESTANTERÍAS METÁLICAS DE DURALUMINIO, CON 8 MONTANTES": {bloc_per: estants, agrupa_per: mesures, compacta: true}
+  "g14:ESTANTERÍAS METÁLICAS DE DURALUMINIO, CON 10 MONTANTES": {bloc_per: estants, agrupa_per: mesures, compacta: true}
 pdf_mana:
   g3:30240611:potencia_electrica: 3 KW 230/1V
 alies_codi:

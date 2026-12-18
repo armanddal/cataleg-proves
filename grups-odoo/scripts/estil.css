@@ -72,6 +72,7 @@ figure img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; objec
 body:not(.g1):not(.g2) .tau th.tit { padding-bottom: .14cm }      /* 2/12: el títol de 3 línies no toca la vora (G14 p92, G16 p41); G1 i G2 no canvien */
 body:not(.g1):not(.g2) .tau th.tit .ml-tit .l-x { line-height: 1.18 }
 .tau tbody td { height: .85cm; background: #fff }
+.tau.cmp tbody td { height: .46cm; font-size: 8pt; line-height: 1.05 } .tau.cmp td.cod, .tau.cmp td.preu { font-size: 8pt }      /* taula compacta (G14 duralumini, 3 blocs) */
 .tau td.preu { background: var(--beix-etiqueta) }
 .tau td.cod { font-size: 10pt }
 .hic { height: .9cm; width: auto; max-width: 100%; margin: 0 auto }
@@ -161,9 +162,11 @@ i.ref.big { position: absolute; z-index: 5; left: calc(-.46cm - .7pt); top: -.7p
 .cst { font: bold 12pt Arial, sans-serif; text-transform: none }
 .csp { font: bold 9pt Arial, sans-serif; margin-top: .05cm }
 .barra-id { background: var(--cap, var(--vermell-titols)); color: #fff; font: bold 12pt Arial, sans-serif; height: .8cm; display: flex; align-items: center; padding-left: 1cm; margin: .2cm 0 .35cm }
-.barra-id .sp { width: 6.4cm }
-.barra-id:has(.sp.d) .sp { width: 1.4cm }
+/* la barra E | F (| D) a plom de les columnes de sota: la primera cel·la va del marge (1 cm) fins on comença la columna F */
+.barra-id .bic { flex: none; width: 10.2cm; white-space: nowrap } .barra-id .bic + .bic { width: 8.5cm }
+.barra-id.tri .bic { width: 7.5cm } .barra-id.tri .bic + .bic { width: 5.8cm }
 .cs.bi { display: grid; grid-template-columns: 1.4cm 8.2cm 8.2cm; gap: .3cm }
+.cs.bi.tri { grid-template-columns: 1.4cm 5.5cm 5.5cm 5.5cm }
 .cs.bi .cst { font-size: 10pt } .cs.bi .csp { font: 7.8pt Arial, sans-serif; font-weight: bold }
 
 /* contraportada */
@@ -317,3 +320,10 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 .acc-pub.compacte { justify-content: flex-start; gap: .3cm; padding-top: .3cm }
 .acc-pub.compacte .tau tbody td { height: .47cm; font-size: 8pt } .acc-pub.compacte .tau td.cod { font-size: 8pt }
 .acc-pub.compacte .tau thead th { height: .6cm } .acc-pub.compacte .tau th.eur { font-size: 11pt }
+
+/* 18/12 (Sergi, G10 p30): famílies en cel·les amb marc, la foto a dalt dins la cel·la i el títol i la taula a sota (pàgines on el .pub posa la foto
+   dins el requadre de la taula); una taula llarga baixa pel costat d'una pila amb les files curtes (la tolva, amb el deflector i la cinta a sota) */
+.acc-pub .acc-card.marc { box-sizing: border-box; border: 1px solid #000; margin-right: -1px }
+.acc-pub .acc-card.marc .acc-fotos { padding-top: .1cm }
+.acc-pila { flex: none; display: flex; flex-direction: column; gap: .3cm; min-height: 0 }
+.acc-pub.compacte .acc-pila { gap: .3cm }

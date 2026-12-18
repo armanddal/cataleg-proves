@@ -22,9 +22,10 @@ export CATALEG_WEB="$ARREL/sortida/web"
 echo "== Generant grups i muntant el catàleg (tot, des d'Odoo) =="
 "$PY" cataleg-viu/actualitza.py --tot
 
-echo "== Linealitzant el PDF (el visor mostra la primera pàgina abans de baixar-ho tot) =="
-qpdf --linearize sortida/web/cataleg.pdf sortida/web/cataleg.lin.pdf
-mv sortida/web/cataleg.lin.pdf sortida/web/cataleg.pdf
+# NO linealitzar (qpdf --linearize): amb el PDF linealitzat, pdf.js (disableAutoFetch + Range) fa ~240 peticions
+# seguides de 256 KB i el visor tarda 20 s a obrir-se amb xarxa normal; sense linealitzar en fa 15 i triga ~2 s
+# (mesurat 18/12/2026, mateix PDF, 80 ms de latència). L'original de tarifa.eurast.com tampoc és linealitzat.
+echo "== Comprovant el PDF (sense linealitzar) =="
 qpdf --check sortida/web/cataleg.pdf | tail -2
 pdfinfo sortida/web/cataleg.pdf | grep -E "Pages|Optimized|File size"
 

@@ -420,6 +420,21 @@ def _text_lang(op, l):
 def _unitats_lang(op, l): return parseja_html(_text_lang(op, l))
 
 
+def linies_condicions(u):
+    """Línies d'una secció de condicions -> [{role, text}]. Els títols de secció a Odoo poden venir sense negreta («PRECIOS<br>Los precios…»)
+    o enganxats al text («PRICES The prices…»): la primera línia, si és tota en majúscules, és el títol, i unes majúscules al començament
+    de la primera frase, també (Alex 18/12, G2: a la tarifa cada secció porta el títol a part)."""
+    out = []
+    for x in u:
+        t = x['t']
+        if re.fullmatch(r'-+', t): continue
+        m = re.match(r"([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9 ,.'’/&-]*?[A-ZÀ-ÖØ-Þ])\s+(?=[A-ZÀ-ÖØ-Þ][a-zß-ÿ])", t)
+        if not out and (x['k'] == 'h' or (len(t) < 60 and not re.search(r'[a-zß-ÿ]', t))): out.append({'role': 'titol', 'text': t})      # només el primer: «PIEZAS», «MANO DE OBRA» són subtítols del text
+        elif m and not out: out += [{'role': 'titol', 'text': m.group(1)}, {'role': 'text', 'text': t[m.end():]}]
+        else: out.append({'role': 'text', 'text': t})
+    return out
+
+
 def reparteix(linies, n):
     """Reparteix les línies de text en n columnes de longitud semblant (en ordre)."""
     if n <= 1 or not linies: return [linies] + [[] for _ in range(max(n - 1, 0))]
@@ -640,7 +655,7 @@ def aplica_tema(tema, op, grup, avisos):
                 if i >= len(un['es']): continue                   # secció treta a Odoo
                 n = _imatge_n(op, i)
                 if n: s['icona'] = n['path']; imatge_de[es_ics[i]] = n['path']
-                s['textos'] = {'es': [{'role': 'text', 'text': x['t']} for x in un['es'][i]]}
+                s['textos'] = {'es': linies_condicions(un['es'][i])}
                 nova.append(s)
             else:
                 try: i = es_ics.index(s.get('icona'))
@@ -649,8 +664,8 @@ def aplica_tema(tema, op, grup, avisos):
                 for l in ('en', 'fr'):
                     if l in tx or (l == 'fr' and 'en' in tx):
                         u = un[l][i] if i < len(un[l]) else []
-                        ls = [x['t'] for x in u if not re.fullmatch(r'-+', x['t'])]
-                        if ls: nt[l] = [{'role': 'text', 'text': x} for x in ls]
+                        ls = linies_condicions(u)
+                        if ls: nt[l] = ls
                 if not nt: continue
                 s['textos'] = nt; nova.append(s)
         for s in nova:                                             # la icona d'una secció EN|FR és la de la seva secció ES
