@@ -2245,6 +2245,7 @@ _TITOL_TAPAT = re.compile(r'^(E |F )?(MESAS FRÍAS DE PASTELERÍA|PATISSERIE COL
 
 def _linies_capcalera(pg):
     """Línies de títol de la franja d'una pàgina de la tarifa: [(y0, x0, text, x1, y1, base, mida)] en cm (mida en pt), i la y més baixa."""
+    # una lletra sola que surt de la franja (y1 > 2,2) és la marca E/F del cos de la pàgina, no de la capçalera (G11 p32 i G8, només amb PyMuPDF 1.27)
     trossos = []      # sense «clip»: tallaria lletres de les capçaleres que comencen abans dels 4 cm; el text del logo de sèrie acaba abans dels 3,6 cm
     for b in pg.get_text('dict')['blocks']:
         for l in b.get('lines', []):
@@ -2253,7 +2254,8 @@ def _linies_capcalera(pg):
             txt = [x for x in l['spans'] if len(x['text'].replace('\u25a1', '').strip()) > 1]
             base = max((x['origin'][1] for x in txt), default=l['bbox'][3]) * 2.54 / 72
             mida = max((x['size'] for x in txt), default=0)
-            if t and y0 < 2.05 and x1 > 3.6 and not re.match(r'SERIE\b', t) and not _TITOL_TAPAT.search(t): trossos.append((y0, x0, t, x1, y1, base, mida))
+            if t and y0 < 2.05 and x1 > 3.6 and not re.match(r'SERIE\b', t) and not _TITOL_TAPAT.search(t) \
+                    and not (len(t) == 1 and y1 > 2.2): trossos.append((y0, x0, t, x1, y1, base, mida))
     linies = []      # el marcador (E/F) pot venir separat del seu text: s'ajunten els trossos de la mateixa alçada
     for tr in sorted(trossos):
         if linies and abs(linies[-1][0] - tr[0]) < .15: linies[-1][1].append(tr[1:])
@@ -2284,8 +2286,9 @@ def _pes_lletra(pg):
     fr = 2.05 * 72 / 2.54
     linies = [[s for s in l['spans'] if s['text'].strip()] for b in pg.get_text('dict')['blocks'] for l in b.get('lines', []) if l['bbox'][1] < fr]
     gros = lambda x: bool(x['flags'] & 16 or 'bold' in x['font'].lower())
-    tit = [x for l in linies for x in l if x['bbox'][0] > 3.6 * 72 / 2.54 and len(x['text'].strip()) > 3 and 'gamekeys' not in x['font'].lower()]
-    marques = [(x['bbox'][1] + x['bbox'][3]) / 2 for l in linies for x in l if x['text'].strip()[:2].strip() in ('E', 'F') and x['bbox'][0] > 3.6 * 72 / 2.54]
+    # (bbox[2]: els títols sense requadre de sèrie comencen més a l'esquerra dels 3,6 cm)
+    tit = [x for l in linies for x in l if x['bbox'][2] > 3.6 * 72 / 2.54 and len(x['text'].strip()) > 3 and 'gamekeys' not in x['font'].lower()]
+    marques = [(x['bbox'][1] + x['bbox'][3]) / 2 for l in linies for x in l if x['text'].strip()[:2].strip() in ('E', 'F')]
     ef = [x for x in tit if any(x['bbox'][1] < y < x['bbox'][3] for y in marques)] or [x for x in tit if x['size'] < 12]
     return 700 if ef and all(gros(x) for x in ef) else 500
 
@@ -2328,7 +2331,7 @@ def linia_de_capcalera(ctx, pagina_pdf, pdf_car, refer=False):
     if y + .38 * k - .38 > CAP_D_MAX:      # no hi ha franja per a una línia més: la D va a la dreta de la línia E o F més curta, si hi ha lloc
         lin = min(linies[1:] or linies, key=lambda l: l[3])
         y = min(lin[5] - .38 * k, CAP_D_MAX)      # la base, la de la línia del costat
-        x = max([lin[3]] + [l[3] for l in linies if l[0] < y + .46 * k and l[0] + .4 > y + .13]) + .8
+        x = max([lin[3]] + [l[3] for l in linies if min(l[5] - l[6] * .0254, l[0] + .15) < y + .46 * k and l[0] + .4 > y + .13]) + .8      # .0254: alçada de majúscula en cm per punt (la caixa canvia segons la versió de PyMuPDF)
         if 20.6 - x - .68 < ample_de(mida) * .8 and not (refer and nomes_ef) and mida > 8.5 * escala:
             # capçalera amb el títol ES (no es pot tornar a escriure): la D una mica més petita (com 10 pt de la tarifa) en lloc de perdre-la (G3 p4, 1/12)
             mida = round(min(mida, 10 * escala), 2); k = mida / 10
