@@ -2239,6 +2239,10 @@ def retalla_fotos_slide(src, dst, retalls):
 CAP_D_MAX = 1.52      # cm: posició més baixa de la línia D dins la franja de capçalera
 
 
+# A l'edició nova del G11 unes quantes pàgines porten, tapat sota la franja, el títol de la pàgina d'on es van copiar: no es veu i no compta.
+_TITOL_TAPAT = re.compile(r'^(E |F )?(MESAS FRÍAS DE PASTELERÍA|PATISSERIE COLD TABLES|TOURS RÉFRIGÉRÉES PÂTISSERIE)$')
+
+
 def _linies_capcalera(pg):
     """Línies de títol de la franja d'una pàgina de la tarifa: [(y0, x0, text, x1, y1, base, mida)] en cm (mida en pt), i la y més baixa."""
     trossos = []      # sense «clip»: tallaria lletres de les capçaleres que comencen abans dels 4 cm; el text del logo de sèrie acaba abans dels 3,6 cm
@@ -2249,7 +2253,7 @@ def _linies_capcalera(pg):
             txt = [x for x in l['spans'] if len(x['text'].replace('\u25a1', '').strip()) > 1]
             base = max((x['origin'][1] for x in txt), default=l['bbox'][3]) * 2.54 / 72
             mida = max((x['size'] for x in txt), default=0)
-            if t and y0 < 2.05 and x1 > 3.6 and not re.match(r'SERIE\b', t): trossos.append((y0, x0, t, x1, y1, base, mida))
+            if t and y0 < 2.05 and x1 > 3.6 and not re.match(r'SERIE\b', t) and not _TITOL_TAPAT.search(t): trossos.append((y0, x0, t, x1, y1, base, mida))
     linies = []      # el marcador (E/F) pot venir separat del seu text: s'ajunten els trossos de la mateixa alçada
     for tr in sorted(trossos):
         if linies and abs(linies[-1][0] - tr[0]) < .15: linies[-1][1].append(tr[1:])
@@ -2274,14 +2278,16 @@ def _escala_lletra(pg):
 
 
 def _pes_lletra(pg):
-    """Gruix de la lletra de les línies E/F de la franja: 700 si són en negreta (G10 p7), si no 500 (la Franklin Gothic Book de la tarifa
-    es veu més gruixuda que una Helvetica normal). Alex 18/12: la D ha de tenir el mateix aspecte que E i F."""
-    for b in pg.get_text('dict')['blocks']:
-        for l in b.get('lines', []):
-            for x in l['spans']:
-                if x['bbox'][1] < 2.05 * 72 / 2.54 and x['bbox'][0] > 3.6 * 72 / 2.54 and len(x['text'].strip()) > 3 and 'gamekeys' not in x['font'].lower() and x['size'] < 12:
-                    return 700 if x['flags'] & 16 or 'bold' in x['font'].lower() else 500
-    return 500
+    """Gruix de la lletra de les línies E/F de la franja: 700 si són en negreta (G10 p7, G4 p26), si no 500 (la Franklin Gothic Book de la
+    tarifa es veu més gruixuda que una Helvetica normal). Alex 18/12: la D ha de tenir el mateix aspecte que E i F. Es mira la línia que porta
+    la marca E o F; si no se'n troba cap, la primera línia de text petit de la franja."""
+    fr = 2.05 * 72 / 2.54
+    linies = [[s for s in l['spans'] if s['text'].strip()] for b in pg.get_text('dict')['blocks'] for l in b.get('lines', []) if l['bbox'][1] < fr]
+    gros = lambda x: bool(x['flags'] & 16 or 'bold' in x['font'].lower())
+    tit = [x for l in linies for x in l if x['bbox'][0] > 3.6 * 72 / 2.54 and len(x['text'].strip()) > 3 and 'gamekeys' not in x['font'].lower()]
+    marques = [(x['bbox'][1] + x['bbox'][3]) / 2 for l in linies for x in l if x['text'].strip()[:2].strip() in ('E', 'F') and x['bbox'][0] > 3.6 * 72 / 2.54]
+    ef = [x for x in tit if any(x['bbox'][1] < y < x['bbox'][3] for y in marques)] or [x for x in tit if x['size'] < 12]
+    return 700 if ef and all(gros(x) for x in ef) else 500
 
 
 def linia_de_capcalera(ctx, pagina_pdf, pdf_car, refer=False):
@@ -2337,10 +2343,13 @@ def linia_de_capcalera(ctx, pagina_pdf, pdf_car, refer=False):
     # Franklin Gothic Book; l'amplada es fixa a la que tindria en Franklin (textLength), i els títols llargs, a més, es comprimeixen.
     fsz = round(mida / escala, 2)
     ajust = f' textLength="{ample * 37.795:.0f}" lengthAdjust="spacingAndGlyphs"'
+    # Alex 18/12 (G2 p5 i p10, 2a vegada): el catàleg es publica des d'un servidor Linux que només té Liberation Sans normal i negreta, i el gruix
+    # 500 hi sortia com a 400 (al Mac es veia bé). El gruix mitjà es fa amb un contorn de la mateixa lletra, que surt igual a tot arreu.
+    gruix = 'font-weight:700' if pes == 700 else f'font-weight:400;stroke:#fff;stroke-width:{fsz * .022:.2f}pt;stroke-linejoin:round'
     x -= .04      # el requadre «D» a plom amb els de E i F (el glif de la tarifa comença una mica abans que la seva caixa)
     return (f'<div style="position:absolute;left:{x:.2f}cm;top:{y + .38 * k - .38:.2f}cm;color:#fff"><span class="lt lt-w">D</span></div>'
             f'<svg style="position:absolute;left:{x + .745:.2f}cm;top:{y - .1:.2f}cm" width="{20.7 - x - .745:.2f}cm" height="{.5 * k + .14:.2f}cm"><text x="0" y="{.38 * k + .1:.2f}cm" fill="#fff" '
-            f'style="font:{pes} {fsz:g}pt \'Helvetica Neue\',Helvetica,Arial,sans-serif"{ajust}>{E(de)}</text></svg>')
+            f'style="font-family:\'Liberation Sans\',Arial,sans-serif;font-size:{fsz:g}pt;{gruix}"{ajust}>{E(de)}</text></svg>')
 
 
 def refes_capcalera_ef(ctx, pdf_car, pagina_pdf, dst):

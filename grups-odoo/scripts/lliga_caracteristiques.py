@@ -9,6 +9,7 @@ Només es lliguen les diapositives amb el text equivalent al de l'original (mate
 Escriu dades/caracteristiques-original.yaml i assets/pagines-originals/caracteristiques.pdf (només les pàgines lligades).
 Cal executar-lo al Mac (necessita la tarifa original sencera) i les diapositives baixades a treball/slides/:
     python scripts/lliga_caracteristiques.py [--tarifa ~/dev/tarifa-nova/cataleg_original_web.pdf]
+DESPRÉS D'EXECUTAR-LO cal tornar a passar «scripts/pegat_650x350_g2.py <caracteristiques.pdf> <sortida>» (la mida de la graella del G2, que es perd en regenerar).
 Tornar-lo a executar després d'editar diapositives NO les torna a l'original si el text ha canviat.
 dades/caracteristiques-forcades.yaml: diapositives amb un error de contingut que es lliguen igualment a la pàgina de la tarifa indicada
 (mentre ningú no corregeixi la diapositiva: si se n'edita, l'empremta canvia i surt la diapositiva)."""
@@ -99,6 +100,7 @@ def main():
     a = ap.parse_args()
     orig = fitz.open(a.tarifa)
     grups = grups_tarifa(orig)
+    fonts = {}        # altres documents d'origen (clau «font» de caracteristiques-forcades.yaml), p. ex. l'edició nova del G11 (Sergi 26/11: mana)
     cache = {}
     mapa = yaml.safe_load(open(os.path.join(ROOT, 'slides-pagines.yaml'), encoding='utf8'))
     f_forc = os.path.join(ROOT, 'dades', 'caracteristiques-forcades.yaml')
@@ -122,6 +124,12 @@ def main():
             i = max(cands, key=lambda j: 2 * sum((w & cache[j]).values()) / (n + sum(cache[j].values()) + 1e-9))
             sa, sb = diferencies(w, cache[i])
             forc = forcades.get(int(grup), {}).get(str(clau))
+            if forc and forc.get('font'):
+                font, i = forc['font'], forc['tarifa'] - 1
+                if font not in fonts: fonts[font] = fitz.open(os.path.join(ROOT, 'treball', font))
+                print(f'FORÇADA {grup} {clau} -> {font} pàg. {i + 1}')
+                lligades.setdefault(int(grup), {})[str(clau)] = {'pagina': pagines.setdefault((font, i), len(pagines)), 'tarifa': i + 1, 'edicio': 'nova', 'empremta': empremta(f)}
+                continue
             if forc:        # la diapositiva té un error de contingut (p. ex. castellà a la columna E): surt l'original, que és el bo
                 i, sa, sb = forc['tarifa'] - 1, [], []
                 print(f'FORÇADA {grup} {clau} -> pàg. {forc["tarifa"]}: {forc.get("motiu", "")}')
@@ -130,7 +138,8 @@ def main():
             lligades.setdefault(int(grup), {})[str(clau)] = {'pagina': pagines.setdefault(i, len(pagines)), 'tarifa': i + 1, 'empremta': empremta(f)}
     out = fitz.open()
     for i, _ in sorted(pagines.items(), key=lambda x: x[1]):
-        out.insert_pdf(orig, from_page=i, to_page=i, links=False, annots=False)
+        doc, i = (fonts[i[0]], i[1]) if isinstance(i, tuple) else (orig, i)
+        out.insert_pdf(doc, from_page=i, to_page=i, links=False, annots=False)
     out.save(os.path.join(ROOT, 'assets', 'pagines-originals', 'caracteristiques.pdf'), garbage=4, deflate=True)
     with open(os.path.join(ROOT, 'dades', 'caracteristiques-original.yaml'), 'w', encoding='utf8') as fo:
         fo.write('# Generat per scripts/lliga_caracteristiques.py. Diapositives que surten com la pàgina de la tarifa original mentre no s\'editin.\n')

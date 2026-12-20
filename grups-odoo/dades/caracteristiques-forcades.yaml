@@ -6,12 +6,126 @@
     tarifa: 76
     motiu: la columna E de la diapositiva porta el text en castellà; l'original (p76) el porta en anglès (1/12)
 11:
+  '125:2':
+    tarifa: 38
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:3':
+    tarifa: 39
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:4':
+    tarifa: 41
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:5':
+    tarifa: 42
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:6':
+    tarifa: 44
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:7':
+    tarifa: 48
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:8':
+    tarifa: 50
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:9':
+    tarifa: 51
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:10':
+    tarifa: 53
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:11':
+    tarifa: 54
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:12':
+    tarifa: 56
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:13':
+    tarifa: 59
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:14':
+    tarifa: 61
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:15':
+    tarifa: 63
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:16':
+    tarifa: 65
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:17':
+    tarifa: 67
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:18':
+    tarifa: 68
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:19':
+    tarifa: 71
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:20':
+    tarifa: 72
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:21':
+    tarifa: 74
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:22':
+    tarifa: 75
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:23':
+    tarifa: 77
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:24':
+    tarifa: 78
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:25':
+    tarifa: 80
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:26':
+    tarifa: 81
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:27':
+    tarifa: 83
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:28':
+    tarifa: 84
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
+  '125:29':
+    tarifa: 86
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
   '125:30':
-    tarifa: 452
-    motiu: la diapositiva és buida (només capçalera); a l'original la p452 és el text anglès de la p451 (G11 p59, 2/12)
+    tarifa: 87
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
   '125:31':
-    tarifa: 453
-    motiu: la diapositiva és buida i amb fotos retallades; a l'original la p453 és el text francès de la p451 (G11 p60, 2/12)
+    tarifa: 90
+    font: g11-nou/g11-2026-10-16.pdf
+    motiu: la diapositiva porta els idiomes o el títol barrejats; surt la pàgina de l'edició nova del G11 (20/12)
 12:
   '142:3':
     tarifa: 515
