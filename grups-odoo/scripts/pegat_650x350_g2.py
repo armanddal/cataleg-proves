@@ -34,5 +34,8 @@ for p in (17, 18):
             m = .3      # la caixa del glif pot agafar un bocí del caràcter del costat (punt, coma)
             pg.show_pdf_page(fitz.Rect(dst.x0 + m * k, dst.y0, dst.x1 - m * k, dst.y1), S, p, clip=fitz.Rect(b.x0 + m, b.y0, b.x1 - m, b.y1), keep_proportion=False)
             x += b.width * k
+        # Els dígits enganxats es veuen però el visor (pdf.js) no els llegeix com a text: Cmd+F no trobava «650x350» (Armand 21/12).
+        # Text invisible a sobre, de la mateixa amplada, perquè es pugui buscar i copiar.
+        pg.insert_text((o[0], o[1]), NOU, fontsize=sz * (x - o[0]) / fitz.get_text_length(NOU, 'helv', sz), fontname='helv', render_mode=3)
         print(p, 'fet', [round(v, 1) for v in r], 'ample nou', round(x - o[0], 1), 'vell', round(r.width, 1))
 d.save(out, garbage=3, deflate=True)

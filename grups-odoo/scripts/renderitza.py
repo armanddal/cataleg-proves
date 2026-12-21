@@ -2346,13 +2346,17 @@ def linia_de_capcalera(ctx, pagina_pdf, pdf_car, refer=False):
     # Franklin Gothic Book; l'amplada es fixa a la que tindria en Franklin (textLength), i els títols llargs, a més, es comprimeixen.
     fsz = round(mida / escala, 2)
     ajust = f' textLength="{ample * 37.795:.0f}" lengthAdjust="spacingAndGlyphs"'
-    # Alex 18/12 (G2 p5 i p10, 2a vegada): el catàleg es publica des d'un servidor Linux que només té Liberation Sans normal i negreta, i el gruix
-    # 500 hi sortia com a 400 (al Mac es veia bé). El gruix mitjà es fa amb un contorn de la mateixa lletra, que surt igual a tot arreu.
-    gruix = 'font-weight:700' if pes == 700 else f'font-weight:400;stroke:#fff;stroke-width:{fsz * .022:.2f}pt;stroke-linejoin:round'
+    # Gruix mitjà de la Franklin Gothic Book (Alex 18/12): el servidor només té Liberation Sans normal i negreta. El 20/12 es feia amb un
+    # contorn (stroke) i Chrome ho desa com a lletra Type3, que alguns visors deixen de pintar en ampliar (Armand 21/12, G2 p10). Ara: la
+    # mateixa línia dues vegades, la segona desplaçada 0,015 em: negreta simulada amb lletra normal, que es veu a tot arreu
+    # (mesurat al G2 p5: la mateixa tinta que les línies E i F, com el contorn d'abans).
+    estil = f"font-family:'Liberation Sans',Arial,sans-serif;font-size:{fsz:g}pt;font-weight:{700 if pes == 700 else 400}"
+    txt = lambda dx: f'<text x="{dx:.2f}pt" y="{.38 * k + .1:.2f}cm" fill="#fff" style="{estil}"{ajust}>{E(de)}</text>'
     x -= .04      # el requadre «D» a plom amb els de E i F (el glif de la tarifa comença una mica abans que la seva caixa)
-    return (f'<div style="position:absolute;left:{x:.2f}cm;top:{y + .38 * k - .38:.2f}cm;color:#fff"><span class="lt lt-w">D</span></div>'
-            f'<svg style="position:absolute;left:{x + .745:.2f}cm;top:{y - .1:.2f}cm" width="{20.7 - x - .745:.2f}cm" height="{.5 * k + .14:.2f}cm"><text x="0" y="{.38 * k + .1:.2f}cm" fill="#fff" '
-            f'style="font-family:\'Liberation Sans\',Arial,sans-serif;font-size:{fsz:g}pt;{gruix}"{ajust}>{E(de)}</text></svg>')
+    # 21/12 (mesurat al G2 p5 i p10): el requadre D quedava 0,025 cm a l'esquerra dels de E i F i el text, 0,04 cm a la dreta
+    return (f'<div style="position:absolute;left:{x + .025:.2f}cm;top:{y + .38 * k - .38:.2f}cm;color:#fff"><span class="lt lt-w" style="padding:1px 2px">D</span></div>'
+            f'<svg style="position:absolute;left:{x + .705:.2f}cm;top:{y - .1:.2f}cm" width="{20.7 - x - .705:.2f}cm" height="{.5 * k + .14:.2f}cm">'
+            + txt(0) + (txt(fsz * .015) if pes != 700 else '') + '</svg>')
 
 
 def refes_capcalera_ef(ctx, pdf_car, pagina_pdf, dst):
