@@ -334,3 +334,26 @@ body.g3 .tau .ml-cell * { font-size: 6.3pt } body.g3 .tau .ml-cell .lt { font-si
 
 /* G4 (Àlex 22/12): als forns de convecció la icona del costat del codi es veu més gran. */
 body.g4 .conveccio .et img.et-ico[src*="etiqueta-h"] { height: .85cm }
+
+/* 22/12 (Sergi, G3 p24-25): les taules d'accessoris com al catàleg publicat: títol centrat i seguit (ES E F), lletra estreta més gran i símbols grans */
+.accessoris .tau th.tit { text-align: center; padding: .1cm .15cm }
+.accessoris .tau th.tit .ml-tit > div { display: inline; margin: 0 2px; font: 9.5pt/1.2 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif }
+.accessoris .tau.hct thead th.hc.sol .hci { height: .6cm; max-width: 1.3cm }
+.accessoris .tau th.eur { font-size: 17pt }
+.accessoris .tau .ml-h .l-es, .accessoris .tau .ml-h .l-x { font: 8pt/1.15 Calibri, Carlito, Arial, sans-serif }
+.accessoris .tau .ml-cell { font-family: Calibri, Carlito, Arial, sans-serif }
+.accessoris .tau .ml-cell, .accessoris .tau .ml-cell * { font-size: 7.6pt }
+.acc-pub .acc-fotos { position: relative; z-index: 0 }
+.acc-pub .acc-card > table { position: relative; z-index: 1 }
+.accessoris .tau.hct thead th.hc.sol .hci { height: .7cm; max-width: 2.2cm }
+.accessoris .tau th.tit .ml-tit .lt { font-size: 6.5pt }
+body.g3 .accessoris .tau .ml-cell, body.g3 .accessoris .tau .ml-cell * { font-size: 6.5pt }
+body.g3 .accessoris .tau .ml-cell .lt { font-size: 5pt }
+
+/* 22/12: subtítols dins la taula (cubetes gastronorm), número de requadre dins la cel·la i capçalera de dues columnes unides (ventilador + HP) */
+.tau tbody td.subt { background: var(--subt, #ececec); font-weight: bold; font-size: 8pt; line-height: 1.05; padding: 0 .1cm }
+.accessoris .tau td.subt .ml-cell, .accessoris .tau td.subt .ml-cell * { font-size: 6pt; line-height: 1.05 }
+.tau td .lt.num { font-size: 6.5pt; padding: 1px 3px; margin-right: .12cm }
+.tau th.unida > * { display: inline-block; vertical-align: middle; margin: 0 .05cm }
+.accessoris .tau .ml-h.mini, .accessoris .tau .ml-h.mini .l-es, .accessoris .tau .ml-h.mini .l-x { font: 5.5pt/1.1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif }
+.accessoris .tau .ml-h.mini .lt { font-size: 4pt; padding: 0 1px; margin-right: 1px }

@@ -1,0 +1,71 @@
+# Valors de cel·la que a la tarifa publicada surten sencers i que Odoo no pot guardar així (22/12). CODI -> columna -> {odoo, surt}.
+#   mesures: Odoo té UNA alçada (camp numèric); la tarifa n'imprimeix dues («280/550»: tancat/obert, sense/amb peto...). Font: tarifa publicada (i, al G11, edició nova).
+#   filtres, extincio_pci, extintor (G10 p24): a Odoo hi ha els valors de dues files enganxats. serie (G9 p44): «1 M24» = número del requadre de la foto + sèrie.
+# Només s'aplica mentre Odoo digui exactament `odoo`; si s'edita a Odoo, mana Odoo. «□ N» = número dins d'un requadre.
+"10784470": {mesures: {odoo: "500x500x850", surt: "500x500x850/1220"}}
+"11037WN1": {mesures: {odoo: "1375x850x1320", surt: "1375x850x900/1320"}}
+"11038WN1": {mesures: {odoo: "1375x850x1320", surt: "1375x850x900/1320"}}
+"11047WN1": {mesures: {odoo: "1700x850x1320", surt: "1700x850x900/1320"}}
+"11048WN1": {mesures: {odoo: "1700x850x1320", surt: "1700x850x900/1320"}}
+"11057WN1": {mesures: {odoo: "2025x850x1320", surt: "2025x850x900/1320"}}
+"11058WN1": {mesures: {odoo: "2025x850x1320", surt: "2025x850x900/1320"}}
+"11137WN1": {mesures: {odoo: "1375x850x1320", surt: "1375x850x900/1320"}}
+"11138WN1": {mesures: {odoo: "1375x850x1320", surt: "1375x850x900/1320"}}
+"11147WN1": {mesures: {odoo: "1700x850x1320", surt: "1700x850x900/1320"}}
+"11148WN1": {mesures: {odoo: "1700x850x1320", surt: "1700x850x900/1320"}}
+"11157WN1": {mesures: {odoo: "2025x850x1320", surt: "2025x850x900/1320"}}
+"11158WN1": {mesures: {odoo: "2025x850x1320", surt: "2025x850x900/1320"}}
+"16102030": {mesures: {odoo: "1100x500x700", surt: "1100x500x500/700"}}
+"16202030": {mesures: {odoo: "1600x500x700", surt: "1600x500x500/700"}}
+"28423CDD": {mesures: {odoo: "720x780x1730", surt: "720x780x1730/2000"}}
+"28523CDD": {mesures: {odoo: "720x780x1930", surt: "720x780x1930/2215"}}
+"28623CDD": {mesures: {odoo: "850x850x1930", surt: "850x850x1930/2250"}}
+"28723CDD": {mesures: {odoo: "1465x850x1960", surt: "1465x850x1960/2280"}}
+"28EDC101": {mesures: {odoo: "1150x770x1620", surt: "1150x770x1620/2090"}}
+"28EDC201": {mesures: {odoo: "1968x770x1620", surt: "1968x770x1620/2090"}}
+"28SDC101": {mesures: {odoo: "1750x770x1620", surt: "1750x770x1620/2090"}}
+"28SDC112": {mesures: {odoo: "2300x770x1620", surt: "2300x770x1620/2090"}}
+"28SDC201": {mesures: {odoo: "2568x770x1620", surt: "2568x770x1620/2090"}}
+"28SDC212": {mesures: {odoo: "3120x770x1620", surt: "3120x770x1620/2090"}}
+"28TDC112": {mesures: {odoo: "1700x770x1620", surt: "1700x770x1620/2090"}}
+"28TDC212": {mesures: {odoo: "2520x770x1620", surt: "2520x770x1620/2090"}}
+"31024200": {mesures: {odoo: "1000x400x600", surt: "1000x400/250x600"}}
+"31034200": {mesures: {odoo: "1000x400x1000", surt: "1000x400/250x1000"}}
+"3103426N": {mesures: {odoo: "1000x400x1000", surt: "1000x400/250x1000"}}
+"3112PG13": {filtres: {odoo: "6 6 (3+3)", surt: "6"}, extincio_pci: {odoo: "4 4", surt: "4"}, extintor: {odoo: "1 1", surt: "1"}}
+"31224200": {mesures: {odoo: "1200x400x600", surt: "1200x400/250x600"}}
+"31234200": {mesures: {odoo: "1200x400x1000", surt: "1200x400/250x1000"}}
+"3129PG13": {filtres: {odoo: "6 6 (3+3)", surt: "6 (3+3)"}, extincio_pci: {odoo: "4 4", surt: "4"}, extintor: {odoo: "1 1", surt: "1"}}
+"31424200": {mesures: {odoo: "1400x400x600", surt: "1400x400/250x600"}}
+"31434200": {mesures: {odoo: "1400x400x1000", surt: "1400x400/250x1000"}}
+"460083TS": {mesures: {odoo: "640x750x1590", surt: "640x750x1590/2090"}}
+"46DD0083": {mesures: {odoo: "640x750x1590", surt: "640x750x1590/2090"}}
+"46DD1083": {mesures: {odoo: "640x750x1590", surt: "640x750x1590/2090"}}
+"46MATS05": {mesures: {odoo: "640x740x1480", surt: "640x740x1480/1910"}}
+"4A007610": {serie: {odoo: "1 M24", surt: "□ 1 M24"}}
+"4A107611": {serie: {odoo: "2 P", surt: "□ 2 P"}}
+"4A137611": {serie: {odoo: "2 P", surt: "□ 2 P"}}
+"4A265611": {serie: {odoo: "1 M24", surt: "□ 1 M24"}}
+"4A565611": {serie: {odoo: "M24 1", surt: "□ 1 M24"}}
+"4A765611": {serie: {odoo: "2 P", surt: "□ 2 P"}}
+"72A09SRC": {mesures: {odoo: "900x700x880", surt: "900x700x880/1010"}}
+"73A39SRC": {mesures: {odoo: "1365x700x880", surt: "1365x700x880/1010"}}
+"74A09PRC": {mesures: {odoo: "900x700x880", surt: "900x700x880/1100"}}
+"7514120T": {mesures: {odoo: "1200x335x280", surt: "1200x335x280/550"}}
+"751412CT": {mesures: {odoo: "1200x335x280", surt: "1200x335x280/550"}}
+"75A39PRC": {mesures: {odoo: "1365x700x880", surt: "1365x700x880/1100"}}
+"7613150T": {mesures: {odoo: "1500x395x280", surt: "1500x395x280/600"}}
+"761315CT": {mesures: {odoo: "1500x395x280", surt: "1500x395x280/600"}}
+"7614140T": {mesures: {odoo: "1400x335x280", surt: "1400x335x280/550"}}
+"761414CT": {mesures: {odoo: "1400x335x280", surt: "1400x335x280/550"}}
+"76A39MRC": {mesures: {odoo: "1400x700x880", surt: "1400x700x880/1025"}}
+"77220609": {mesures: {odoo: "1345x700x850", surt: "1345x700x850/1000"}}
+"7814180T": {mesures: {odoo: "1800x335x280", surt: "1800x335x280/550"}}
+"781418CT": {mesures: {odoo: "1800x335x280", surt: "1800x335x280/550"}}
+"78770609": {mesures: {odoo: "1800x700x850", surt: "1800x700x850/1000"}}
+"7913200T": {mesures: {odoo: "2000x395x280", surt: "2000x395x280/600"}}
+"791320CT": {mesures: {odoo: "2000x395x280", surt: "2000x395x280/600"}}
+"7CA095RC": {mesures: {odoo: "900x700x880", surt: "900x700x880/1010"}}
+"7CA09PRC": {mesures: {odoo: "900x700x880", surt: "900x700x880/1100"}}
+"7CA395RC": {mesures: {odoo: "1365x700x880", surt: "1365x700x880/1010"}}
+"7CA39PRC": {mesures: {odoo: "1365x700x880", surt: "1365x700x880/1100"}}

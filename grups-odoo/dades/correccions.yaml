@@ -10,6 +10,9 @@
 #  faltes_text       paraula mal escrita a les dades originals -> forma correcta, NOMÉS en castellà i NOMÉS al render (no toca Odoo ni la config de càrrega)
 #  families_a_costat «gN» -> true: les famílies consecutives que a la tarifa original són dues taules una al costat de l'altra de la mateixa pàgina (mateixa pàgina de plantilla, mateix y, mateixes columnes) surten en UNA pàgina amb taula doble, no una pàgina per família (G14: -9 pàgines, 18/12)
 #  families_en_blocs «gN:CLAU_FAMÍLIA» -> {bloc_per, agrupa_per, compacta}: una fila per valor de `agrupa_per` (la mida) i un bloc per cada valor de `bloc_per` (nombre d'estants), com a la tarifa original; `compacta` = files de 0,5 cm (G14 duralumini: 16 pàgines -> 4-6)
+#  titols_pagina     «gN:pàgina» -> {si_odoo_diu, es, en, fr}: títol de capçalera de la tarifa mentre la família d'Odoo digui `si_odoo_diu` (G14: 7 famílies carregades com «MUEBLES PARA TERRAZAS»; cal corregir-ho a Odoo, 22/12)
+#  columnes_repetides «gN:columna» -> altra columna: la primera no surt mentre a Odoo repeteixi els valors de l'altra (G12 p71-72: «Wok» té el nombre de portes; a la tarifa hi va el tipus de fred, que Odoo no té)
+#  insignies_fora    «gN:pàgina» -> [assets]: trossos de la maqueta que l'extractor va prendre per insígnies (G12 p28: una fletxa solta)
 faltes_text:
   ACCESSORIOS: ACCESORIOS
   Accessorios: Accesorios
@@ -532,3 +535,15 @@ codis_dobles:
 claus_renom:
   g14:p67-t2: {col4: col1_2}
 
+titols_pagina:
+  "g14:p13": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "ARMARIOS PARA LIMPIEZA", en: "CLEANING CABINETS", fr: "ARMOIRES DE NETTOYAGE"}
+  "g14:p29": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "MESAS DE DESBARACE, CON CAJONES Y ANGULARES", en: "SCRAP TABLES, WITH DRAWERS AND ANGLE TABLES", fr: "TABLES AVEC TROU DE VIDANGE, AVEC TIROIRS ET D'ANGLE"}
+  "g14:p35": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "MESAS DE TRABAJO AUXILIARES", en: "AUXILIARY WORK TABLES", fr: "TABLES DE TRAVAIL AUXILIAIRES"}
+  "g14:p36": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "MESAS DE CORTE CON ENCIMERA DE POLIETILENO", en: "POLYETHYLENE CUTTING TABLES", fr: "TABLES DE DÉCOUPE AVEC PLAN DE TRAVAIL EN POLYÉTHYLÈNE"}
+  "g14:p37": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "MESAS DE CORTE CON ENCIMERA INOX/POLIETILENO", en: "CUTTING TABLES WITH STAINLESS STEEL/POLYETHYLENE TOP", fr: "TABLES DE DÉCOUPE AVEC PLAN DE TRAVAIL EN INOX/POLYÉTHYLÈNE"}
+  "g14:p38": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "MESAS DE RECICLADO", en: "RECYCLING TABLES", fr: "TABLES DE RECYCLAGE"}
+  "g14:p39": {si_odoo_diu: "MUEBLES PARA TERRAZAS", es: "TAQUILLAS DE ACERO INOXIDABLE", en: "STAINLESS STEEL LOCKERS CLOTHING", fr: "ARMOIRES POUR VESTIAIRE EN ACIER INOXYDABLE"}
+columnes_repetides:
+  "g12:wok": portes
+insignies_fora:
+  "g12:p28": [assets/g12/info-p26-7.png]

@@ -635,7 +635,8 @@ def refes_capcalera(ctx, q, src, num, dst, n_pag, cos_val):
         if tit:
             d.save(dst, garbage=3, deflate=True); d.close()
             idiomes = {c['idioma'] for c in q.get('columnes', [])}
-            return titol_franja(ctx, tit, xip, n_pag, sense_es=bool(idiomes) and 'es' not in idiomes)
+            # només es treu l'ES si queda l'E o l'F: amb l'idioma d'una columna mal posat, la franja sortia buida (G11, 22/12)
+            return titol_franja(ctx, tit, xip, n_pag, sense_es=bool(idiomes) and 'es' not in idiomes and bool(tit.get('en') or tit.get('fr')))
     if not any(_contrast(_color(s), franja) < 4.5 for f in files for s in f['spans'] if re.search(r'\w', s['text'])):
         d.close(); return None
     treure = [s for f in files for s in f['spans']]
@@ -728,6 +729,9 @@ def cella_valor(v, inline=False):
     if TIC_CREU and isinstance(v, str) and v.strip() in ('ü', 'û'):
         return '<span class="tic">&#10003;</span>' if v.strip() == 'ü' else '<span class="creu">&#10007;</span>'
     if isinstance(v, dict): return lang_inline(amb_alemany(v), 'ml-cell') if inline else lang_lines(v, 'ml-cell')
+    if isinstance(v, str) and '□' in v:      # «□ 1 550 ó 600»: el número del requadre que hi ha al costat de la foto, no part de la mida (G13 p65-68)
+        m = re.fullmatch(r'\s*□ ?(\d)\s+(.+)|(.+?)\s*□ ?(\d)\s*', v)
+        if m: return f'<span class="lt num">{m.group(1) or m.group(4)}</span>{E((m.group(2) or m.group(3)).strip())}'
     return E(str(v)) if v is not None else ''
 
 
@@ -850,8 +854,46 @@ def compacta_doble(ctx, t):
     return dict(t, columnes=nou)
 
 
+def _enganxa(a, b):
+    if isinstance(a, dict) or isinstance(b, dict):
+        da, db = (x if isinstance(x, dict) else {'es': x or '', 'en': x or '', 'fr': x or ''} for x in (a, b))
+        return {l: f"{da.get(l) or da.get('es') or ''} {db.get(l) or db.get('es') or ''}".strip() for l in ('es', 'en', 'fr')}
+    return f'{a or ""} {b or ""}'.strip()
+
+
+def refa_cel_les(t):
+    """Cel·les que Odoo té partides o enganxades respecte de la tarifa publicada (22/12):
+    - una columna acabada en guió o barra («10/10 -») i la resta a la columna del costat («1,5»): una sola cel·la «10/10 - 1,5» (G10 p17-21, G15 p75 i p80);
+    - «1 Ø 400» (nombre de plaques i diàmetre): dues cel·les sota la mateixa capçalera (G1 p42-43)."""
+    cols, files = list(t['columnes']), t['files']
+    es = lambda v: (v.get('es') if isinstance(v, dict) else v) or ''
+    canvi = False
+    i = 0
+    while i < len(cols):
+        c = cols[i]; k = c['clau']; base = c.get('base', k)
+        vs = [es(f['cel_les'].get(k)).strip() for f in files]
+        plens = [v for v in vs if v]
+        d = cols[i + 1] if i + 1 < len(cols) else None
+        if base in ('codi', 'preu') or not plens: i += 1; continue
+        if d and (d.get('bloc') or 1) == (c.get('bloc') or 1) and d.get('base', d['clau']) not in ('codi', 'preu'):
+            oberts = [len(v) > 1 and v[-1] in '-/' for v in vs]
+            restes = [bool(es(f['cel_les'].get(d['clau'])).strip()) for f in files]
+            if sum(oberts) >= .4 * len(plens) and oberts == restes:      # la segona columna només té valor on la primera queda oberta
+                files = [dict(f, cel_les={**f['cel_les'], k: _enganxa(f['cel_les'].get(k), f['cel_les'].get(d['clau']))}) for f in files]
+                cols[i:i + 2] = [dict(c, ample_cm=c['ample_cm'] + d['ample_cm'], unida=d)]; canvi = True
+                i += 1; continue
+        ms = [re.fullmatch(r'(\d+) (Ø ?\d+)', v) for v in vs]
+        if all(ms):
+            k2 = k + '__d'
+            files = [dict(f, cel_les={**f['cel_les'], k: m.group(1), k2: m.group(2)}) for f, m in zip(files, ms)]
+            cols[i:i + 1] = [dict(c, ample_cm=c['ample_cm'] * .4, tapa=2), dict(c, clau=k2, base=k2, ample_cm=c['ample_cm'] * .6, tapada=True)]; canvi = True
+            i += 1
+        i += 1
+    return dict(t, columnes=cols, files=files) if canvi else t
+
+
 def taula_html(ctx, t, inline=False, ample_cm=19.3):
-    t = compacta_blocs(compacta_doble(ctx, t))
+    t = refa_cel_les(compacta_blocs(compacta_doble(ctx, t)))
     cols = t['columnes']
     tot = sum(c['ample_cm'] for c in cols) or 1
     # Sergi 27/11: una columna on un valor curt no hi cap («4 Kw 230/1V») s'eixampla amb l'espai que sobra a les altres, com a l'original
@@ -880,7 +922,7 @@ def taula_html(ctx, t, inline=False, ample_cm=19.3):
             cal[i] = max([len(fmt_preu(ctx.preus.get(f['cel_les'][kc]))) * .2 + .3 for f in t['files'] if f['cel_les'].get(kc)] or [0])
     req = [n if n > 0 else min(a, .8) for n, a in zip(cal, amp)]
     # una columna amb símbol a la capçalera no es fa mai més estreta que el símbol (G12 p82: la porta quedava tapada per la reixa, 1/12)
-    ic_w = [amplada_icones(ctx, c, inline) if c.get('base', c['clau']) not in ('codi', 'preu') else 0 for c in cols]
+    ic_w = [amplada_icones(ctx, c, inline) if c.get('base', c['clau']) not in ('codi', 'preu') and not c.get('tapa') and not c.get('tapada') else 0 for c in cols]
     req = [max(r, w) for r, w in zip(req, ic_w)]
     esc = 1.0
     if any(a < n - .02 for n, a in zip(cal, amp)) and sum(req) > W:
@@ -924,11 +966,19 @@ def taula_html(ctx, t, inline=False, ample_cm=19.3):
             noms_vis[i] = f'{x} {cont[kv[i]]}'
     for c, nv in zip(cols, noms_vis):
         base = c.get('base', c['clau'])
+        if c.get('tapada'): continue
+        if c.get('tapa'): h += th_text(ctx, c, nv).replace('<th', f'<th colspan="{c["tapa"]}"', 1); continue
+        if c.get('unida') and OPC['capcalera'] == 'text' and c.get('columna') and c['unida'].get('columna'):
+            dins = [re.sub(r'^<th[^>]*>|</th>$', '', th_text(ctx, x)) for x in (c, c['unida'])]
+            if nom_capcalera(c).lower() == nom_capcalera(c['unida']).lower(): dins = dins[:1]
+            h += '<th class="hc sol unida">' + ''.join(dins) + '</th>'; continue
         if base == 'preu': h += '<th class="eur">€</th>'
         elif OPC['capcalera'] == 'text' and c.get('columna') and base != 'codi' and c.get('nom_capcalera'):
             th, tx = th_text(ctx, c, nv), c.get('text_capcalera') or {}
             if inline and '<img' not in th and (tx.get('en') or tx.get('fr')):      # capçalera només de text a les taules d'accessoris: amb E i F com a l'original
-                th = '<th>' + lang_inline(amb_alemany(tx), 'ml-h') + '</th>'
+                # columna estreta: en 3 línies o més feia la capçalera més alta que la de la taula del costat (G9 p44, G8 p52) -> lletra petita
+                mini = ' mini' if sum(len(tx.get(l) or '') + 2 for l in ('es', 'en', 'fr')) * .115 / max(c.get('_amp', 9) - .16, .3) > 1.5 else ''
+                th = '<th>' + lang_inline(amb_alemany(tx), 'ml-h' + mini) + '</th>'
             h += th
         elif c.get('icones_capcalera'):
             h += '<th>' + ''.join(img(i['asset'], 'hic') for i in c['icones_capcalera']) + '</th>'
@@ -937,9 +987,16 @@ def taula_html(ctx, t, inline=False, ample_cm=19.3):
             h += '<th>' + ((lang_inline(amb_alemany(tx), 'ml-h') if inline else lang_lines(tx, 'ml-h')) if isinstance(tx, dict) and tx else '') + '</th>'
     h += '</tr></thead><tbody>'
     for f in t['files']:
-        h += '<tr>'
+        h += '<tr>'; vist = set()
         for c in cols:
             cl = c['clau']; base = c.get('base', cl); suf = _suf_bloc(c)
+            b_ = c.get('bloc') or 1
+            if (f.get('sub') or {}).get(b_):      # subtítol dins la taula (cubetes gastronorm per mida o per tipus)
+                if b_ not in vist:
+                    vist.add(b_); sb = f['sub'][b_]
+                    h += (f'<td class="subt" colspan="{sum((x.get("bloc") or 1) == b_ for x in cols)}">'
+                          + (lang_inline(amb_alemany(sb), 'ml-cell') if isinstance(sb, dict) else E(sb)) + '</td>')
+                continue
             cod = f['cel_les'].get('codi' + suf) or ''
             v = f['cel_les'].get(cl)
             if base == 'codi':
@@ -1068,10 +1125,42 @@ def franja_dos_logos(bl, toks):
     return h + svg + '</svg>'
 
 
+# Text vertical de l'índex de cada grup tal com és al catàleg publicat (Sergi 21/12: el mateix format gran a tots els grups).
+# (mida en pt, [(text, x esquerra, y de dalt, y de baix) en cm de la pàgina]). G1 i G2 ja surten com l'original.
+FRANJA_ORIGINAL = {
+    3: (55, [('SERIE MASTER 600 SNACK', .73, 1.0, 27.3)]),
+    4: (55, [('SERIE MASTER 700', .73, 4.7, 23.6)]),
+    5: (55, [('SERIE MASTER 900', .73, 4.7, 23.6)]),
+    6: (49.9, [('EQUIPOS GRAN PRODUCCIÓN', .18, .8, 27.5), ('HIGH-PRODUCTION EQUIPMENT', 1.75, 0, 28.3)]),
+    7: (40.1, [('EQUIPOS CALIENTES', .4, 6.9, 22.1), ('HOT EQUIPMENT / ÉQUIPEMENT CHAUD', 1.96, .6, 28.7)]),
+    8: (48, [('HORNOS / OVENS / FOURS', .89, 2.9, 25.4)]),
+    9: (48, [('ASADORES Y BARBACOAS', -.03, 2.6, 25.7), ('ROASTERS AND BARBECUES', 1.81, 1.6, 26.7)]),
+    10: (37, [('CAMPANAS', .41, 10.6, 18.4), ('EXTRACTOR HOODS / HOTTES ASPIRANTES', 1.87, .3, 29.0)]),
+    11: (32.4, [('FRÍO INDUSTRIAL / INDUSTRIAL COLD', .63, 3.9, 25.5), ('ABATIDORES DE TEMPERATURA / BLAST CHILLERS', 1.86, 0, 29.4)]),
+    12: (44.2, [('EXPOSITORES Y VITRINAS', .13, 4.3, 25.0), ('DISPLAYS AND SHOWCASES', 1.83, 3.4, 25.9)]),
+    13: (72, [('LAVADO / WASHING', .34, 1.5, 26.8)]),
+    14: (37, [('ELEMENTOS NEUTROS', .41, 6.9, 22.1), ('NEUTRAL ELEMENTS / ELEMENTS NEUTRES', 1.87, .2, 29.1)]),
+    15: (63.6, [('DROP-IN / BUFFETS', -.39, 3.1, 25.4), ('SELF-SERVICE', 1.45, 6.1, 23.0)]),
+    16: (35, [('MAQUINARIA AUXILIAR', .58, 7.3, 21.7), ('AUXILIARY MACHINERY', 1.96, 4.2, 25.0)]),
+}
+
+
+def franja_original(grup):
+    mida, linies = FRANJA_ORIGINAL[grup]
+    cm = mida * 2.54 / 72
+    svg = '<svg style="position:absolute;left:0;top:0;overflow:visible" width="4cm" height="29.7cm" viewBox="0 0 4 29.7">'
+    for text, x, y0, y1 in linies:
+        y0 = max(y0 + .28 * cm, .15)       # l'espai final del text original queda a dalt
+        svg += (f'<text transform="translate({x + .905 * cm:.2f} {y1:.2f}) rotate(-90)" textLength="{y1 - y0:.2f}" lengthAdjust="spacingAndGlyphs" fill="#fff" '
+                f'style="font-family:\'Liberation Sans\',Arial,sans-serif;font-weight:bold;font-size:{cm:.3f}px">{E(text)}</text>')
+    return svg + '</svg>'
+
+
 def pagina_index(ctx, p, n):
     bl = sorted(p.get('banda_logos', []), key=lambda l: l['pos']['y'])
     if bl: dreta = bl[0]['pos']['x'] > 10
     else: dreta = bool(p.get('targetes')) and min(t['pos']['x'] for t in p['targetes']) < 4     # G3-G5: la franja és a l'altra banda de les targetes
+    if ctx.grup == 11: dreta = False      # a l'original la franja del G11 és a l'esquerra
     lateral = p.get('banda_lateral', '')
     linies, de_nom = None, False
     if not lateral.strip() and not bl:
@@ -1085,6 +1174,8 @@ def pagina_index(ctx, p, n):
     h += f'<div class="franja {"dreta" if dreta else "esq"}">'
     if len(bl) == 2 and len(toks) == 3:
         h += franja_dos_logos(bl, toks)
+    elif ctx.grup in FRANJA_ORIGINAL:
+        h += franja_original(ctx.grup)
     elif linies:
         llarg = max(len(x) for x in linies)
         h += f'<div class="vt" style="font-size:{max(18, min(34, 50 * 18 / llarg)):.1f}pt;line-height:1.1">' + '<br>'.join(E(x) for x in linies) + '</div>'
@@ -1260,8 +1351,8 @@ def etiqueta_foto(f):
     codis = f.get('codis') or [{'codi': f['codi']}]
     h = ''.join(img(i['asset'], 'et-ico-f') for i in f.get('icones_foto', []) or []) if OPC['icones_etiqueta_foto'] else ''
     h = f'<span class="et-fotoic">{h}</span>' if h else ''
-    if len(codis) > 6:      # foto compartida per moltes files (prestatgeries): primer i últim codi; la resta són a la taula
-        codis = [codis[0], codis[-1]]; mes = f'<i class="mes">… {len(f["codis"])} models</i>'
+    if len(codis) > 10:      # foto compartida per moltes files (prestatgeries): primer i últim codi; la resta són a la taula
+        codis = [codis[0], codis[-1]]; mes = '<i class="mes">…</i>'
     else: mes = ''
     for k, c in enumerate(codis):
         if k == 1 and mes: h += mes
@@ -1277,7 +1368,9 @@ def es_titol_pagina(q):
 
 
 def titols_pagina_html(p):
-    return ''.join(f'<div class="titol-pag">{E(q["text"].strip())}</div>' for q in (p.get('textos_pagina') or []) if es_titol_pagina(q))
+    # un text amb els tres idiomes (G10 p24, agent extintor) és una nota: ES / E / F en lletra de nota, no un títol gegant
+    return ''.join(nota_idiomes_html(q['text'], 'nota-sola') if len(parteix_idiomes(q['text'])) > 2 else f'<div class="titol-pag">{E(q["text"].strip())}</div>'
+                   for q in (p.get('textos_pagina') or []) if es_titol_pagina(q))
 
 
 def _es_avis(t):
@@ -1349,7 +1442,8 @@ def ser_g1(tx):
 
 
 def llegenda_tx(p):
-    return sorted([q for q in (p.get('textos_pagina') or []) if not (q['pos']['y'] < 1.0 and q['pos']['w'] > 10) and not es_titol_pagina(q) and len(U.net(q.get('text'))) > 6],
+    solt = lambda t: re.fullmatch(r'\s*(?=\S*\d)[0-9A-Z]{6,10}\s*', t or '')      # un codi d'article sol (resta de la maqueta, G6 p36 «321276E55») no és llegenda
+    return sorted([q for q in (p.get('textos_pagina') or []) if not (q['pos']['y'] < 1.0 and q['pos']['w'] > 10) and not es_titol_pagina(q) and len(U.net(q.get('text'))) > 6 and not solt(q['text'])],
                   key=lambda q: q['pos']['y'])
 
 
@@ -1377,7 +1471,7 @@ def llegenda_html(p):
         icones = []
         for f in p.get('fotos', []):
             for ic in f.get('icones_foto', []) or []:
-                if ic['asset'] not in icones: icones.append(ic['asset'])
+                if ic['asset'] not in icones and not _icona_buida(ic['asset']): icones.append(ic['asset'])
         files = ''.join(f'<div class="ll-s">{img(icones[i], "et-ico") if i < len(icones) else ""}{E(q["text"].replace(" / ", " · "))}</div>' for i, q in enumerate(tx))
         return f'<div class="llegenda simple"><div class="ll-body">{files}</div></div>'
     imatge = ''.join(img(s['imatge'], 'll-img') for s in (p.get('sense_classificar') or []) if s.get('imatge'))
@@ -1549,6 +1643,8 @@ def pagina_producte(ctx, p, n):
         h += titols_pagina_html(p)
         h += '<div class="cos">'
         ins = [i for i in p.get('insignies') or [] if not (i is icona_forn(p) and te_mides_forn(p))]     # la icona ja va al requadre de mides
+        fora = U.corr('insignies_fora', ctx.grup, p.get('id')) or []      # fletxes i restes de la maqueta que no són cap insígnia; ni els quadres buits (G16 p10-17)
+        ins = [i for i in ins if i['asset'] not in fora and not _icona_buida(i['asset'])]
         if ins:
             h += '<div class="insig">' + ''.join(img(i['asset']) for i in ins) + '</div>'
 

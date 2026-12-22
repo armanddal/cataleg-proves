@@ -225,6 +225,51 @@ def valor_camp(origen, prod):
     return None
 
 
+_VALORS_TARIFA = None
+
+
+def valor_tarifa(codi, clau, v):
+    """Valor imprès a la tarifa (dades/valors-tarifa.yaml) quan el camp d'Odoo no el pot dir sencer (dues alçades «280/550», dues cel·les en una).
+    Només mentre Odoo digui exactament el valor `odoo` de la llista: si algú l'edita a Odoo, mana Odoo."""
+    global _VALORS_TARIFA
+    if _VALORS_TARIFA is None:
+        f = os.path.join(U.DADES, 'valors-tarifa.yaml')
+        _VALORS_TARIFA = (U.yaml_load(f) if os.path.exists(f) else None) or {}
+    e = (_VALORS_TARIFA.get(codi) or {}).get(clau)
+    return e['surt'] if e and v == e['odoo'] else v
+
+
+GN_MIDES = {'21': ('2/1', '650 x 530'), '11': ('1/1', '530 x 325'), '23': ('2/3', '352 x 325'), '12': ('1/2', '325 x 265'),
+            '13': ('1/3', '325 x 176'), '14': ('1/4', '265 x 162'), '16': ('1/6', '176 x 162'), '19': ('1/9', '176 x 108')}
+GN_TIPUS = [      # (patró del codi després de «CP» i la mida, subtítol de la tarifa publicada), en l'ordre de la tarifa; el primer patró que quadra mana
+    (r'5000', {'es': 'FONDO PERFORADO INOX', 'en': 'PUNCHED STAINLESS STEEL BASE', 'fr': 'BASE PERFORÉE EN ACIER INOXYDABLE'}, 2),
+    (r'0000|00X1', {'es': 'TAPA INOX', 'en': 'STAINLESS STEEL LID', 'fr': 'COUVERCLE EN ACIER INOXYDABLE'}, 3),
+    (r'50P1', {'es': 'FONDO PERFORADO DE POLIPROPILENO', 'en': 'PUNCHED POLYPROPYLENE BASE', 'fr': 'BASE PERFORÉE EN POLYPROPYLÈNE'}, 5),
+    (r'00P1', {'es': 'TAPA DE POLIPROPILENO', 'en': 'POLYPROPYLENE LID', 'fr': 'COUVERCLE EN POLYPROPYLÈNE'}, 6),
+    (r'..P1', {'es': 'CUBETAS DE POLIPROPILENO', 'en': 'POLYPROPYLENE CONTAINERS', 'fr': 'BACS EN POLYPROPYLÈNE'}, 4),
+    (r'\d{3}2', {'es': 'CUBETAS PERFORADAS INOX', 'en': 'PERFORATED CONTAINERS STAINLESS STEEL', 'fr': 'BACS PERFORÉS EN ACIER INOXYDABLE'}, 1),
+    (r'\d\d..', {'es': 'CUBETAS INOX', 'en': 'STAINLESS STEEL CONTAINERS', 'fr': 'BACS EN ACIER INOXYDABLE'}, 0)]
+
+
+def grups_gastronorm(prods):
+    """Cubetes gastronorm (codis CPxx....): [(subtítol, productes)] com a la tarifa publicada: per mida GN si la taula en barreja, o per tipus
+    (inox, perforades, tapa...) si és tota d'una mida. None si no són cubetes o si tot és del mateix grup."""
+    info = []
+    for p in prods:
+        m = re.fullmatch(r'CP(\d\d)(.{4})', p['default_code'])
+        if not m or m.group(1) not in GN_MIDES: return None
+        tip = next((i for i, (r, _, _) in enumerate(GN_TIPUS) if re.fullmatch(r, m.group(2))), None)
+        if tip is None: return None
+        info.append((list(GN_MIDES).index(m.group(1)), GN_TIPUS[tip][2], int(m.group(2)[:2]) if m.group(2)[:2].isdigit() else 0, m.group(1), tip, p))
+    if len(info) < 4: return None
+    mida = len({x[0] for x in info}) > 1
+    if not mida and len({x[1] for x in info}) < 2: return None
+    grups = {}
+    for x in sorted(info, key=lambda x: x[:3]):
+        grups.setdefault(x[0] if mida else x[1], []).append(x)
+    return [('GN %s (%s)' % GN_MIDES[g[0][3]] if mida else GN_TIPUS[g[0][4]][1], [x[5] for x in g]) for g in grups.values()]
+
+
 def _unics(per_idioma):
     """{'es','en','fr'} d'Odoo -> text si els idiomes diuen el mateix, o dict només amb els idiomes que difereixen de l'ES
     (el que fa el catàleg: «GN» o «1 x 10» surten una sola vegada). None/buit -> None."""
@@ -309,6 +354,13 @@ class Constructor:
             else:
                 col['text_capcalera'] = nom
             cols.append(col)
+        # columna carregada a Odoo amb la dada d'una altra (G12 p71-72: «Wok» = nombre de portes): no surt mentre els valors siguin els mateixos
+        for c in list(cols):
+            alt = U.corr('columnes_repetides', self.grup, c['clau'])
+            if not alt or all(x['clau'] != alt for x in cols): continue
+            vs = [p.get('valors') or {} for p in self.est['productes'] if fam['id'] in (p.get('familia_ids') or [])]
+            if vs and all(v.get(c['columna']) == v.get(alt) for v in vs):
+                cols.remove(c); self.av(f"família «{fam['noms'].get('es')}» (Odoo id {fam['id']}): la columna «{c['columna']}» repeteix «{alt}»; no surt")
         return cols
 
     def cel_les(self, prod, columnes, sufix=''):
@@ -318,6 +370,7 @@ class Constructor:
             cl = c['clau']; o = c['origen']
             v = valor_camp(o, prod)
             if v is None: v = _unics((prod.get('valors') or {}).get(c['columna'])) or ''
+            v = valor_tarifa(prod['default_code'], cl, v)
             if v == '' and o not in ('x_energia',): falten.append(cl)
             cel[cl + sufix] = v
         return cel, falten
@@ -365,6 +418,46 @@ class Constructor:
                     cel.update({c['clau'] + suf: '' for c in columnes}); cel['codi' + suf] = ''
             files.append({'codi': codi, 'cel_les': cel})
         return files
+
+    def files_gastronorm(self, prods, columnes, blocs):
+        """Files de cubetes gastronorm amb els subtítols de la tarifa (`sub`: {bloc: text}); None si no és el cas."""
+        grups = grups_gastronorm(prods)
+        if not grups: return None
+
+        def columna(gs):
+            out = []
+            for sub, ps in gs:
+                out.append({'sub': sub})
+                for p in ps:
+                    r = self.fila(p, columnes)
+                    for k in ('mesures_text', 'altura_mm'):      # la mida ja és al subtítol o al títol: a la fila, l'alçada, com a les altres
+                        v = r['cel_les'].get(k)
+                        if isinstance(v, str) and re.fullmatch(r'\d+ ?x ?\d+ ?x ?\d+', v) and (p['x_alt'] or 0) > 0: r['cel_les'][k] = fmt_num(p['x_alt'])
+                    out.append(r)
+            return out
+        if blocs == 1:
+            return [{'codi': '', 'cel_les': {}, 'sub': {1: r['sub']}} if 'sub' in r else r for r in columna(grups)]
+        n = lambda gs: sum(1 + len(ps) for _, ps in gs)
+        tall = min(range(1, len(grups) + 1), key=lambda i: max(n(grups[:i]), n(grups[i:])))
+        esq, dre = columna(grups[:tall]), columna(grups[tall:])
+        files = []
+        for i in range(max(len(esq), len(dre))):
+            f = {'codi': '', 'cel_les': {}}
+            for b, col in ((1, esq), (2, dre)):
+                r = col[i] if i < len(col) else None
+                if r is None: continue
+                if 'sub' in r: f.setdefault('sub', {})[b] = r['sub']; continue
+                f['cel_les'].update({k + ('' if b == 1 else '_2'): v for k, v in r['cel_les'].items()}); f['codi'] = f['codi'] or r['codi']
+            files.append(f)
+        return files
+
+    def titol_pagina(self, it, base):
+        """Títol de la capçalera: el nom de la família a Odoo, o el de correccions.yaml «titols_pagina» mentre Odoo digui el nom `si_odoo_diu`."""
+        t = U.corr('titols_pagina', self.grup, base.get('id'))
+        if t and (it['noms'].get('es') or '').strip() == t['si_odoo_diu']:
+            self.av(f"família «{it['noms']['es']}» (Odoo id {it['f']['id']}): el títol de la pàgina surt de correccions.yaml («{t['es']}»); cal corregir el nom a Odoo")
+            return {l: t[l] for l in ('es', 'en', 'fr')}
+        return dict(it['noms'])
 
     def amplia_bloc2(self, columnes):
         """Columnes d'una taula doble: el bloc 1 i la seva còpia (clau_2, base = la clau original)."""
@@ -569,7 +662,7 @@ class Constructor:
             pg = copy.deepcopy(base)
             pg['n'] = (base['n'] if (pl and j == 0) else self.nou_n())
             pg['_clau'] = clau
-            pg['capcalera']['titol'] = dict(it['noms'])
+            pg['capcalera']['titol'] = self.titol_pagina(it, base)
             t2 = copy.deepcopy(taula); t2['columnes'] = copy.deepcopy(self.amplia_blocs(columnes, nb) if nb > 1 else columnes); t2['files'] = ch
             if pivotat and piv.get('compacta'): t2['compacta'] = True
             pg['taules'] = [t for t in pg['taules'] if t['format'] == 'nota'] + [t2]
@@ -607,7 +700,7 @@ class Constructor:
         files = self.files_dobles(esq, dre, columnes)
         pg = copy.deepcopy(base)
         pg['n'] = base['n']; pg['_clau'] = it['clau']
-        pg['capcalera']['titol'] = dict(it['noms'])
+        pg['capcalera']['titol'] = self.titol_pagina(it, base)
         t2 = copy.deepcopy(taula); t2['columnes'] = copy.deepcopy(self.amplia_bloc2(columnes)); t2['files'] = files
         pg['taules'] = [t for t in pg['taules'] if t['format'] == 'nota'] + [t2]
         codis = [r['cel_les'].get('codi') for r in files] + [r['cel_les'].get('codi_2') for r in files]
@@ -629,6 +722,7 @@ class Constructor:
             fotos_usades.add(pl['taula']['id'])
             maxim = max(cap['accessoris_files_per_targeta'], len(pl['taula']['files']))
             trossos_ = trocejar(files, maxim) if pl['blocs'] == 1 else [files]
+            if len(trossos_) == 1: trossos_ = [self.files_gastronorm(it['prods'], columnes, pl['blocs']) or files]
             for j, ch in enumerate(trossos_):
                 t2 = copy.deepcopy(t); t2['files'] = ch
                 if j and (t2.get('pos') or {}).get('w'):
