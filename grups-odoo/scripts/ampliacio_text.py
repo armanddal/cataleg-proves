@@ -126,6 +126,39 @@ def _cap(rect, html, f):
     return r[0] >= 0
 
 
+ALEMANY = re.compile(r'\b(und|der|die|das|mit|für|ist|auf|ein|eine|werden|aus)\b|ß', re.I)
+
+
+def treu_alemany(src, num, dst):
+    """Pàgines de característiques amb una columna en alemany (G9, Sergi 22/12: alemany només al G1). Treu la columna i la línia D de
+    la capçalera. El text que queda no es torna a compondre (les lligadures «ti», «tt» es perdrien). Torna True si ha escrit dst."""
+    d = fitz.open(src); n = int(num) - 1
+    d.select([n]); pg = d[0]
+    cos, marc, _ = _blocs(pg)
+    cols = _columnes(cos, marc, pg.rect.width)
+    de = [x for x, bl in cols if len(ALEMANY.findall(' '.join(_t(b) for b in bl))) >= 8]
+    if not de: d.close(); return False
+    x_de = min(de) - 12
+    for b in cos + marc:
+        x0, y0, x1, y1 = b['bbox']
+        if x0 >= x_de and y0 > TOP_CAP and y1 < 795 and not re.fullmatch(r'\d{1,2}', _t(b)): pg.add_redact_annot(fitz.Rect(b['bbox']) + (-1, -1, 1, 1), fill=False)
+    for dr in pg.get_drawings():          # quadret de la D
+        r = dr['rect']
+        if r.x0 >= x_de and TOP_CAP <= r.y0 < TOP_CAP + 60 and 3 < r.width <= 20 and r.height <= 20:
+            pg.add_redact_annot(r + (-0.6, -0.6, 0.6, 0.6), fill=False)
+    for w in pg.get_text('words'):        # línia «D ...» de la capçalera
+        if w[4] == 'D' and w[3] <= TOP_CAP + 2:
+            y = (w[1] + w[3]) / 2
+            linia = fitz.Rect(w[0] - 5, y - 8, pg.rect.width - 10, y + 8)
+            pg.add_redact_annot(fitz.Rect(w[0], w[1] + 1, max(v[2] for v in pg.get_text('words') if linia.y0 < (v[1] + v[3]) / 2 < linia.y1), w[3] - 1), fill=False)
+            for dr in pg.get_drawings():
+                r = dr['rect']
+                if r.intersects(linia) and r.width <= 20 and r.height <= 20: pg.add_redact_annot(r + (-0.6, -0.6, 0.6, 0.6), fill=False)
+    pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED, text=fitz.PDF_REDACT_TEXT_REMOVE)
+    d.save(dst, garbage=3, deflate=True); d.close()
+    return True
+
+
 def amplia(src, dst, llindar=LLINDAR):
     """Escriu a dst la diapositiva src amb el text més gran. Torna (mida_abans, mida_després) o None si no cal / no es pot."""
     d = fitz.open(src); pg = d[0]; W, H = pg.rect.width, pg.rect.height

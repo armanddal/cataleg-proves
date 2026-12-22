@@ -327,3 +327,10 @@ i.bl-n { position: absolute; z-index: 5; left: -.02cm; top: -.02cm; min-width: .
 .acc-pub .acc-card.marc .acc-fotos { padding-top: .1cm }
 .acc-pila { flex: none; display: flex; flex-direction: column; gap: .3cm; min-height: 0 }
 .acc-pub.compacte .acc-pila { gap: .3cm }
+
+/* G3 (Àlex 21/12): a les cel·les amb ES/E/F, tots els idiomes a la mateixa mida i en una línia, com a la tarifa. */
+body.g3 .tau .ml-cell { white-space: nowrap; font-size: 6.3pt }
+body.g3 .tau .ml-cell * { font-size: 6.3pt } body.g3 .tau .ml-cell .lt { font-size: 5pt; margin: 0 2px }
+
+/* G4 (Àlex 22/12): als forns de convecció la icona del costat del codi es veu més gran. */
+body.g4 .conveccio .et img.et-ico[src*="etiqueta-h"] { height: .85cm }
