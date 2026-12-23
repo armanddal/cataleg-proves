@@ -219,8 +219,11 @@ def valor_camp(origen, prod):
     if origen == 'list_price': return fmt_num(prod['list_price'])
     if origen == 'weight': return fmt_num(prod['weight']) if (prod['weight'] or 0) > 0 else ''
     if origen == 'mesures':
-        return (f"{fmt_num(prod['x_ample'])}x{fmt_num(prod['x_llarg'])}x{fmt_num(prod['x_alt'])}"
-                if all((prod[k] or 0) > 0 for k in ('x_ample', 'x_llarg', 'x_alt')) else '')
+        if not all((prod[k] or 0) > 0 for k in ('x_ample', 'x_llarg', 'x_alt')): return ''
+        m = [fmt_num(prod[k]) for k in ('x_ample', 'x_llarg', 'x_alt')]
+        # «ample» i «llarg» no volen dir el mateix a tots els articles (asadores: llarg = frontal); l'ordre bo és el del nom de l'article, si hi són les mateixes tres xifres
+        nom = re.findall(r'(\d+)x(\d+)x(\d+)(?![\d/])', prod.get('name') or '')
+        return 'x'.join(nom[-1] if nom and sorted(nom[-1]) == sorted(m) else m)
     if origen == 'x_energia': return {'gas': 'gas', 'electric': 'electric', 'gas_elec': 'gas+electric'}.get(prod['x_energia'] or '', '')
     return None
 

@@ -17,6 +17,7 @@ totes:
   - {font: contraportada-catalegs-de.pdf, despres_de: final, titol: SOLICITE CATALOGO, sense_peu: true, si_falta_contraportada: true}
 # Accessoris del G11 (tarifa publicada p. 492-494), amb els preus d'Odoo. PI230600 (llauna d'alumini) no és a Odoo: preu en blanc.
 11:
+  - {font: g11-edicio-nova-p35.pdf, substitueix: p35, empremta: '66ff12600ce13bd5', titol: RESERVAS FRÍAS DE CONSERVACIÓN CON CAJONES}
   - font: g11-accessoris-p68.pdf
     despres_de: 'id:p167'
     titol: ACCESSORIOS
@@ -90,10 +91,12 @@ totes:
     titol: CESTAS DE ACERO INOXIDABLE PARA LAVAPEROLAS O RECIPIENTES
     preus: {'992160': 307, '950314': 338, '950324': 395, '950334': 820, '906642': 240, '982021': 277, '960976': 184, '970976': 184}
 14:
-  - {font: g14-mesas-fotos.pdf, despres_de: 'id:p31', titol: MESAS DE TRABAJO AUXILIARES (FOTOS)}
+  - {font: g14-mesas-fotos.pdf, despres_de: 'id:p31', titol: MESAS DE TRABAJO AUXILIARES (FOTOS), n: 32}
 8:
   - {font: g8-fotos-p30.pdf, substitueix: p30, empremta: '38b5ee9dd4686409', titol: 'FOTOS DE DETALLE p30 (FOTOS)'}
   - {font: g8-fotos-p37.pdf, substitueix: p37, empremta: '06640f4bd1a3cd9c', titol: 'FOTOS DE DETALLE p37 (FOTOS)'}
+  - {font: g8-text-p38.pdf, substitueix: p38, empremta: '29ef640a57e94d45', titol: 'STATIC OVENS / GAS AND ELECTRIC PIZZA OVENS'}      # Odoo hi repeteix les fotos de la p37 i no té el text francès
+  - {font: g8-text-p39.pdf, substitueix: p39, empremta: 'f6983cc9af11b173', titol: 'FOURS STATIQUES / FOURS À PIZZA À GAZ ET ÉLECTRIQUES'}
   - {font: g8-fotos-p45.pdf, substitueix: p45, empremta: 'b10e4c87b8193847', titol: 'FOTOS DE DETALLE p45 (FOTOS)'}
 9:
   - {font: g9-fotos-p05.pdf, substitueix: p05, empremta: '24861701a5b04f1d', titol: 'ASADORES DE POLLOS A GAS Y ELÉCTRICOS (FOTOS)'}

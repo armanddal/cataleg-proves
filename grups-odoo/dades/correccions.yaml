@@ -14,6 +14,9 @@
 #  titols_pagina     «gN:pàgina» -> {si_odoo_diu, es, en, fr}: títol de capçalera de la tarifa mentre la família d'Odoo digui `si_odoo_diu` (G14: 7 famílies carregades com «MUEBLES PARA TERRAZAS»; cal corregir-ho a Odoo, 22/12)
 #  columnes_repetides «gN:columna» -> altra columna: la primera no surt mentre a Odoo repeteixi els valors de l'altra (G12 p71-72: «Wok» té el nombre de portes; a la tarifa hi va el tipus de fred, que Odoo no té)
 #  insignies_fora    «gN:pàgina» -> [assets]: trossos de la maqueta que l'extractor va prendre per insígnies (G12 p28: una fletxa solta)
+#  peu_pagines       «gN» -> {id de pàgina: [n de les pàgines]}: a quines pàgines de característiques envia el requadre «Pàg.» del peu, quan la dada d'origen s'equivoca
+peu_pagines:
+  g11: {p31: [28, 29], p45: [48], p49: [50, 51]}      # l'edició nova hi porta els números d'altres sèries
 faltes_text:
   ACCESSORIOS: ACCESORIOS
   Accessorios: Accesorios

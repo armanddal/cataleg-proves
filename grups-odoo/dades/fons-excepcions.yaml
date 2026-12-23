@@ -19,14 +19,16 @@ canvis:
 # esborra: trossos (cm) de la pàgina publicada amb un article que ja no és al catàleg (la foto i la seva etiqueta).
 esborra:
   385: [[7.25, 9.33, 13.7, 9.95], [11.0, 4.6, 12.9, 5.95]]      # G9 4A031771 (fila de la taula i foto 3)
-  655: [[8.78, 14.0, 20.25, 14.45], [0.7, 26.58, 8.72, 27.2]]   # G13 908107 i 928107 (files de la taula)
   855: [[7.0, 14.5, 20.0, 23.8]]      # G16 30420G08
+  863: [[7.0, 12.9, 20.4, 24.4], [0.5, 26.99, 20.5, 27.8]]      # G11 edició nova p. 85: 7RA39MRC (foto i fila), que no és a Odoo
 # admesos: codis de la zona de fotos que no són al catàleg però hi poden sortir.
-admesos: [121062RM, 15EV8006]         # G14: text amagat sota l'etiqueta bona (101062RM); G12: model que cita la taula d'accessoris
+admesos: [121062RM, 15EV8006]          # G14: text amagat sota l'etiqueta bona (101062RM); G12: model que cita la taula d'accessoris
 # taula_publicada: pàgines de producte que conserven la taula publicada (com els accessoris), perquè hi té dibuixos a dins; els preus, d'Odoo.
 taula_publicada: [414, 811]           # G10 protecció contra incendis: esquemes mural / central; G15 panells: quatre colors per fila
 # preu_compartit: pàgines on un sol preu val per a tots els codis de la fila (G15: un color per columna). Si a Odoo els preus de la fila divergeixen, surt la generada.
 preu_compartit: [811]
+# altres_pagines: grup -> PDF d'una edició més nova que la publicada (assets/pagines-originals). Es numeren darrere l'última de la tarifa (861): 862, 863...
+altres_pagines: {11: g11-edicio-nova-p82-85.pdf}      # G11 p. 82 i 85, taules de pizzes que la publicada porta juntes a la 454
 # fora: pàgines publicades que no s'han de fer servir -> motiu
 fora: {}
 # condicions: grup -> pàgina publicada de les condicions de venda, quan la del mateix grup té una línia tallada
@@ -35,3 +37,47 @@ condicions: {7: 340, 9: 340}
 sostre: {403: 22.93}
 # files_noves: articles que no surten a la publicada i s'afegeixen a una taula seva (la taula creix cap amunt; cal espai lliure a sobre)
 files_noves: {254: [49205TA0, 49205TA5], 255: [4920H6R0, 4920H6R5]}
+# taula_odoo: pàgines de producte que surten sempre amb la taula d'Odoo (no la publicada): G4 forn de convecció, amb la icona gran que va demanar el client (22/12)
+taula_odoo: [103, 104]
+# valors: {pàgina: {codi: {xifra publicada: xifra d'Odoo}}}. Xifres que l'Odoo real (camp i nom de l'article) diu diferents que la publicada, sense que es vegi
+# clar que sigui un error d'Odoo: mana Odoo i s'escriuen a la taula publicada. Llista per revisar amb el client.
+valors:
+  117: {'36371317': {87: 90}, '36471317': {87: 89}, '36571317': {87: 84}, '36671317': {87: 90}, '36412617': {87: 84}, '36512617': {87: 83}, '36612617': {87: 91}, '36712617': {87: 85}}
+  168: {'34422613': {85: 72}}
+  226: {18V03300: {1290x1240x940: 1320x1330x940}, 18V03400: {1290x1240x1070: 1320x1330x1070}, 18V03500: {1290x1240x1180: 1320x1330x1180}}
+  367: {'53753009': {146: 149}, 53753L09: {146: 149}}
+  368: {'53754009': {166: 168}, 53754L09: {166: 168}}
+  # vitrines mostrador amb codi nou (vegeu «canvis»): el pes, els litres i els kWh són els de l'article nou
+  532: {'13005211': {142: 195, 220: 257, 2473: 2062}, '13205211': {170: 221, 306: 349, 3102: 2592}, '13405211': {198: 256, 390: 440, 3844: 3066}}
+  533: {'13494211': {142: 200, 220: 282, 2789: 2099}, '13794211': {170: 221, 306: 383, 3194: 2628}, '13894211': {198: 265, 390: 483, 3844: 3212}}
+  431: {'72579509': {'0,22': '0,235'}}
+  456: {7CFN0063: {'0,27': '0,275'}}
+  472: {'77020609': {1200x720x2070: 1400x720x2070}}
+  485: {7556006F: {96: 110}}
+  600: {'24600258': {53: 43}}
+  738: {111326FC: {1100x610x500: 1100x610x510}, 111426FC: {1430x610x500: 1430x610x510}, 111526FC: {1760x610x500: 1760x610x510},
+        111320FC: {1100x610x115: 1100x610x130}, 111420FC: {1430x610x115: 1430x610x130}, 111520FC: {1760x610x115: 1760x610x130}}
+  739: {111330FP: {1100x610x45: 1100x610x60}, 111430FP: {1430x610x45: 1430x610x60}, 111530FP: {1760x610x45: 1760x610x60}}
+  748: {110225M8: {770x610x360: 770x610x415}, 110325M8: {1100x610x360: 1100x610x415}, 110425M8: {1430x610x360: 1430x610x415}, 110525M8: {1760x610x360: 1760x610x415}}
+  749: {11033TPC: {1070x610x200: 1100x610x200}}
+  854: {'17309060': {383x460x90: 383x450x90}}
+# igual: columnes on la publicada diu el mateix d'una altra manera (cel·la unida, xifra a la capçalera o sense el gruix)
+igual:
+  459: [gastronorm]  # G11: dues línies dins la cel·la
+  465: [gastronorm]
+  466: [gastronorm]
+  707: [mesures]       # SOPAN: 370x70 sense el gruix
+  708: [estants]
+  709: [estants]
+  710: [estants]
+  711: [estants]
+  779: [mesures]       # una alçada per a tres colors: 900/1320
+  780: [mesures]
+  784: [mesures]
+  785: [mesures]
+  823: [velocitat]
+# sense_marcar: articles que la pàgina publicada porta, que a Odoo (proves i real) són actius i es venen, però que no tenen marcat «catàleg» (l'extracció se'ls
+#   va deixar). Surten com a la publicada, amb el preu d'Odoo; si l'article s'arxiva, surt la pàgina generada.
+sense_marcar:
+  655: ['9187', '92492', '95003', '908107', '928107']      # G13 cistelles per a plats i per a safates
+  714: ['31060010', '33060010', '36060010', '39160010', '31260010', '34260010']      # G14 prestatges murals (segon codi de cada fila)

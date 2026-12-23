@@ -382,3 +382,5 @@ body:not(.g2):not(.g3) .tau thead th img.negre { filter: brightness(0) invert(1)
 /* accessoris i components: títol de taula centrat sobre el fons publicat */
 .fons-t .tau th.tit { text-align: center }
 .producte .fons-t .ml-cell > div, .producte .fons-t .ml-tit > div { display: inline; margin: 0 2px; font: 8.5pt/1.2 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif }
+/* requadre «Pàg.» estret de les pàgines d'índex: «G13 P.70 SIMBOLOGÍA» en una sola línia (partit, sortia tallat per baix) */
+.peu-enllac > div { white-space: nowrap }

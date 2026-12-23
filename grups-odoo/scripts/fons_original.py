@@ -9,6 +9,10 @@ publicades. Una pàgina només es lliga si:
   - cap codi de la zona de fotos publicada ha deixat d'existir al catàleg.
 I al render només es fa servir mentre els codis i les fotos d'Odoo siguin els mateixos que en lligar-la; si no, surt la pàgina generada i s'avisa.
 
+Les pàgines de producte es lliguen de dues maneres alhora. «preus»: si la taula publicada diu el mateix que Odoo (diferencies()), es conserva sencera, amb
+els seus dibuixos (motor, llamp, vapor, Ø, tipus de fred, files separadores), i només s'hi escriuen els preus. «taules»: la taula es genera d'Odoo; és la que
+surt quan algú canvia una dada a Odoo després de lligar-la (empremta_dades).
+
 Ús: python3 scripts/fons_original.py --tarifa cataleg_original_web.pdf [--grups 4 5 6]
 Escriu dades/fons-original.yaml i assets/pagines-originals/fons-gN.pdf. Fa servir l'última lectura d'Odoo (treball/estat_odoo_gN.json).
 """
@@ -21,7 +25,8 @@ from lliga_caracteristiques import grups_tarifa
 
 CM = 72 / 2.54
 SENSE = {2, 3}      # G2 i G3: pàgines validades pel client, no es toquen
-CAP_CM, PEU_CM = 2.0, 28.25
+TAULA_ODOO = {1}      # productes sempre amb la taula d'Odoo: el G1 el va revisar així el client
+CAP_CM, PEU_CM = 2.0, 28.62      # les taules publicades baixen fins a 28,56 cm; el peu comença a 28,7
 CODI = re.compile(r'(?=(?:.*\d){3})[A-Z0-9]{6,10}$')
 
 
@@ -112,6 +117,31 @@ def valors_diferents(taules, paraules, rects):
     return out
 
 
+def diferencies(taules, paraules, preus):
+    """Xifres de les taules d'Odoo que la fila publicada del seu codi (la que porta el preu) no diu: [(codi, columna, valor)]. Una cel·la unida val per a
+    totes les seves files: el valor pot ser en una altra fila si entremig no n'hi ha cap altre a la mateixa columna. «Ø 380x605» = 380x380x605."""
+    net = lambda x: re.sub(r'\s+', ' ', str(x).upper().replace('×', 'X').replace('’', "'")); out = []
+    for t in taules:
+        for r in t['files']:
+            for suf in ('', '_2', '_3', '_4'):
+                c = r['cel_les'].get('codi' + suf)
+                if not c or c not in preus: continue
+                y0 = centre(preus[c][0]).y
+                for k, v in r['cel_les'].items():
+                    if k.startswith(('codi', 'preu')) or (k[-2:] in ('_2', '_3', '_4')) != bool(suf) or (suf and not k.endswith(suf)): continue
+                    v = v.get('es') if isinstance(v, dict) else v
+                    if not isinstance(v, str): continue
+                    v_ = re.sub(r'^(\d+)X\1X(\d+)$', r'\1X\2', net(v)) if not any(net(w[4]) == net(v) for w in paraules) else net(v)
+                    for p in [p for p in re.sub(r'□ ?\d*', ' ', v_).split() if re.search(r'\d', p)]:
+                        for w in (w for w in paraules if p == net(w[4]).lstrip('Ø') or (len(p) > 2 and p in net(w[4]))):
+                            y = centre(w).y
+                            if abs(y - y0) < 9: break
+                            if abs(y - y0) < 75 and not any(x is not w and x[0] < w[2] and x[2] > w[0] and min(y0 - 9, y + 3) < centre(x).y < max(y0 + 9, y - 3) and abs(centre(x).y - y) > 7
+                                                            and re.search(r'\d', x[4]) and net(x[4]) != p for x in paraules): break
+                        else: out.append((c, k, v)); break
+    return out
+
+
 def pestanyes(pg):
     """Pestanyes que pengen de la capçalera publicada: la de la sèrie («SERIE 5», «BAR23», «FAST») i les de mida («10 GN 1/1»): [(rect, text)]."""
     out = []
@@ -172,19 +202,38 @@ def corregeix(doc, canvis):
             pg.insert_text((x, y), t[:4], fontsize=fs, fontname='hebo'); pg.insert_text((x + a * k, y), t[4:], fontsize=fs, fontname='helv')
 
 
+def posa_valors(viu, valors):
+    """Valors que a Odoo són uns altres que a la publicada i que manen (dades/fons-excepcions.yaml «valors»): a la fila de cada codi, la xifra publicada
+    s'esborra i s'escriu la d'Odoo. {pàgina: {codi: {publicada: odoo}}}"""
+    for n, cc in valors.items():
+        pg = viu[n - 1]; ws = pg.get_text('words'); fets = []
+        for c, vv in cc.items():
+            for a, b in vv.items():
+                w = {(w[0], w[1]): w for q in ws if q[4] == str(c) for w in ws if w[4] == str(a) and abs(centre(w).y - centre(q).y) < 6}
+                assert len(w) == 1, (n, c, a, len(w))
+                w = next(iter(w.values())); fets.append((w, str(b))); pg.add_redact_annot(pymupdf.Rect(w[0], w[1] + 1, w[2], w[3] - 1), fill=False)
+        pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
+        for w, t in fets:
+            fs = (w[3] - w[1]) * .92; pg.insert_text(((w[0] + w[2] - pymupdf.get_text_length(t, 'helv', fs)) / 2, w[3] - (w[3] - w[1]) * .2), t, fontsize=fs, fontname='helv')
+
+
 def main():
     R.SENSE_FONS = True      # les pàgines tal com les dona Odoo
     ap = argparse.ArgumentParser(); ap.add_argument('--tarifa', required=True); ap.add_argument('--grups', type=int, nargs='*', default=[g for g in range(1, 17) if g not in SENSE])
     a = ap.parse_args()
-    viu = pymupdf.open(a.tarifa); gr = grups_tarifa(viu)
+    viu = pymupdf.open(a.tarifa); gr = {g: list(v) for g, v in grups_tarifa(viu).items()}
     f_cfg = os.path.join(ROOT, 'dades', 'fons-original.yaml')
     cfg = (yaml.safe_load(open(f_cfg, encoding='utf8')) or {}) if os.path.exists(f_cfg) else {}
     f_exc = os.path.join(ROOT, 'dades', 'fons-excepcions.yaml')
     exc = (yaml.safe_load(open(f_exc, encoding='utf8')) or {}) if os.path.exists(f_exc) else {}
+    for g, font in (exc.get('altres_pagines') or {}).items():      # pàgines d'una edició més nova del grup: passen davant de la publicada
+        with pymupdf.open(os.path.join(ROOT, 'assets', 'pagines-originals', font)) as d_:
+            n0 = len(viu); viu.insert_pdf(d_, links=False, annots=False); gr[g] = list(range(n0, len(viu))) + gr[g]
     corregeix(viu, {str(k): str(v) for k, v in (exc.get('canvis') or {}).items()})
     for n, rr in (exc.get('esborra') or {}).items():
         for q in rr: viu[n - 1].add_redact_annot(pymupdf.Rect([v * CM for v in q]), fill=(1, 1, 1))
         viu[n - 1].apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_PIXELS, graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)
+    posa_valors(viu, exc.get('valors') or {})
     dades = {}
     for g in range(1, 17):
         dades[g] = R.prepara(types.SimpleNamespace(grup=g, estat=None, cache_estat=True, data=None, preu=[], sense=[], pagines='odoo'))[0]
@@ -228,32 +277,46 @@ def main():
                 usats += u
             if not motiu and any(not any(r == u for u in usats) for r in rects): motiu = 'taules publicades que ja no hi són'
             if not motiu and any(x.intersects(y) and (x & y).width > 9 and (x & y).height > 9 for k, (x, _) in enumerate(res) for y, _ in res[k + 1:]): motiu = 'taules sobreposades'
+            altres = {str(c) for c in (exc.get('sense_marcar') or {}).get(i + 1) or []}      # articles que la pàgina porta i que a Odoo es venen però no estan marcats per al catàleg
+            cod_p = codis | altres; rects_p = [viu[i].rect] if altres else rects or [viu[i].rect]
             preus = None
             if not motiu and (all(p['tipus'] == 'accessoris' for p in ps) or i + 1 in (exc.get('taula_publicada') or [])):
                 # accessoris: la taula publicada porta símbols i números a cada fila que Odoo no té; si diu exactament el mateix que Odoo, es conserva
                 # sencera i només s'hi escriuen els preus
                 dif = valors_diferents(taules, par[i], rects)
                 if not dif:
-                    preus, m2 = preus_pagina(par[i], codis, rects or [viu[i].rect], i + 1 in (exc.get('preu_compartit') or []))
+                    preus, m2 = preus_pagina(par[i], cod_p, rects_p, i + 1 in (exc.get('preu_compartit') or []))
                     if preus is None: print(f'    g{g} {ps[0]["n"]}: pàg. {i + 1}, taula d\'Odoo ({m2})')
                 else: print(f'    g{g} {ps[0]["n"]}: pàg. {i + 1}, taula d\'Odoo (valors que la publicada no porta: {dif[:4]})')
+            doble = None      # preus sobre la taula publicada, i la d'Odoo per quan canviï alguna dada
+            if not motiu and preus is None and g not in TAULA_ODOO and not noves and i + 1 not in (exc.get('taula_odoo') or []) and all(p['tipus'] == 'producte' for p in ps):
+                doble, m2 = preus_pagina(par[i], cod_p, rects_p, i + 1 in (exc.get('preu_compartit') or []))
+                if doble is None: doble, m2 = preus_pagina(par[i], cod_p, rects_p, True)
+                if doble is None: doble, m2 = preus_pagina(par[i], cod_p, [viu[i].rect])
+                dif = [x for x in diferencies(taules, par[i], doble or {}) if x[1].rstrip('_234') not in ((exc.get('igual') or {}).get(i + 1) or [])]
+                if doble is None or dif: print(f'    g{g} {ps[0]["n"]}: pàg. {i + 1}, taula d\'Odoo ({m2 or dif[:6]})'); doble = None
             if motiu:       # pàgina amb taules que no es poden refer al mateix lloc: tota la publicada, amb els preus esborrats i escrits de nou des d'Odoo
-                preus, m2 = preus_pagina(par[i], codis, rects or [viu[i].rect], i + 1 in (exc.get('preu_compartit') or []))
-                if preus is None: preus, m2 = preus_pagina(par[i], codis, [viu[i].rect], i + 1 in (exc.get('preu_compartit') or []))
+                preus, m2 = preus_pagina(par[i], cod_p, rects_p, i + 1 in (exc.get('preu_compartit') or []))
+                if preus is None: preus, m2 = preus_pagina(par[i], cod_p, [viu[i].rect], i + 1 in (exc.get('preu_compartit') or []))
                 if preus is None: no.append(f'{nom}: pàg. {i + 1}, {motiu}; {m2}'); continue
-            zones_t = [pymupdf.Rect(r.x0 + 1, r.y0 + 1, r.x1 - 1, r.y1) for r, _ in res] if not preus else [r + (-1, 0, 1, 0) for rr in preus.values() for r in rr]
+            assert not altres or altres <= set(preus or doble or {}), (i + 1, 'sense_marcar només val si la pàgina va en mode preus')
+            de_preus = lambda pp: [r + (-1, 0, 1, 0) for rr in pp.values() for r in rr]
+            zones_t = [pymupdf.Rect(r.x0 + 1, r.y0 + 1, r.x1 - 1, r.y1) for r, _ in res] if not preus else de_preus(preus)
             usats = zones_t if not preus else [pymupdf.Rect(0, 0, 0, 0)]
             zona = {w[4] for w in par[i] if CAP_CM * CM < w[1] < PEU_CM * CM and not any(centre(w) in r for r in usats)}
-            morts = sorted(c for c in zona if CODI.match(c) and c not in tots and c not in (exc.get('admesos') or []))
+            morts = sorted(c for c in zona if CODI.match(c) and c not in tots and c not in (exc.get('admesos') or []) and c not in altres)
             if morts: no.append(f'{nom}: pàg. {i + 1}, codis a les fotos que no són al catàleg {morts}'); continue
             tabs = pestanyes(viu[i])
             doc.insert_pdf(viu, from_page=i, to_page=i, links=False, annots=False)
             e = {'clau': R.clau_fons(taules), 'pagina': len(doc) - 1, 'tarifa': i + 1, 'fotos': R.empremta_fotos(ps), '_z': zones_t, '_x': [q for q, _ in tabs]}
             if tabs: e['pestanyes'] = [{'rect': [round(v / CM, 3) for v in q], 'text': t} for q, t in tabs]
-            if preus:
+            if preus or doble:
                 e['dades'] = R.empremta_dades(taules)
-                e['preus'] = {c: [[round(v / CM, 3) for v in (r.x0, r.y0, r.x1, r.y1)] for r in rr] for c, rr in sorted(preus.items())}
-            else:
+                e['preus'] = {c: [[round(v / CM, 3) for v in (r.x0, r.y0, r.x1, r.y1)] for r in rr] for c, rr in sorted((preus or doble).items())}
+            if altres: e['altres'] = sorted(altres)
+            if doble:
+                e['_z'] = de_preus(doble); doc.insert_pdf(viu, from_page=i, to_page=i, links=False, annots=False); e['pagina_taules'] = len(doc) - 1; e['_zt'] = zones_t
+            if not preus:
                 y_de = {}
                 for w in par[i]:
                     if w[4] in codis and any(centre(w) in z for z in zones_t): y_de.setdefault(w[4], round(w[1], 1))
@@ -261,7 +324,8 @@ def main():
                                 **({'ordre': sorted({c for t in ts for c in R.codis_taula(t)}, key=lambda c: y_de.get(c, 0))} if len(ts) > 1 else {})} for r, ts in res]
             ent.append(e)
         for e in ent:
-            z = e.pop('_z'); tabs = e.pop('_x'); neteja(doc, e['pagina'], z, linies_alemany(doc[e['pagina']], z) if g != 1 else [], tabs, 'preus' in e)
+            z = e.pop('_z'); zt = e.pop('_zt', None); tabs = e.pop('_x'); neteja(doc, e['pagina'], z, linies_alemany(doc[e['pagina']], z) if g != 1 else [], tabs, 'preus' in e)
+            if zt: neteja(doc, e['pagina_taules'], zt, linies_alemany(doc[e['pagina_taules']], zt) if g != 1 else [], tabs)
         # condicions de venda: el mateix text a tots els grups; la pàgina publicada en porta la composició (garantia en tres columnes)
         cv = next((p for p in dades[g]['pagines'] if p['tipus'] == 'condicions_venda'), None); alem = cv and any((x.get('textos') or {}).get('de') for x in cv['seccions'])
         i = (exc.get('condicions') or {}).get(g, 0) - 1 if g in (exc.get('condicions') or {}) else next((i for i in gr[g] if 'MANO DE OBRA' in viu[i].get_text() and 'JURIDICTION' in viu[i].get_text()), None)

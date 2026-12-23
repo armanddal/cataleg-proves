@@ -18,6 +18,7 @@ import yaml
 import grup_util as U
 from caracteristiques import empremta
 import ampliacio_text
+import neteja_text_ocult
 
 def _chrome():
     if os.environ.get('CHROME_BIN'):
@@ -306,7 +307,7 @@ class Ctx:
 
     def pag(self, n): return self.num_de.get(n, n)
 
-    def enllac_pags(self, ns): return '/'.join('%02d' % self.num_de[n] for n in ns if n in self.num_de)   # una pàgina que ja no hi és (grup sense productes marcats) no s'enllaça
+    def enllac_pags(self, ns): return '/'.join(dict.fromkeys('%02d' % self.num_de[n] for n in ns if n in self.num_de))   # una pàgina que ja no hi és (grup sense productes marcats) no s'enllaça
 
 
 # ----------------------------------------------------------------------------- segell de data de la portada
@@ -357,8 +358,11 @@ def peu(ctx, p, num_pag):
     logo = ctx.d['plantilla']['peu']['logo']
     enll = ''
     pe = p.get('peu_enllac')
-    if pe and ctx.enllac_pags(pe['pagines']):
-        pgs = ctx.enllac_pags(pe['pagines'])
+    if not pe and p['tipus'] == 'index_grup': pe = next((q['peu_enllac'] for q in ctx.pagines if q['tipus'] == 'index_grup' and q.get('peu_enllac')), None)
+    pgs = ctx.enllac_pags((U.corr('peu_pagines', ctx.grup) or {}).get(p.get('id')) or pe['pagines']) if pe else ''
+    if pe and 'SIMBOLOG' in str(U.trio_titol(pe['text']).get('es')).upper():      # la pàgina de símbols, allà on hagi quedat
+        pgs = next(('%02d' % i for i, q in enumerate(ctx.pagines, 1) if q['tipus'] == 'simbologia'), pgs)
+    if pgs:
         t = U.trio_titol(pe['text'])
         ull = next((i for i in pe.get('icones', []) if 'icona-ull' in i), 'assets/peu-icona-ull.png')
         q = pe.get('pos') or {}
@@ -2037,16 +2041,19 @@ def aplica_fons(pagines, grup, avisos, preus):
             if e['fotos'] != empremta_fotos(tram):
                 avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: les fotos d\'Odoo han canviat des que es va lligar amb la tarifa; surt la pàgina generada'); break
             base = dict(tram[0], fotos=[], _fons=e['pagina'], _pestanyes=e.get('pestanyes'), _n_ajuntades=[p['n'] for p in tram])
+            motiu = ''
             if 'preus' in e:
-                if e['dades'] != empremta_dades(taules):
-                    avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: les dades de la taula han canviat a Odoo des que es va lligar amb la tarifa; surt la pàgina generada'); break
                 cel = {}      # un sol preu imprès per a diversos codis (un per color): han de continuar valent el mateix
                 for c, rr in e['preus'].items():
                     for r in rr: cel.setdefault(tuple(r), set()).add(preus.get(c))
-                if any(len(v) > 1 for v in cel.values()):
-                    avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: codis amb un sol preu imprès tenen ara preus diferents a Odoo; surt la pàgina generada'); break
-                out.append(dict(base, taules=[], _preus=e['preus']))
+                if e['dades'] != empremta_dades(taules): motiu = 'les dades de la taula han canviat a Odoo des que es va lligar amb la tarifa'
+                elif any(preus.get(c) is None for c in e.get('altres') or []): motiu = 'un article de la pàgina sense marcar per al catàleg ja no és a Odoo'
+                elif any(len(v) > 1 for v in cel.values()): motiu = 'codis amb un sol preu imprès tenen ara preus diferents a Odoo'
+                if motiu: avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: {motiu}; surt la {"taula" if "taules" in e else "pàgina"} generada')
+                if motiu and 'taules' not in e: break
+            if 'preus' in e and not motiu: out.append(dict(base, taules=[], _preus=e['preus']))
             else:
+                base['_fons'] = e.get('pagina_taules', e['pagina'])
                 per_t = {clau_fons([t]): t for t in taules}
                 if any(k not in per_t for x in e['taules'] for k in x['codis']): break
                 noves = []
@@ -2063,9 +2070,9 @@ def aplica_fons(pagines, grup, avisos, preus):
 
 
 def preu_fons(codi, preu, r):
-    """Un preu escrit al lloc exacte (cm) del preu esborrat d'una pàgina publicada."""
+    """Un preu escrit al lloc exacte (cm) del preu esborrat d'una pàgina publicada (Liberation al 92 % fa la mateixa amplada que la Calibri de l'original)."""
     x0, y0, x1, y1 = r
-    return f'<div class="fons-preu" data-codi="{E(codi)}" style="left:{(x0 + x1) / 2 - 1:.3f}cm;top:{y0}cm;height:{y1 - y0:.3f}cm;line-height:{y1 - y0:.3f}cm;font-size:{(y1 - y0) * .8:.3f}cm">{fmt_preu(preu)}</div>'
+    return f'<div class="fons-preu" data-codi="{E(codi)}" style="left:{(x0 + x1) / 2 - 1:.3f}cm;top:{y0}cm;height:{y1 - y0:.3f}cm;line-height:{y1 - y0:.3f}cm;font-size:{(y1 - y0) * .92:.3f}cm">{fmt_preu(preu)}</div>'
 
 
 def pagina_fons(ctx, p, n):
@@ -2112,7 +2119,9 @@ def posa_fons(ctx, pdf):
 def codis_originals(grup):
     f = os.path.join(ROOT, 'dades', 'pagines-afegides.yaml')
     cfg = (yaml.safe_load(open(f, encoding='utf8')) or {}) if os.path.exists(f) else {}
-    return sorted({str(c) for e in (cfg.get(grup) or []) for k in ('preus', 'preus_lloc') for c in e.get(k) or {}})
+    f = os.path.join(ROOT, 'dades', 'fons-original.yaml')      # i els de les pàgines de fons que no estan marcats per al catàleg
+    fons = ((yaml.safe_load(open(f, encoding='utf8')) or {}).get(grup) or []) if os.path.exists(f) else []
+    return sorted({str(c) for e in (cfg.get(grup) or []) for k in ('preus', 'preus_lloc') for c in e.get(k) or {}} | {str(c) for e in fons for c in e.get('altres') or []})
 
 
 TIPUS = {'pagina_original': pagina_original, 'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_grup': pagina_index, 'informacio_general': pagina_info,
@@ -2398,6 +2407,7 @@ def renderitza(dades, preus, sortida):
     posa_pagines_slides(ctx, sortida + '.pdf')
     aplica_pegats(ctx, sortida + '.pdf')
     etiqueta_serie_visible(ctx, sortida + '.pdf')
+    treu_text_tapat(sortida + '.pdf')
     comprova_capcaleres(ctx, sortida + '.pdf')
     return ctx
 
@@ -3068,6 +3078,12 @@ def posa_pagines_slides(ctx, pdf):
         if os.path.exists(f): os.remove(f)
 
 
+def treu_text_tapat(pdf):
+    """El text que les passes anteriors han deixat tapat o retallat (peus i capçaleres velles) no es veu però surt en cercar o copiar: es treu."""
+    tmp = pdf + '.net.pdf'; fets = neteja_text_ocult.neteja(pdf, tmp); os.replace(tmp, pdf)
+    if fets: print(f'text tapat tret a {len(fets)} pàgines')
+
+
 def aplica_pegats(ctx, pdf):
     """Trossos de la tarifa original (dades/pegats-original.yaml) enganxats damunt les pàgines del grup: es pinta de blanc el rectangle i s'hi
     posa el mateix rectangle de la pàgina original (vectorial, fitz.show_pdf_page). «sencera» substitueix tota la pàgina (portada) i «segell»
@@ -3085,6 +3101,10 @@ def aplica_pegats(ctx, pdf):
             i = next((j for j, q in enumerate(ctx.pagines) if any(x.get('rol') == 'segell_data' for x in q.get('imatges', []) or [])), None)
             if i is None:
                 ctx.avisos.append('pegat portada: el grup no té portada amb segell de data; no es fa servir'); continue
+        elif re.fullmatch(r'index\d', str(k)):      # targetes de la pàgina d'índex, mentre els intervals de pàgines que surten d'Odoo siguin els de quan es va lligar
+            idx = [j for j, q in enumerate(ctx.pagines) if q['tipus'] == 'index_grup']; i = idx[int(str(k)[5:]) - 1] if len(idx) >= int(str(k)[5:]) else None
+            ara = [ctx.enllac_pags(t['enllac_pagines']) for t in ctx.pagines[i]['targetes']] if i is not None else None
+            if ara != pg_cfg['pags']: ctx.avisos.append(f'pegat {k}: les pàgines que diu l\'índex han canviat ({ara}); surt el generat'); continue
         elif str(k).startswith('titol:'):     # pàgina de producte (sense registre de pàgina d'Odoo): pel títol ES de la capçalera, la 1a que hi coincideixi
             t_ = U.net(str(k)[6:]).upper()
             i = next((j for j, q in enumerate(ctx.pagines) if U.net(((q.get('capcalera') or {}).get('titol') or {}).get('es') or '').upper() == t_), None)
@@ -3116,11 +3136,11 @@ def aplica_pegats(ctx, pdf):
         # un tros d'una pàgina que baixa fins sota el peu nou s'hi enganxa amb la mateixa compressió vertical que les pàgines senceres (encaixa_peu)
         enc = pdf + '.enc.pdf'; baix = PEU_FI
         # només si algun tros arriba a la part baixa (els pegats de la part de dalt es queden a lloc)
-        if not pg_cfg.get('sencera') and max([r_[3] for r_ in pg_cfg.get('rects') or []] or [0]) * CM > 760:
+        if not pg_cfg.get('sencera') and not pg_cfg.get('pags') and max([r_[3] for r_ in pg_cfg.get('rects') or []] or [0]) * CM > 760:
             with fitz.open(src_p) as d_: baix = fi_contingut(d_[0])
             if encaixa_peu(src_p, '1', enc): src_p = enc
         def y_encaixada(y):
-            if pg_cfg.get('sencera') or baix <= PEU_LIM or y <= PEU_CAP: return y
+            if pg_cfg.get('sencera') or pg_cfg.get('pags') or baix <= PEU_LIM or y <= PEU_CAP: return y
             return min(PEU_LIM, PEU_CAP + (y - PEU_CAP) * (PEU_LIM - PEU_CAP) / (baix - PEU_CAP))
         src = fitz.open(src_p)
         if pg_cfg.get('sencera'):
@@ -3129,7 +3149,7 @@ def aplica_pegats(ctx, pdf):
             if pg_cfg.get('segell'): segells.append(i)
         for x0, y0, x1, y1 in pg_cfg.get('rects') or []:
             r = fitz.Rect(x0 * CM, y_encaixada(y0 * CM), x1 * CM, y_encaixada(y1 * CM))
-            if not pg_cfg.get('sencera'): r.y1 = min(r.y1, PEU_LIM)      # mai damunt del peu
+            if not pg_cfg.get('sencera'): r.y1 = min(r.y1, 28.62 * CM if pg_cfg.get('pags') else PEU_LIM)      # mai damunt del peu (els índexs hi baixen fins al mateix lloc que la tarifa)
             if r.is_empty: continue
             pg.draw_rect(r, color=None, fill=(1, 1, 1), overlay=True)
             pg.show_pdf_page(r, src, 0, clip=r)
@@ -3187,6 +3207,7 @@ def prepara(a):
     if not estat['productes'] or not estat['families']:
         return None, None, font, [], estat
     d2, preus, avisos = FO.compon(dades, estat, cfg, grup, lect if not (a.estat or a.cache_estat) else None, a.pagines)
+    preus = dict(estat.get('preus_originals') or {}, **preus)      # també els articles que surten sense estar marcats per al catàleg
     d2['pagines'] = aplica_fons(d2['pagines'], grup, avisos, preus)
     d2['pagines'] = afegeix_originals(d2['pagines'], grup, estat.get('preus_originals') or {}, avisos)
     data, origen = a.data, 'forçada (--data)'

@@ -9,3 +9,7 @@
 10:
   p30:diametre_conducte: assets/g10/icona-diametre-o.png
   p30:para: assets/g10/icona-diametre-o.png
+# G7 p7-8: la parrilla supletòria sortia amb un quadre blanc; és el símbol de la capçalera de la tarifa publicada (p254)
+7:
+  p7:reixa_fogo: assets/g7/icona-parrilla-supletoria.png
+  p8:reixa_fogo: assets/g7/icona-parrilla-supletoria.png

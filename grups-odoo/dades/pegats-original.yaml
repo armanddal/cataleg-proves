@@ -3,6 +3,8 @@
 # Clau de pàgina = la de slides-pagines.yaml («<id de la pàgina d'Odoo>:<k>»): afegir o treure productes no la mou. Si Staging es refà de zero
 # (ids nous), cal re-clavar aquest fitxer igual que slides-pagines.yaml (DUMP_CLAUS_SLIDES=1).
 #   sencera: true  -> tota la pàgina és l'original (portada); segell: true -> s'hi torna a posar el segell de data del catàleg (no el de l'original)
+# Claus «index1» i «index2»: les targetes de l'índex de la tarifa (insígnies de sèrie, pollastres i broquetes, barres d'altres grups), menys la franja del nom del grup. Els números de pàgina
+#   que la publicada deia malament (G8, G10, G14, G15) són corregits al PDF; `pags` = els que donava Odoo en lligar-ho: si canvien, surt l'índex generat.
 #   rects          -> [x0, y0, x1, y1]: es pinta de blanc i s'hi posa el mateix tros de l'original
 # Sergi 20/11 (G1 revisat pàgina per pàgina): portada idèntica a la del PDF de grup; títols amb la línia D (alemany) també a les pàgines de Slides;
 # fotos de detall correctes a les p.13, p.14 (rascador), p.24 (graelles ampliades), p.30 (cistelles), p.38 (tirador) i p.39.
@@ -15,7 +17,7 @@
   '5:1': {font: g1-p8.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
   '5:2': {font: g1-p9.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
   '6:1': {font: g1-p13.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [3.4, 20.7, 17.2, 27.95]]}
-  '6:2': {font: g1-p14.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 20.9, 21, 28.25]]}
+  '6:2': {font: g1-p14.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 20.9, 21, 28.62]]}
   '7:1': {font: g1-p16.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
   '7:2': {font: g1-p17.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55]]}
   '8:1': {font: g1-p24.pdf, rects: [[3.6, 0, 21, 1.98], [0, 0, 3.6, 2.55], [0, 22.35, 21, 28.25], [0, 28.25, 9.6, 28.6], [11.4, 28.25, 21, 28.6]]}
@@ -32,6 +34,7 @@
   portada: {font: g2-portada.pdf, sencera: true, segell: true}
 3:
   portada: {font: g3-portada.pdf, sencera: true, segell: true}
+  index2: {font: g3-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["18/19", "20/21", "22/23", "24/25"]}
 4:
   portada: {font: g4-portada.pdf, sencera: true, segell: true}
   # Sergi 20/11: la diapositiva de BARBACOAS no du el títol ES (el «BARBACOAS» és a la línia E) -> capçalera de l'original
@@ -48,10 +51,16 @@
   portada: {font: g7-portada.pdf, sencera: true, segell: true}
 8:
   portada: {font: g8-portada.pdf, sencera: true, segell: true}
+  index1: {font: g8-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["06/07", "11/14", "18/19", "23/28", "32/33"]}
+  index2: {font: g8-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["34", "35", "40/41", "42/44", "49", "50/53"]}
 9:
   portada: {font: g9-portada.pdf, sencera: true, segell: true}
+  index1: {font: g9-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["07/12", "13/15", "16/18", "19/21"]}
+  index2: {font: g9-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["22/27", "31/32", "33/34", "37/38", "41/43", "44/46"]}
 10:
   portada: {font: g10-portada.pdf, sencera: true, segell: true}
+  index1: {font: g10-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["05", "06", "08/09", "10/11", "13", "16"]}
+  index2: {font: g10-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["17", "18", "19/20", "21", "22", "25/29", "30/31"]}
 11:
   portada: {font: g11-portada.pdf, sencera: true, segell: true}
   # Sergi 20/11 (G11 SERIE 2): el text FR porta ①-⑤ però ni les fotos ni el text ES/EN no tenen el número (la SERIE 8 sí) -> marques: cercle vermell
@@ -62,11 +71,21 @@
                       {busca: 'of the condenser.', n: 4}, {busca: 'bottom of the doors.', n: 5}]}
 12:
   portada: {font: g12-portada.pdf, sencera: true, segell: true}
+  index1: {font: g12-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["07/17", "20/21", "24/25", "28/32", "35/37"]}
+  index2: {font: g12-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["40/42", "47/53", "57/65", "68/76", "79/88", "89"]}
 13:
   portada: {font: g13-portada.pdf, sencera: true, segell: true}
+  index1: {font: g13-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["07/14", "15/30", "33/34", "35/36"]}
+  index2: {font: g13-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["37/49", "52/56", "60/63", "21/69"]}
 14:
   portada: {font: g14-portada.pdf, sencera: true, segell: true}
+  index1: {font: g14-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["06/07", "11/12", "13/15", "20/25", "26/31"]}
+  index2: {font: g14-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["36/41", "44/58", "61/63", "66", "67/68"]}
 15:
   portada: {font: g15-portada.pdf, sencera: true, segell: true}
+  index1: {font: g15-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["06/12", "15/18", "21/24", "29/34", "39/43"]}
+  index2: {font: g15-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["47/48", "52/54", "59/62", "65/82", "80/81"]}
 16:
   portada: {font: g16-portada.pdf, sencera: true, segell: true}
+  index1: {font: g16-index-1.pdf, rects: [[4.02, 0, 21, 28.62]], pags: ["06/10", "13/16", "19/20", "24/25", "27"]}
+  index2: {font: g16-index-2.pdf, rects: [[0, 0, 16.98, 28.62]], pags: ["30/31", "34/35", "38", "39", "21/42"]}
