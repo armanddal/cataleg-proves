@@ -16,7 +16,7 @@
 #  insignies_fora    «gN:pàgina» -> [assets]: trossos de la maqueta que l'extractor va prendre per insígnies (G12 p28: una fletxa solta)
 #  peu_pagines       «gN» -> {id de pàgina: [n de les pàgines]}: a quines pàgines de característiques envia el requadre «Pàg.» del peu, quan la dada d'origen s'equivoca
 peu_pagines:
-  g11: {p31: [28, 29], p45: [48], p49: [50, 51]}      # l'edició nova hi porta els números d'altres sèries
+  g11: {p31: [28, 29], 'p45:2': [48], p49: [50, 51]}      # l'edició nova hi porta els números d'altres sèries; «p45:2» és la segona part de la p45 (sèrie 5): la primera (sèrie 2) ja va bé
 faltes_text:
   ACCESSORIOS: ACCESORIOS
   Accessorios: Accesorios

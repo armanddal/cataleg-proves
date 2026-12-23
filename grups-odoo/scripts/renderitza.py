@@ -359,7 +359,9 @@ def peu(ctx, p, num_pag):
     enll = ''
     pe = p.get('peu_enllac')
     if not pe and p['tipus'] == 'index_grup': pe = next((q['peu_enllac'] for q in ctx.pagines if q['tipus'] == 'index_grup' and q.get('peu_enllac')), None)
-    pgs = ctx.enllac_pags((U.corr('peu_pagines', ctx.grup) or {}).get(p.get('id')) or pe['pagines']) if pe else ''
+    cp = U.corr('peu_pagines', ctx.grup) or {}
+    k = sum(q.get('id') == p.get('id') for q in ctx.pagines[:num_pag])      # «id:k»: només la k-èsima part d'una pàgina partida
+    pgs = ctx.enllac_pags(cp.get(f'{p.get("id")}:{k}') or cp.get(p.get('id')) or pe['pagines']) if pe else ''
     if pe and 'SIMBOLOG' in str(U.trio_titol(pe['text']).get('es')).upper():      # la pàgina de símbols, allà on hagi quedat
         pgs = next(('%02d' % i for i, q in enumerate(ctx.pagines, 1) if q['tipus'] == 'simbologia'), pgs)
     if pgs:
@@ -1952,7 +1954,7 @@ def afegeix_originals(pagines, grup, preus_odoo, avisos):
     cfg = yaml.safe_load(open(f, encoding='utf8')) or {}
     out = list(pagines)
     for k, e in enumerate((cfg.get(grup) or []) + (cfg.get('totes') or [])):
-        n_ = e.get('n', 90000 + k)
+        n_ = e.get('n', 90000 + k); oid = None
         src = os.path.join(ROOT, 'assets', 'pagines-originals', e['font'])
         if e.get('si_falta_contraportada') and out and out[-1]['tipus'] in ('contraportada', 'pagina_imatge'): continue
         if not os.path.exists(src): avisos.append(f'pàgina afegida «{e["titol"]}»: falta {src}; no surt'); continue
@@ -1961,7 +1963,7 @@ def afegeix_originals(pagines, grup, preus_odoo, avisos):
         if e.get('substitueix'):      # pàgina de fotos de detall: la publicada al lloc de la generada, mentre a Odoo no canviï
             i = next((j for j, q in enumerate(out) if q.get('id') == e['substitueix']), None)
             if i is None or empremta_info(out[i]) != e['empremta']: avisos.append(f'pàgina «{e["titol"]}»: a Odoo ha canviat des que es va lligar amb la tarifa; surt la generada'); continue
-            n_ = out.pop(i)['n']       # conserva el número d'Odoo: els «Pàg.» del peu i de l'índex hi apunten
+            q = out.pop(i); oid = q.get('_odoo_id'); n_ = q['n']       # conserva el número d'Odoo: els «Pàg.» del peu i de l'índex hi apunten
         elif e['despres_de'] == 'final': i = len(out)
         elif e['despres_de'].startswith('id:'):
             i = next((j + 1 for j, q in enumerate(out) if q.get('id') == e['despres_de'][3:]), None)
@@ -1974,7 +1976,7 @@ def afegeix_originals(pagines, grup, preus_odoo, avisos):
             i = next((j + 1 for j, q in enumerate(out) if U.net(((q.get('capcalera') or {}).get('titol') or {}).get('es') or '').upper().startswith(t_)), None)
             if i is None: avisos.append(f'pàgina afegida «{e["titol"]}»: cap pàgina amb el títol «{e["despres_de"]}»; no surt'); continue
         out.insert(i, {'n': n_, 'id': f'original-{e["font"]}', 'tipus': 'contraportada' if e.get('sense_peu') else 'pagina_original', '_original': src,
-                       'capcalera': {'titol': {'es': e['titol']}}, 'capcalera_text': {'es': ''}, 'imatges': [{'asset': None}], '_preus_lloc': e.get('preus_lloc')})
+                       'capcalera': {'titol': {'es': e['titol']}}, 'capcalera_text': {'es': ''}, 'imatges': [{'asset': None}], '_preus_lloc': e.get('preus_lloc'), '_substitueix_odoo_id': oid})
     return out
 
 
@@ -2460,7 +2462,10 @@ def clau_pagines_slides(ctx):
     visites, claus = {}, []
     for p in ctx.pagines:
         oid = p.get('_odoo_id')
-        if not oid: claus.append(None); continue
+        if not oid:      # la pàgina que en substitueix una d'Odoo en conserva el lloc al compte: si no, les següents del mateix registre agafarien la diapositiva de l'anterior
+            sub = p.get('_substitueix_odoo_id')
+            if sub: visites[sub] = visites.get(sub, 0) + 1
+            claus.append(None); continue
         visites[oid] = visites.get(oid, 0) + 1
         claus.append(f'{oid}:{visites[oid]}')
     return claus
