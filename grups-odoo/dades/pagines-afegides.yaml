@@ -1,0 +1,105 @@
+# Pàgines de la tarifa publicada que cap registre d'Odoo no genera i que s'afegeixen senceres (vectorials), amb el peu i el número del catàleg nou.
+# grup -> llista de:
+#   font        fitxer d'assets/pagines-originals (una pàgina)
+#   despres_de  títol ES (capçalera) de la pàgina darrere de la qual va (la primera que hi coincideixi); «codi:X» = darrere l'última pàgina amb l'article X; «id:X» = darrere la pàgina X; «final» = l'última del grup
+#   titol       títol ES de la pàgina (avisos i comprovacions)
+#   substitueix id de la pàgina d'Odoo que fa la mateixa feina (fotos de detall): hi va la publicada mentre `empremta` (títol, text i fotos d'Odoo) no canviï
+#   n           número de pàgina d'Odoo que la pàgina ocupa, quan els «Pàg.» del peu hi apunten
+#   preus_lloc  {codi d'Odoo: [[x0,y0,x1,y1] cm]} pàgina amb els preus esborrats del PDF: s'hi escriuen els d'Odoo. Un codi que no és a Odoo queda en blanc.
+#   sense_peu   true = contraportada: la pàgina sencera, sense peu ni número
+#   preus       {codi: preu imprès}. La pàgina només surt si TOTS els preus coincideixen amb els d'Odoo en aquell moment; si en canvia un, no surt i s'avisa
+#               (mai un preu vell al catàleg).
+# La contraportada porta l'alemany només al G1 (decisió del client).
+# «totes»: es prova a tots els grups; amb «si_falta_contraportada» només s'hi afegeix si el grup no en té cap (G1, G13 i G16: el registre no és a Odoo).
+totes:
+  - {font: contraportada-catalegs.pdf, despres_de: final, titol: SOLICITE CATALOGO, sense_peu: true, si_falta_contraportada: true}
+1:
+  - {font: contraportada-catalegs-de.pdf, despres_de: final, titol: SOLICITE CATALOGO, sense_peu: true, si_falta_contraportada: true}
+# Accessoris del G11 (tarifa publicada p. 492-494), amb els preus d'Odoo. PI230600 (llauna d'alumini) no és a Odoo: preu en blanc.
+11:
+  - font: g11-accessoris-p68.pdf
+    despres_de: 'id:p167'
+    titol: ACCESSORIOS
+    preus_lloc:
+      '046CR000': [[19.473, 20.605, 19.797, 20.928]]
+      '047NR000': [[19.473, 21.113, 19.797, 21.436]]
+      '27501091': [[19.473, 20.097, 19.797, 20.42]]
+      '31950000': [[19.465, 8.125, 19.789, 8.448]]
+      '31960000': [[19.465, 7.727, 19.789, 8.05]]
+      '37710000': [[19.465, 8.532, 19.789, 8.854]]
+      '47741091': [[9.72, 8.142, 10.044, 8.465]]
+      '51560191': [[9.72, 10.157, 10.044, 10.48]]
+      '56741091': [[19.558, 27.514, 19.721, 27.836]]
+      '63290000': [[9.72, 7.329, 10.044, 7.652]]
+      '63300000': [[9.72, 8.54, 10.044, 8.863]]
+      '63304600': [[9.72, 7.736, 10.044, 8.058]]
+      '64931091': [[9.72, 9.353, 10.044, 9.675]]
+      '64931092': [[9.72, 8.947, 10.044, 9.269]]
+      '66741091': [[19.465, 14.746, 19.789, 15.069]]
+      '74931091': [[9.72, 9.759, 10.044, 10.082]]
+      '80340091': [[19.465, 15.144, 19.789, 15.467]]
+      '94931091': [[9.72, 10.572, 10.044, 10.895]]
+      'CP1106X1': [[9.72, 18.345, 10.044, 18.667]]
+      'CP1110X1': [[9.72, 18.751, 10.044, 19.073]]
+      'CP111501': [[9.72, 19.157, 10.044, 19.48]]
+      'CP121501': [[9.72, 19.97, 10.044, 20.293]]
+      'CP131501': [[9.72, 20.368, 10.044, 20.69]]
+      'CP141501': [[9.72, 20.775, 10.044, 21.097]]
+      'CP161501': [[9.72, 21.181, 10.044, 21.503]]
+      'CP210651': [[9.72, 17.54, 10.044, 17.863]]
+      'CP211001': [[9.72, 17.938, 10.044, 18.261]]
+      'CP231501': [[9.72, 19.564, 10.044, 19.886]]
+      'SEPAGN11': [[9.72, 26.904, 10.044, 27.227]]
+      'SEPAGN13': [[9.804, 27.514, 9.968, 27.836]]
+  - font: g11-accessoris-p69.pdf
+    despres_de: 'id:original-g11-accessoris-p68.pdf'
+    titol: ACCESSORIOS
+    preus_lloc:
+      '3633091': [[9.542, 26.405, 9.866, 26.727]]
+      '13633091': [[9.542, 26.811, 9.866, 27.134]]
+      '17900000': [[19.389, 15.28, 19.874, 15.602]]
+      '3770INOX': [[9.72, 13.976, 10.044, 14.298]]
+      '55931091': [[9.542, 27.209, 9.866, 27.532]]
+      '60766077': [[9.72, 20.808, 10.044, 21.131]]
+      '60874109': [[9.72, 20.402, 10.044, 20.724]]
+      '63340000': [[19.245, 7.482, 19.569, 7.804]]
+      '65931091': [[9.542, 27.616, 9.866, 27.938]]
+      '71400M70': [[9.406, 7.499, 9.891, 7.821]]
+      'PI231600': [[9.72, 13.569, 10.044, 13.892]]
+      'PN671000': [[19.397, 22.002, 19.882, 22.325]]
+  - font: g11-accessoris-p70.pdf
+    despres_de: 'id:original-g11-accessoris-p69.pdf'
+    titol: ACCESSORIOS
+    preus_lloc:
+      '22111135': [[8.289, 15.957, 8.613, 16.279]]
+      '22222233': [[18.466, 10.75, 18.79, 11.072]]
+      '22222237': [[18.466, 10.327, 18.79, 10.649]]
+      '22222239': [[18.39, 9.903, 18.874, 10.226]]
+      '22222299': [[18.39, 9.497, 18.874, 9.819]]
+      '41601520': [[6.807, 27.395, 7.538, 27.718]]
+      '41701520': [[6.807, 27.887, 7.538, 28.209]]
+      '91060620': [[13.936, 27.395, 14.421, 27.718]]
+      '91090620': [[13.936, 27.878, 14.421, 28.2]]
+      'CMIMFRIA': [[9.644, 9.692, 10.128, 10.014]]
+      'RA21ABAT': [[19.617, 27.404, 20.102, 27.726]]
+12:
+  - {font: g12-armarios-fotos.pdf, despres_de: 'id:p45', titol: ARMARIOS EXPOSITORES REFRIGERADOS (FOTOS), n: 46}
+13:
+  - font: g13-cestas-inox.pdf
+    despres_de: 'codi:95001'
+    titol: CESTAS DE ACERO INOXIDABLE PARA LAVAPEROLAS O RECIPIENTES
+    preus: {'992160': 307, '950314': 338, '950324': 395, '950334': 820, '906642': 240, '982021': 277, '960976': 184, '970976': 184}
+14:
+  - {font: g14-mesas-fotos.pdf, despres_de: 'id:p31', titol: MESAS DE TRABAJO AUXILIARES (FOTOS)}
+8:
+  - {font: g8-fotos-p30.pdf, substitueix: p30, empremta: '38b5ee9dd4686409', titol: 'FOTOS DE DETALLE p30 (FOTOS)'}
+  - {font: g8-fotos-p37.pdf, substitueix: p37, empremta: '06640f4bd1a3cd9c', titol: 'FOTOS DE DETALLE p37 (FOTOS)'}
+  - {font: g8-fotos-p45.pdf, substitueix: p45, empremta: 'b10e4c87b8193847', titol: 'FOTOS DE DETALLE p45 (FOTOS)'}
+9:
+  - {font: g9-fotos-p05.pdf, substitueix: p05, empremta: '24861701a5b04f1d', titol: 'ASADORES DE POLLOS A GAS Y ELÉCTRICOS (FOTOS)'}
+  - {font: g9-fotos-p29.pdf, substitueix: p29, empremta: '8dace888860fcd7f', titol: 'ASADORES DE POLLOS PLANETARIOS A GAS (FOTOS)'}
+15:
+  - {font: g15-fotos-p26.pdf, substitueix: p26, empremta: '951f69589012f4d3', titol: 'FOTOS DE DETALLE p26 (FOTOS)'}
+  - {font: g15-fotos-p36.pdf, substitueix: p36, empremta: '9257cfea7a57ed03', titol: 'FOTOS DE DETALLE p36 (FOTOS)'}
+  - {font: g15-fotos-p56.pdf, substitueix: p56, empremta: 'da4c7274fdca7e70', titol: 'FOTOS DE DETALLE p56 (FOTOS)'}
+  - {font: g15-fotos-p69.pdf, substitueix: p69, empremta: '3507d32897ee2c26', titol: 'FOTOS DE DETALLE p69 (FOTOS)'}

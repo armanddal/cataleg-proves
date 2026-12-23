@@ -2172,6 +2172,88 @@ families:
         en: 530 x 325
         fr: 530 x 325
     propietari: G02
+# Famílies afegides el 22/12 (ja creades a Odoo Staging; a la tarifa publicada tenen pàgina pròpia)
+- clau: HORNILLOS DE GRAN POTENCIA A GAS
+  noms:
+    es: HORNILLOS DE GRAN POTENCIA A GAS
+    en: GAS GREAT POWER COOKERS
+    fr: FOURNEAU HAUTE PUISSANCE À GAZ
+  sequence: 10
+  tipus: producte
+  pagina: p05
+  taula: p05-t1
+  blocs: 1
+  columnes:
+  - codi: codi
+    etiqueta: null
+  - codi: pes
+    etiqueta: null
+  - codi: mesures
+    etiqueta: null
+  - codi: fogons
+    etiqueta: null
+  - codi: reixa_fogo
+    etiqueta: null
+  - codi: potencia_gas
+    etiqueta: null
+  - codi: preu
+    etiqueta: null
+  productes: []
+  compartits: []
+- clau: HORNILLOS PAELLEROS A GAS
+  noms:
+    es: HORNILLOS PAELLEROS A GAS
+    en: GAS PAELLA COOKERS
+    fr: FOURNEAU À PAELLA À GAZ
+  sequence: 20
+  tipus: producte
+  pagina: p06
+  taula: p06-t1
+  blocs: 1
+  columnes:
+  - codi: codi
+    etiqueta: null
+  - codi: pes
+    etiqueta: null
+  - codi: mesures
+    etiqueta: null
+  - codi: fogons
+    etiqueta: null
+  - codi: reixa_fogo
+    etiqueta: null
+  - codi: potencia_gas
+    etiqueta: null
+  - codi: preu
+    etiqueta: null
+  productes: []
+  compartits: []
+- clau: HORNILLOS PAELLEROS DE GRAN POTENCIA A GAS
+  noms:
+    es: HORNILLOS PAELLEROS DE GRAN POTENCIA A GAS
+    en: HIGH-POWER GAS PAELLA COOKERS
+    fr: FOURNEAU À PAELLA HAUTE PUISSANCE À GAZ
+  sequence: 45
+  tipus: producte
+  pagina: p08
+  taula: p08-t1
+  blocs: 1
+  columnes:
+  - codi: codi
+    etiqueta: null
+  - codi: pes
+    etiqueta: null
+  - codi: mesures
+    etiqueta: null
+  - codi: fogons
+    etiqueta: null
+  - codi: reixa_fogo
+    etiqueta: null
+  - codi: potencia_gas
+    etiqueta: null
+  - codi: preu
+    etiqueta: null
+  productes: []
+  compartits: []
 avisos:
 - 'p05-t1: cap producte carregable; la família «HORNILLOS DE GRAN POTENCIA A GAS» no es crea'
 - 'p06-t1: cap producte carregable; la família «HORNILLOS PAELLEROS A GAS» no es crea'

@@ -37,6 +37,7 @@ CHROME = _chrome()
 def CHROME_ARGS():
     return [CHROME, '--headless=new', '--disable-gpu'] + (['--no-sandbox', '--disable-dev-shm-usage'] if os.environ.get('CHROME_NO_SANDBOX') else []) + ['--allow-file-access-from-files']
 E = html.escape
+SENSE_FONS = False       # --sense-fons: cap pàgina no porta de fons la publicada
 SENSE_SLIDES = False     # --sense-slides: no es posa cap diapositiva (pàgina objectiu generada pel codi)
 BASE = '../'     # prefix relatiu cap a l'arrel (on és assets/); es recalcula a renderitza()
 # Opcions de disseny (CLI): capçalera 'text' (nom + icona opcional; per defecte) | 'icona' (mode antic: només icona);
@@ -75,7 +76,7 @@ def recolora_icona(src):
     try:
         from PIL import Image
         orig = os.path.join(ROOT, src)
-        dest_rel = os.path.join('treball', 'img-icones', hashlib.md5(f'{src}:{os.path.getmtime(orig)}:{ICONA_BG}:v1'.encode()).hexdigest() + '.png')
+        dest_rel = os.path.join('treball', 'img-icones', hashlib.md5(f'{src}:{os.path.getmtime(orig)}:{ICONA_BG}:v2'.encode()).hexdigest() + '.png')
         dest = os.path.join(ROOT, dest_rel)
         if os.path.exists(dest): return dest_rel
         im = Image.open(orig)
@@ -84,7 +85,18 @@ def recolora_icona(src):
         antic = (191, 81, 48); nou = tuple(int(ICONA_BG[i:i + 2], 16) for i in (1, 3, 5))
         # el fons ha de ser el taronja de cocció (si la icona és d'un altre color, es deixa com està)
         fons = max(im.getcolors(maxcolors=1 << 24), key=lambda x: x[0])[1]
-        if max(abs(a - c) for a, c in zip(fons, antic)) > 6: return src
+        if max(abs(a - c) for a, c in zip(fons, antic)) > 6:
+            # icona blanca sobre el color d'un altre grup (G11 «UC*» sobre lila, G12 reixa sobre taronja clar): dos colors i prou
+            mostra = im.resize((60, 60)).getdata(); d = 255 - min(fons); k = fons.index(min(fons))
+            if d < 60 or max(fons) - min(fons) < 40: return src
+            def barreja(q):
+                t = (255 - q[k]) / d
+                return all(abs(q[j] - (255 - (255 - fons[j]) * t)) < 45 for j in range(3))
+            if sum(map(barreja, mostra)) < .97 * len(mostra): return src
+            out = im.getchannel(k).point(lambda v: max(0, min(255, round((v - fons[k]) * 255 / d))))      # 0 = fons, 255 = blanc
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            Image.merge('RGB', [out.point(lambda v, c=c: round(c + (255 - c) * v / 255)) for c in nou]).save(dest, 'PNG', optimize=True)
+            return dest_rel
         lut = lambda k: [max(0, min(255, round(nou[k] + (255 - nou[k]) * max(0.0, min(1.0, (v - antic[1]) / (255 - antic[1])))))) for v in range(256)]
         out = Image.merge('RGB', [g.point(lut(0)), g.point(lut(1)), g.point(lut(2))])
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -98,6 +110,7 @@ def img(src, cls='', alt=''):
     if src: src = recolora_icona(src)
     if src and src.endswith('.bin') and os.path.exists(os.path.join(ROOT, src[:-4] + '.png')):
         src = src[:-4] + '.png'          # icones TIFF extretes del .pub: el navegador no les mostra; se'n fa servir la còpia PNG
+    if 'hic' in cls.split() and _logo_negre(src): cls += ' negre'
     if src: src = redueix(src)
     return f'<img class="{cls}" src="{BASE}{E(src)}" alt="{E(alt)}">' if src else ''
 
@@ -382,7 +395,7 @@ def capcalera(ctx, p):
     if c.get('serie'):
         cls = ' '.join(x for x in ('blanc' if _logo_negre(c.get('logo_serie')) else '', 'marc' if re.search(r'logo-serie-\d', str(c.get('logo_serie'))) else '') if x)
         chip = f'<div class="chip">{img(c.get("logo_serie"), cls)}<div>{E(c["serie"])}</div></div>'
-    tit = U.trio_titol(c.get('titol', {})) if c.get('titol') else {}
+    tit = titol_net(U.trio_titol(c.get('titol', {}))) if c.get('titol') else {}
     if c.get('titol') and not c['titol'].get('en') and tit['en'] == tit['es']: tit.pop('en')       # sense traducció (no es repeteix l'ES)
     if c.get('titol') and not c['titol'].get('fr') and tit['fr'] == tit['es']: tit.pop('fr')
     h = '<div class="cap">' + chip + '<div class="cap-tit">'
@@ -1923,7 +1936,186 @@ def pagina_imatge(ctx, p, n):
     return '<div class="page contra">' + img(p['imatge_pagina']['asset'], 'full') + '</div>'
 
 
-TIPUS = {'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_grup': pagina_index, 'informacio_general': pagina_info,
+def pagina_original(ctx, p, n):
+    """Pàgina de la tarifa publicada afegida sencera (dades/pagines-afegides.yaml): aquí només el lloc; posa_pagines_slides() hi posa el PDF."""
+    return '<div class="page">' + peu(ctx, p, n) + '</div>'
+
+
+def afegeix_originals(pagines, grup, preus_odoo, avisos):
+    """Insereix les pàgines de dades/pagines-afegides.yaml al seu lloc. Una pàgina amb preus només surt si tots són els d'Odoo ara mateix."""
+    f = os.path.join(ROOT, 'dades', 'pagines-afegides.yaml')
+    if not os.path.exists(f): return pagines
+    cfg = yaml.safe_load(open(f, encoding='utf8')) or {}
+    out = list(pagines)
+    for k, e in enumerate((cfg.get(grup) or []) + (cfg.get('totes') or [])):
+        n_ = e.get('n', 90000 + k)
+        src = os.path.join(ROOT, 'assets', 'pagines-originals', e['font'])
+        if e.get('si_falta_contraportada') and out and out[-1]['tipus'] in ('contraportada', 'pagina_imatge'): continue
+        if not os.path.exists(src): avisos.append(f'pàgina afegida «{e["titol"]}»: falta {src}; no surt'); continue
+        mal = [f'{c} ({v} imprès, {preus_odoo.get(c, "no hi és")} a Odoo)' for c, v in (e.get('preus') or {}).items() if abs((preus_odoo.get(c) or 0) - v) > .004]
+        if mal: avisos.append(f'pàgina afegida «{e["titol"]}»: no surt, preus que ja no són els d\'Odoo: {", ".join(mal)}'); continue
+        if e.get('substitueix'):      # pàgina de fotos de detall: la publicada al lloc de la generada, mentre a Odoo no canviï
+            i = next((j for j, q in enumerate(out) if q.get('id') == e['substitueix']), None)
+            if i is None or empremta_info(out[i]) != e['empremta']: avisos.append(f'pàgina «{e["titol"]}»: a Odoo ha canviat des que es va lligar amb la tarifa; surt la generada'); continue
+            n_ = out.pop(i)['n']       # conserva el número d'Odoo: els «Pàg.» del peu i de l'índex hi apunten
+        elif e['despres_de'] == 'final': i = len(out)
+        elif e['despres_de'].startswith('id:'):
+            i = next((j + 1 for j, q in enumerate(out) if q.get('id') == e['despres_de'][3:]), None)
+            if i is None: avisos.append(f'pàgina afegida «{e["titol"]}»: no hi ha la pàgina {e["despres_de"]}; no surt'); continue
+        elif e['despres_de'].startswith('codi:'):       # darrere l'última pàgina que té aquest codi en una taula
+            i = max((j + 1 for j, q in enumerate(out) if e['despres_de'][5:] in (q.get('_preus') or {}) or any(r['cel_les'].get('codi') == e['despres_de'][5:] for t in q.get('taules') or [] for r in t.get('files') or [])), default=None)
+            if i is None: avisos.append(f'pàgina afegida «{e["titol"]}»: cap pàgina amb el {e["despres_de"]}; no surt'); continue
+        else:
+            t_ = U.net(e['despres_de']).upper()
+            i = next((j + 1 for j, q in enumerate(out) if U.net(((q.get('capcalera') or {}).get('titol') or {}).get('es') or '').upper().startswith(t_)), None)
+            if i is None: avisos.append(f'pàgina afegida «{e["titol"]}»: cap pàgina amb el títol «{e["despres_de"]}»; no surt'); continue
+        out.insert(i, {'n': n_, 'id': f'original-{e["font"]}', 'tipus': 'contraportada' if e.get('sense_peu') else 'pagina_original', '_original': src,
+                       'capcalera': {'titol': {'es': e['titol']}}, 'capcalera_text': {'es': ''}, 'imatges': [{'asset': None}], '_preus_lloc': e.get('preus_lloc')})
+    return out
+
+
+# ----------------------------------------------------------------------------- fons de la tarifa publicada (scripts/fons_original.py)
+def codis_taula(t):
+    return [c for r in t.get('files') or [] for k, c in r['cel_les'].items() if k.startswith('codi') and isinstance(c, str) and c]
+
+
+def clau_fons(taules):
+    """Empremta d'un conjunt de taules: els seus codis, en qualsevol ordre. Un article afegit o tret la canvia."""
+    return hashlib.md5('|'.join(sorted({c for t in taules for c in codis_taula(t)})).encode()).hexdigest()[:16]
+
+
+def empremta_fotos(pagines):
+    """Empremta de les fotos d'Odoo d'unes pàgines: si se'n canvia una, el fons publicat ja no val."""
+    return hashlib.md5('|'.join(sorted({hash_imatge(f['asset']) for p in pagines for f in p.get('fotos') or [] if f.get('asset')})).encode()).hexdigest()[:16]
+
+
+def empremta_dades(taules):
+    """Empremta de tot el que diuen unes taules (menys el preu): la fa servir el mode «preus», on la taula és la publicada."""
+    return hashlib.md5(json.dumps([[r['cel_les'] for r in t.get('files') or []] for t in taules], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:16]
+
+
+def empremta_condicions(p):
+    return hashlib.md5(json.dumps(p.get('seccions'), sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:16]
+
+
+def empremta_info(p):
+    return hashlib.md5(json.dumps([p.get('capcalera'), p.get('columnes'), [(f.get('asset'), f.get('numero')) for f in p.get('fotos') or []]], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:16]
+
+
+def titol_curt(p): return str(((p.get('capcalera') or {}).get('titol') or {}).get('es') or '')[:50]
+
+
+def titol_net(t):
+    """Títol de capçalera d'Odoo sense les restes de l'extracció: el títol de la pàgina del costat enganxat al davant (G9, asadores elèctrics) i, fora del
+    G1, l'alemany enganxat al francès."""
+    t = dict(t)
+    for l, r in (('es', r'^ASADORES DE POLLOS A GAS (?=ASADORES DE POLLOS EL)'), ('en', r'^GAS CHICKEN ROASTERS (?=ELECTRIC)'), ('fr', r'^RÔTISSOIRES À POULETS À GAZ (?=RÔTISSOIRES)')):
+        if isinstance(t.get(l), str): t[l] = re.sub(r, '', t[l])
+    if not AMB_DE:
+        for l in ('es', 'fr'):
+            if isinstance(t.get(l), str): t[l] = re.sub(r'\s+D\s+(?=.*(?:[ÄÖÜß]| UND )).*$', '', t[l])
+    return t
+
+
+def aplica_fons(pagines, grup, avisos, preus):
+    """Pàgines de producte i d'accessoris que porten de fons la seva pàgina publicada (dades/fons-original.yaml). Diverses pàgines seguides que a la
+    tarifa són una sola pàgina es tornen a ajuntar. Si els codis o les fotos d'Odoo ja no són els mateixos, surt la pàgina generada."""
+    f = os.path.join(ROOT, 'dades', 'fons-original.yaml'); src = os.path.join(ROOT, 'assets', 'pagines-originals', f'fons-g{grup}.pdf')
+    if SENSE_FONS or not os.path.exists(f) or not os.path.exists(src): return pagines
+    per_clau = {e['clau']: e for e in (yaml.safe_load(open(f, encoding='utf8')) or {}).get(grup) or []}
+    out, i = [], 0
+    while i < len(pagines):
+        feta = False
+        if pagines[i]['tipus'] == 'condicions_venda' and (per_clau.get('condicions') or {}).get('dades') == empremta_condicions(pagines[i]):
+            out.append(dict(pagines[i], taules=[], fotos=[], _fons=per_clau['condicions']['pagina'], _n_ajuntades=[pagines[i]['n']])); i += 1; continue
+        for m in (1, 2, 3, 4):
+            tram = pagines[i:i + m]
+            if len(tram) < m or any(p['tipus'] not in ('producte', 'accessoris') for p in tram): break
+            taules = [t for p in tram for t in p['taules'] if t['format'] == 'taula_producte']
+            e = per_clau.get(clau_fons(taules))
+            if not e or not taules: continue
+            if e['fotos'] != empremta_fotos(tram):
+                avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: les fotos d\'Odoo han canviat des que es va lligar amb la tarifa; surt la pàgina generada'); break
+            base = dict(tram[0], fotos=[], _fons=e['pagina'], _pestanyes=e.get('pestanyes'), _n_ajuntades=[p['n'] for p in tram])
+            if 'preus' in e:
+                if e['dades'] != empremta_dades(taules):
+                    avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: les dades de la taula han canviat a Odoo des que es va lligar amb la tarifa; surt la pàgina generada'); break
+                cel = {}      # un sol preu imprès per a diversos codis (un per color): han de continuar valent el mateix
+                for c, rr in e['preus'].items():
+                    for r in rr: cel.setdefault(tuple(r), set()).add(preus.get(c))
+                if any(len(v) > 1 for v in cel.values()):
+                    avisos.append(f'p{tram[0]["n"]} «{titol_curt(tram[0])}»: codis amb un sol preu imprès tenen ara preus diferents a Odoo; surt la pàgina generada'); break
+                out.append(dict(base, taules=[], _preus=e['preus']))
+            else:
+                per_t = {clau_fons([t]): t for t in taules}
+                if any(k not in per_t for x in e['taules'] for k in x['codis']): break
+                noves = []
+                for x in e['taules']:
+                    ts = [per_t[k] for k in x['codis']]
+                    if len(ts) > 1:       # famílies d'Odoo que a la tarifa són una sola taula, amb les files en l'ordre de la tarifa
+                        pos = {c: j for j, c in enumerate(x['ordre'])}
+                        ts = [dict(ts[0], files=sorted((r for t in ts for r in t['files']), key=lambda r: pos.get(r['cel_les'].get('codi'), 999)))]
+                    noves.append(dict(ts[0], _rect=x['rect']))
+                out.append(dict(base, taules=noves))
+            i += m; feta = True; break
+        if not feta: out.append(pagines[i]); i += 1
+    return out
+
+
+def preu_fons(codi, preu, r):
+    """Un preu escrit al lloc exacte (cm) del preu esborrat d'una pàgina publicada."""
+    x0, y0, x1, y1 = r
+    return f'<div class="fons-preu" data-codi="{E(codi)}" style="left:{(x0 + x1) / 2 - 1:.3f}cm;top:{y0}cm;height:{y1 - y0:.3f}cm;line-height:{y1 - y0:.3f}cm;font-size:{(y1 - y0) * .8:.3f}cm">{fmt_preu(preu)}</div>'
+
+
+def pagina_fons(ctx, p, n):
+    """Capçalera, peu i taules d'Odoo; la resta (fotos, etiquetes, insígnies, plànols) és el fons publicat, que hi posa posa_fons()."""
+    ctx.pag_actual = p.get('n')
+    ctx.conveccio = ctx.grup == 4 and 'convecci' in titol_curt(p).lower()
+    if ctx.conveccio:
+        ico = [{'asset': 'assets/g4/icona-forn-conveccio.jpg'}]
+        p = dict(p, taules=[dict(t, columnes=[dict(c, icones_capcalera=ico, icona_fixa=ico[0]['asset']) if str(c.get('clau') or c.get('columna') or '').startswith('forn_estatic') else c
+                                              for c in t.get('columnes') or []]) for t in p['taules']])
+    p = dict(p, capcalera=dict(p.get('capcalera') or {}, serie=None))      # la sèrie, només si la publicada la porta (a la seva pestanya)
+    if p.get('_pestanyes'):      # la sèrie i la mida surten a les pestanyes publicades: ni es dibuixen ni es repeteixen al títol
+        c = dict(p['capcalera']); t = titol_net(U.trio_titol(c.get('titol') or {}))
+        for x in p['_pestanyes']:
+            if len(x['text']) > 5 and x['rect'][0] > 3: t = {l: re.sub(r'[\s-]*' + re.escape(x['text']).replace('\\ ', r'\s*') + r'(?=\s|$)', '', v).strip() for l, v in t.items()}
+        p = dict(p, capcalera=dict(c, titol=t))
+    h = f'<div class="page {p["tipus"]} fons{" conveccio" if ctx.conveccio else ""}{" pest" if any(x["rect"][0] > 3 for x in p.get("_pestanyes") or []) else ""}">' + capcalera(ctx, p)
+    for t in p['taules']:
+        x0, y0, x1, y1 = t['_rect']
+        if re.fullmatch(r'[\d.,\s]+', str((t.get('titol') or {}).get('es') or '')): t = dict(t, titol=None)      # «550» (el fons de la primera meitat) o «1.415» (errata): no és el títol de tota la taula
+        h += (f'<div class="fons-t" style="left:{x0}cm;top:{y0}cm;width:{x1 - x0:.3f}cm;height:{y1 - y0:.3f}cm">'
+              + taula_html(ctx, t, p['tipus'] == 'accessoris', x1 - x0) + '</div>')
+    for (x0, y0, x1, y1), c in {tuple(r): c for c, rr in (p.get('_preus') or {}).items() for r in rr}.items():      # un preu compartit s'escriu un sol cop
+        pv = ctx.preus.get(c)
+        if pv is None: ctx.avisos.append(f'{c}: sense preu a Odoo')
+        h += preu_fons(c, pv, (x0, y0, x1, y1))
+    return h + peu(ctx, p, n) + '</div>'
+
+
+def posa_fons(ctx, pdf):
+    """Posa sota cada pàgina amb «_fons» la seva pàgina de fons-gN.pdf (vectorial)."""
+    pags = [(i, p['_fons']) for i, p in enumerate(ctx.pagines) if p.get('_fons') is not None]
+    if not pags: return
+    import pymupdf
+    doc = pymupdf.open(pdf); src = pymupdf.open(os.path.join(ROOT, 'assets', 'pagines-originals', f'fons-g{ctx.grup}.pdf'))
+    for i, k in pags:
+        doc[i].show_pdf_page(doc[i].rect, src, k, overlay=False)
+        for x in ctx.pagines[i].get('_pestanyes') or []:      # requadres de la sèrie i de la mida publicats, per damunt de la capçalera
+            r = pymupdf.Rect([v * 72 / 2.54 for v in x['rect']]); doc[i].show_pdf_page(r, src, k, clip=r, overlay=True)
+    tmp = pdf + '.fons.pdf'; doc.save(tmp, garbage=3, deflate=True); doc.close(); src.close(); os.replace(tmp, pdf)
+    print(f'fons de la tarifa publicada a {len(pags)} pàgines: {[i + 1 for i, _ in pags]}')
+
+
+def codis_originals(grup):
+    f = os.path.join(ROOT, 'dades', 'pagines-afegides.yaml')
+    cfg = (yaml.safe_load(open(f, encoding='utf8')) or {}) if os.path.exists(f) else {}
+    return sorted({str(c) for e in (cfg.get(grup) or []) for k in ('preus', 'preus_lloc') for c in e.get(k) or {}})
+
+
+TIPUS = {'pagina_original': pagina_original, 'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_grup': pagina_index, 'informacio_general': pagina_info,
          'producte': pagina_producte, 'accessoris': pagina_accessoris, 'simbologia': pagina_simbologia,
          'condicions_venda': pagina_condicions, 'contraportada': pagina_contraportada}
 
@@ -1931,6 +2123,21 @@ TIPUS = {'pagina_imatge': pagina_imatge, 'portada_grup': pagina_portada, 'index_
 # Les fonts del .pub (Franklin Gothic...) no són aquí: les columnes de text d'una pàgina d'informació poden sortir més altes; es redueix
 # la mida de lletra fins que no passen del peu de pàgina.
 AJUST_JS = '''
+/* Taules sobre el fons publicat: han de fer exactament el requadre de la taula publicada. La lletra es redueix (zoom, mínim 55 %) fins que hi càpiga
+   i l'alçada que sobra es reparteix entre les files. */
+window.addEventListener('load', function(){
+  document.querySelectorAll('.fons-t').forEach(function(b){
+    var t = b.querySelector('table'), W = b.clientWidth, H = b.clientHeight, k = 1, n = 0;
+    function posa(){ t.style.zoom = k; t.style.width = (W / k) + 'px'; }
+    function alt(){ return t.getBoundingClientRect().height; }
+    posa();
+    while (alt() > H && k > .55 && n++ < 60) { k -= .01; posa(); }
+    b.dataset.k = k.toFixed(2);
+    var files = Array.from(t.tBodies[0].rows), sobra = (H - alt()) / k / files.length;
+    if (sobra > 0) { var hs = files.map(function(r){ return r.getBoundingClientRect().height / k; });
+      files.forEach(function(r, i){ var a = Math.min(hs[i] + sobra, 34); Array.from(r.cells).forEach(function(c){ c.style.height = a + 'px'; }); }); }
+  });
+});
 /* Accessoris amb la disposició del .pub (G10 p30, 2/12): les files no es comprimeixen (les fotos tapaven files de taula); si no hi caben,
    les fotos es redueixen (factor --f, fins al 45 %) i la separació entre files s'estreny. */
 window.addEventListener('load', function(){
@@ -2097,6 +2304,7 @@ def fotos_dins_taula(p):
 
 
 def expandeix(p, k):
+    if p.get('_fons') is not None: return [p]
     if p['tipus'] == 'producte': return parteix_pagina(p, k)
     if p['tipus'] == 'accessoris': return [dict(q, estret=k) for q in parteix_accessoris(fotos_dins_taula(p), k)]
     return [p]
@@ -2107,10 +2315,13 @@ def construeix_html(dades, preus, estrenyer=None):
     estrenyer = estrenyer or {}
     dades = dict(dades, pagines=[q for p in dades['pagines'] for q in expandeix(titol_text_franja(p), estrenyer.get(p['n'], 0))])
     ctx = Ctx(dades, preus)
+    for i, p in enumerate(dades['pagines'], 1):      # les pàgines ajuntades: els enllaços a la 2a, la 3a... van a la que les porta
+        for n_ in p.get('_n_ajuntades') or []: ctx.num_de.setdefault(n_, i)
     vars_ = ':root{' + ''.join(f'--{k.replace("_", "-")}:{v};' for k, v in ctx.colors.items()) + '}'
-    cos = [TIPUS[p['tipus']](ctx, p, i) for i, p in enumerate(dades['pagines'], 1)]
+    cos = [(pagina_fons if p.get('_fons') is not None else TIPUS[p['tipus']])(ctx, p, i) for i, p in enumerate(dades['pagines'], 1)]
     doc = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tarifa Eurast - Grupo %s</title><style>%s\n%s</style></head><body class="g%s">%s<script>%s</script>%s</body></html>'
            % (ctx.grup, vars_, CSS, ctx.grup, '\n'.join(cos), AJUST_JS, AJUST_TITOL_JS))
+    if any(p.get('_fons') is not None for p in dades['pagines']): doc = doc.replace('</style></head>', 'html,body{background:transparent !important}</style></head>', 1)      # el fons publicat s'hi posa per sota
     doc = re.sub(r'(TARIFA|PRICE LIST|TARIF) □ ', r'\1 · ', doc)      # portada: separador d'idiomes
     doc = re.sub(r' {2,}', ' ', doc.replace('\u25a1', ''))          # □ = glifo que no existeix (número de referència del .pub): mai ha de sortir al paper
     return doc, ctx
@@ -2128,7 +2339,7 @@ def genera_pdf(html_path, pdf_path):
 
 MESURA_JS = r'''<script>window.addEventListener('load', function(){ var CM = 37.795, r = [];
   document.querySelectorAll('.page.producte, .page.accessoris').forEach(function(pg, i){
-    var t = pg.getBoundingClientRect().top, lim = t + (29.7 - 1.4) * CM + 2;
+    var t = pg.getBoundingClientRect().top, lim = t + (pg.classList.contains('fons') ? 28.65 : 29.7 - 1.4) * CM + 2;
     var mal = Array.from(pg.querySelectorAll('.tau tr, .acc-card, .llegenda, .nota-caixa')).some(function(e){ var b = e.getBoundingClientRect(); return b.height > 0 && (b.bottom > lim || b.right > pg.getBoundingClientRect().right + 2); });
     if (mal) r.push(Array.prototype.indexOf.call(document.querySelectorAll('.page'), pg) + 1);
   });
@@ -2183,6 +2394,7 @@ def renderitza(dades, preus, sortida):
     ctx.avisos += [f'IMATGE QUE FALTA: {x[len(BASE):] if x.startswith(BASE) else x}' for x in manca]
     if os.path.exists(sortida + '.pdf'): os.remove(sortida + '.pdf')
     genera_pdf(sortida + '.html', sortida + '.pdf')
+    posa_fons(ctx, sortida + '.pdf')
     posa_pagines_slides(ctx, sortida + '.pdf')
     aplica_pegats(ctx, sortida + '.pdf')
     etiqueta_serie_visible(ctx, sortida + '.pdf')
@@ -2751,6 +2963,8 @@ def posa_pagines_slides(ctx, pdf):
         if os.path.exists(orig):
             for i, q in enumerate(ctx.pagines, 1):
                 if q['tipus'] == 'simbologia' and i not in mapa: mapa[i] = 'file:' + orig
+    for i, q in enumerate(ctx.pagines, 1):
+        if q.get('_original'): mapa[i] = 'file:' + q['_original']
     if not mapa: return
     # Pàgines de característiques com a l'original (Sergi 30/11): mentre la diapositiva no s'ha editat des que es va lligar amb la pàgina de la
     # tarifa (dades/caracteristiques-original.yaml, scripts/lliga_caracteristiques.py), surt la pàgina original; si s'edita, surt la diapositiva.
@@ -2768,6 +2982,12 @@ def posa_pagines_slides(ctx, pdf):
             ctx.avisos.append(f'p{pag}: no hi ha el PDF de la diapositiva {sid}; es deixa la pàgina generada'); continue
         rec = pdf + f'.rec{pag}.pdf'      # colors del grup (fred = blau, neutres/campanes = lila); als grups de cocció no fa res
         q = ctx.pagines[pag - 1]
+        if q['tipus'] == 'contraportada' and q.get('_original'):        # pàgina sencera, sense peu
+            tmp = pdf + '.tmp.pdf'
+            r = subprocess.run(['qpdf', '--empty', '--pages'] + ([pdf, f'1-{pag - 1}'] if pag > 1 else []) + [src, '1'] + ([pdf, f'{pag + 1}-z'] if pag < len(ctx.pagines) else []) + ['--', tmp], capture_output=True, text=True)
+            if r.returncode in (0, 3): os.replace(tmp, pdf)
+            else: ctx.avisos.append(f'p{pag}: no s\'ha pogut posar la contraportada ({r.stderr.strip()[:200]})')
+            continue
         num_src, ori = '1', carac.get(str(clau_de[pag - 1]))
         if ori and os.path.exists(pdf_car) and empremta(src) == ori['empremta']:
             src, num_src = pdf_car, str(ori['pagina'] + 1)
@@ -2808,6 +3028,10 @@ def posa_pagines_slides(ctx, pdf):
             h_s = refes_capcalera_simbologia(src, int(num_src) - 1, cap_s)
             if h_s is not None: src, num_src, extra[pag] = cap_s, '1', h_s
         if pag not in extra: extra[pag] = linia_de_capcalera(ctx, 0, src)      # diapositives i simbologia: també la línia D
+        for c, rr in (q.get('_preus_lloc') or {}).items():      # pàgina afegida amb els preus esborrats: s'hi escriuen els d'Odoo
+            pv = ctx.d.get('preus_originals', {}).get(c)
+            if pv is None: ctx.avisos.append(f'{c}: sense preu a Odoo (p{pag}, en blanc)'); continue
+            extra[pag] += ''.join(preu_fons(c, pv, r) for r in rr)
         enc = pdf + f'.enc{pag}.pdf'
         # a la simbologia que només porta E i F cal deixar lloc a baix per a la línia D de l'últim símbol de cada columna
         amb_d = q['tipus'] == 'simbologia' and bool(simbologia_alemany(types.SimpleNamespace(avisos=[]), src, int(num_src) - 1))
@@ -2834,7 +3058,7 @@ def posa_pagines_slides(ctx, pdf):
                    '<div style="position:absolute;left:0;bottom:0;width:21cm;height:1.45cm;background:#fff"></div>'
                    + extra.get(p, '') + peu(ctx, ctx.pagines[p - 1], p) + '</div>' for p in fetes)
     sob_html = pdf[:-4] + '.peus.html'; sob_pdf = pdf[:-4] + '.peus.pdf'
-    open(sob_html, 'w', encoding='utf8').write(cap + '<body><style>html,body{background:transparent !important}</style>' + peus + AJUST_TITOL_JS + '</body></html>')
+    open(sob_html, 'w', encoding='utf8').write(cap + f'<body class="g{ctx.grup}"><style>html,body{{background:transparent !important}}</style>' + peus + AJUST_TITOL_JS + '</body></html>')
     genera_pdf(sob_html, sob_pdf)
     tmp = pdf + '.tmp.pdf'
     r = subprocess.run(['qpdf', pdf, '--overlay', sob_pdf, '--from=1-' + str(len(fetes)), '--to=' + ','.join(map(str, fetes)), '--', tmp], capture_output=True, text=True)
@@ -2866,6 +3090,7 @@ def aplica_pegats(ctx, pdf):
             i = next((j for j, q in enumerate(ctx.pagines) if U.net(((q.get('capcalera') or {}).get('titol') or {}).get('es') or '').upper() == t_), None)
             if i is None:
                 ctx.avisos.append(f'pegat {k}: cap pàgina amb aquest títol; no es fa servir'); continue
+            if ctx.pagines[i].get('_fons') is not None: continue      # ja porta la pàgina publicada de fons
         elif str(k) not in clau_de:
             ctx.avisos.append(f'pegat {k}: aquesta pàgina d\'Odoo ja no és al catàleg; no es fa servir'); continue
         else: i = clau_de.index(str(k))
@@ -2924,7 +3149,7 @@ def aplica_pegats(ctx, pdf):
         dsc = (f'<div style="position:absolute;left:{pos["x"] + .12}cm;top:{pos["y"] + .12}cm;width:{pos["w"] - .24}cm;height:{pos["h"] - .24}cm;'
                f'border-radius:50%;background:#fff"></div>')
         sob_html = pdf[:-4] + '.seg.html'; sob_pdf = pdf[:-4] + '.seg.pdf'
-        open(sob_html, 'w', encoding='utf8').write(cap + '<body><style>html,body{background:transparent !important}</style>'
+        open(sob_html, 'w', encoding='utf8').write(cap + f'<body class="g{ctx.grup}"><style>html,body{{background:transparent !important}}</style>'
                                                    '<div class="page portada" style="background:transparent !important">' + dsc + segell_svg(a_, m_, pos) + '</div></body></html>')
         genera_pdf(sob_html, sob_pdf)
         tmp = pdf + '.tmp.pdf'
@@ -2956,14 +3181,19 @@ def prepara(a):
         estat['n_fotos_odoo'] = PG.imatges_catalog_productes(lect, estat['productes'])         # fotos de catàleg (x_cataleg_imatge) dels productes
         pw = [p['write_date'] for p in estat['pagines'] if p.get('write_date')] + [i['write_date'] for p in estat['pagines'] for i in p['imatges'] if i.get('write_date')]
         if pw: estat['data_edicio_auto'] = max([estat.get('data_edicio_auto') or ''] + [w[:7].replace('-', '/') for w in pw])
+        cod_ = codis_originals(grup)       # preus de les pàgines originals afegides (dades/pagines-afegides.yaml): productes que no són al catàleg d'Odoo
+        estat['preus_originals'] = {r['default_code']: r['list_price'] for r in lect('product.template', 'search_read', domain=[['default_code', 'in', cod_]], fields=['default_code', 'list_price'])} if cod_ else {}
         json.dump(estat, open(cache, 'w', encoding='utf8'), indent=1, ensure_ascii=False)
     if not estat['productes'] or not estat['families']:
         return None, None, font, [], estat
     d2, preus, avisos = FO.compon(dades, estat, cfg, grup, lect if not (a.estat or a.cache_estat) else None, a.pagines)
+    d2['pagines'] = aplica_fons(d2['pagines'], grup, avisos, preus)
+    d2['pagines'] = afegeix_originals(d2['pagines'], grup, estat.get('preus_originals') or {}, avisos)
     data, origen = a.data, 'forçada (--data)'
     if not data and estat.get('data_edicio_auto'): data, origen = estat['data_edicio_auto'], "última modificació de les dades del grup a Odoo"
     if not data: data, origen = dades['grup']['data_edicio'], f'la del .pub (gN.yaml): {"estat sense write_date" if (a.estat or a.cache_estat) else "Odoo no en dóna"}'
     d2['grup'] = dict(d2['grup'], data_edicio=data)
+    d2['preus_originals'] = estat.get('preus_originals') or {}
     font += f' | data d\'edició {data} ({origen})'
     for o in a.preu:
         k, v = o.split('='); preus[k] = float(v.replace(',', '.')); font += f' + simulat {k}={v}'
@@ -2992,9 +3222,10 @@ def main(argv=None):
     ap.add_argument('--icones-etiqueta-foto', action='store_true', help="torna les fotos petites al costat dels codis (retirades per defecte)")
     ap.add_argument('--capcalera-nom', action='store_true', help='torna el nom petit sota el símbol a les capçaleres de taula (retirat per defecte)')
     ap.add_argument('--sense-slides', action='store_true', help='no posa les diapositives de Google Slides (slides-pagines.yaml): genera la pàgina objectiu del codi')
+    ap.add_argument('--sense-fons', action='store_true', help='no posa de fons la pàgina publicada (dades/fons-original.yaml): totes les pàgines de producte generades')
     a = ap.parse_args(argv)
-    global SENSE_SLIDES
-    SENSE_SLIDES = a.sense_slides
+    global SENSE_SLIDES, SENSE_FONS
+    SENSE_SLIDES = a.sense_slides; SENSE_FONS = a.sense_fons
     OPC.update(capcalera=a.capcalera, idioma=a.idioma, llegenda=a.llegenda, caixes_ull=a.caixes_ull,
                icones_etiqueta_foto=a.icones_etiqueta_foto, capcalera_simbol=not a.capcalera_nom)
     sortida = a.sortida or os.path.join(ROOT, 'sortida', f'g{a.grup}')

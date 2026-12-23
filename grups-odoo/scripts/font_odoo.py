@@ -13,7 +13,7 @@ Es generalitza el motor del pilot del grup 2 amb: taules dobles (dos blocs), fot
 per geometria, capacitats de pàgina segons la plantilla, índex amb les targetes del .pub del grup i productes compartits entre famílies
 o grups (`repeticions`).
 """
-import base64, copy, glob, io, math, os, re, time
+import base64, copy, glob, io, math, os, re, sys, time
 import yaml
 import grup_util as U
 
@@ -168,7 +168,7 @@ def plantilles(dades, cfg):
         tprod = [t for t in p['taules'] if t['format'] == 'taula_producte']
         t = next(t for t in tprod if t['id'] == f['taula'])
         out.append({'clau': f['clau'], 'noms': f['noms'], 'tipus': p['tipus'] if p['tipus'] == 'accessoris' else 'producte',
-                    'pagina': p, 'taula': t, 'k': tprod.index(t) + 1, 'blocs': f.get('blocs', 1)})
+                    'pagina': p, 'taula': t, 'k': tprod.index(t) + 1, 'blocs': f.get('blocs', 1), 'capacitat': f.get('capacitat', 0)})
     return out
 
 
@@ -551,6 +551,10 @@ class Constructor:
                 cnt += sum(1 for x in self.pl if x['pagina'] is p)
             elif p['tipus'] not in ('portada_grup', 'index_grup'):
                 pos_pub[p['id']] = cnt
+        al_pub = {}                             # correccions.yaml «ancora_per_pagina»: famílies que segueixen cada pàgina al .pub
+        if U.corr('ancora_per_pagina', self.grup):
+            import pagines_odoo as PG
+            al_pub = PG.ancoratges(U.carrega_dades(self.grup), cfg, sys.modules[__name__])
         for p in self.d['pagines']:
             if p.get('_odoo'):                      # pàgina genèrica d'Odoo: «Antes de la familia» = primera família activa des de la triada (en l'ordre d'Odoo)
                 fid = p.get('_ancora_fam_id')
@@ -560,6 +564,11 @@ class Constructor:
                     cand = [claus[i] for i in ordre_odoo[ordre_odoo.index(fid):] if claus[i] in claus_actives]
                     ancora[p['id']] = cand[0] if cand else None
                 else: ancora[p['id']] = None
+                if p['id'] in al_pub:
+                    # pàgina d'Odoo que recull diverses pàgines del .pub: si no l'han moguda (la primera és on era), cadascuna al seu lloc
+                    primera = next(q for q in self.d['pagines'] if q.get('_odoo_id') == p['_odoo_id'])
+                    if U.corr('ancora_per_pagina', self.grup) == 'sempre' or al_pub.get(primera['id'], [])[:1] == [claus.get(fid)]:
+                        ancora[p['id']] = next((c for c in al_pub[p['id']] if c in claus_actives), None)
             elif p['id'] in pos_pub:
                 cand = [c for c in ordre_pub[pos_pub[p['id']]:] if c in claus_actives]
                 ancora[p['id']] = cand[0] if cand else None   # None = final
@@ -633,7 +642,7 @@ class Constructor:
         pl = it['pl']; clau = it['clau']
         if pl:
             base = pl['pagina']; taula = pl['taula']; blocs = pl['blocs']
-            maxim = max(self.cfg['capacitats']['producte_files'], len(taula['files']))
+            maxim = max(self.cfg['capacitats']['producte_files'], len(taula['files']), pl['capacitat'])
         else:
             base = copy.deepcopy(anterior or ref_defecte)
             base['id'] = f'nova-{it["f"]["id"]}'; base['n'] = None

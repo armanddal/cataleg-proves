@@ -357,3 +357,28 @@ body.g3 .accessoris .tau .ml-cell .lt { font-size: 5pt }
 .tau th.unida > * { display: inline-block; vertical-align: middle; margin: 0 .05cm }
 .accessoris .tau .ml-h.mini, .accessoris .tau .ml-h.mini .l-es, .accessoris .tau .ml-h.mini .l-x { font: 5.5pt/1.1 'Liberation Sans Narrow','Arial Narrow',Arial,sans-serif }
 .accessoris .tau .ml-h.mini .lt { font-size: 4pt; padding: 0 1px; margin-right: 1px }
+
+/* 22/12: pàgines amb la pàgina publicada de fons (dades/fons-original.yaml): el full és transparent i les taules van al requadre de les publicades */
+.page.fons { background: transparent; display: block; padding: 0 }
+.fons-t { position: absolute }
+.fons-t .tau thead th, .accessoris .fons-t .tau thead th { height: 1.05cm }
+.fons-t .tau thead th.tit { height: auto }
+.fons-t .tau.hct thead th.hc, .accessoris .fons-t .tau.hct thead th.hc { height: 1.05cm; padding: .03cm .05cm }
+.fons-t .tau tbody td, .fons-t .tau.cmp tbody td { height: .42cm; line-height: 1.05 }
+.fons-preu { position: absolute; width: 2cm; text-align: center; font-family: Calibri, Carlito, Arial, sans-serif; white-space: nowrap }
+body:not(.g1):not(.g11):not(.g12) .fons-t .tau th.tit { background: var(--titol-taula, var(--taronja-icones)) }
+body.g13, body.g14, body.g15, body.g16, body.g10 { --titol-taula: #800080 }
+/* Títol de la capçalera amb la lletra de la tarifa publicada (Franklin Gothic Book, sense negreta). El G1 i el G12 publicats van en negreta; G2 i G3, validats, no es toquen. */
+body:not(.g1):not(.g2):not(.g3):not(.g12) .cap-tit .t-es { font: 13.9pt 'Franklin Gothic Book', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif }
+body:not(.g1):not(.g2):not(.g3):not(.g12) .cap-tit .t-x { font: 9pt 'Franklin Gothic Book', 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif }
+/* Peu a l'altura de la tarifa publicada (2-3 mm més avall): les taules publicades arriben fins a 28,5 cm. G2 i G3, validats, no es toquen. */
+body:not(.g2):not(.g3) .peu .num { top: .33cm; height: 1.05cm; line-height: 1.05cm }
+body:not(.g2):not(.g3) .peu .data { top: .7cm } body:not(.g2):not(.g3) .peu .logo { top: .54cm } body:not(.g2):not(.g3) .peu-enllac { top: .37cm; height: .95cm }
+/* Icones de la capçalera de taula extretes en negre: blanques sobre el color, com a la tarifa publicada (G2 i G3, validats, no es toquen) */
+body:not(.g2):not(.g3) .tau thead th img.negre { filter: brightness(0) invert(1) }
+/* pestanya de mida («10 GN 1/1») sota el títol: les tres línies s'han d'acabar abans (1,75 cm) */
+.page.fons.pest .cap-tit { top: .1cm }
+.page.fons.pest .cap-tit .t-es { margin-bottom: .05cm; line-height: 1.1 } .page.fons.pest .cap-tit .t-x { margin-top: .01cm; font-size: 8.5pt; line-height: 1.12 }
+/* accessoris i components: títol de taula centrat sobre el fons publicat */
+.fons-t .tau th.tit { text-align: center }
+.producte .fons-t .ml-cell > div, .producte .fons-t .ml-tit > div { display: inline; margin: 0 2px; font: 8.5pt/1.2 'Liberation Sans Narrow', 'Arial Narrow', Arial, sans-serif }

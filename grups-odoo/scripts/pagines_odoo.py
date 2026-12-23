@@ -271,11 +271,11 @@ def ancoratges(dades, cfg, FO):
     """Per a cada pàgina genèrica: clau (nominal) de la família que la segueix al .pub (None = al final). Mateixa regla que Constructor.construeix."""
     pags = [p for p in FO.pagines_publicades(dades) if p['tipus'] in FO.TIPUS_CONEGUTS]
     dd = dict(dades, pagines=pags)
-    pl = FO.plantilles(dd, cfg); ordre = [x['clau'] for x in pl]
-    cnt = 0; pos = {}
-    for p in pags:
-        if p['tipus'] in ('producte', 'accessoris'): cnt += sum(1 for x in pl if x['pagina'] is p)
-        elif p['tipus'] not in ('portada_grup', 'index_grup'): pos[p['id']] = ordre[cnt:]
+    pl = FO.plantilles(dd, cfg)
+    # per pàgina i no per comptatge: les famílies afegides a gN-config van al final de «pl» tot i ser d'una pàgina del principi
+    per_pag = [[x['clau'] for x in pl if x['pagina'] is p] if p['tipus'] in ('producte', 'accessoris') else [] for p in pags]
+    pos = {p['id']: [c for cs in per_pag[i + 1:] for c in cs] for i, p in enumerate(pags)
+           if p['tipus'] not in ('producte', 'accessoris', 'portada_grup', 'index_grup')}
     return pos
 
 

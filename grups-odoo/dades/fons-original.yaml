@@ -1,0 +1,5357 @@
+# Generat per scripts/fons_original.py. Fons (fotos, etiquetes, insígnies, plànols) de la tarifa publicada sota les taules d'Odoo.
+# grup -> [{clau: empremta dels codis, pagina de fons-gN.pdf, tarifa: pàgina publicada, fotos: empremta, taules: [{codis, rect [x0,y0,x1,y1] cm}]}]
+1:
+- clau: c8d6cfec8b7473eb
+  pagina: 0
+  tarifa: 5
+  fotos: da35ffc64b1f3f69
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: 450BAR
+  taules:
+  - codis: [c8d6cfec8b7473eb]
+    rect: [0.75, 25.855, 20.25, 28.263]
+- clau: 4fb8d6ec39031c5f
+  pagina: 1
+  tarifa: 7
+  fotos: d3affa69ed4b40ee
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [4fb8d6ec39031c5f]
+    rect: [0.75, 24.152, 20.249, 28.568]
+- clau: 4a59190ad0843d13
+  pagina: 2
+  tarifa: 10
+  fotos: a18079fd8b76b432
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [4a59190ad0843d13]
+    rect: [0.75, 25.451, 20.249, 28.568]
+- clau: cee6405ff0b2c746
+  pagina: 3
+  tarifa: 11
+  fotos: a4042a0d5ff3e108
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [cee6405ff0b2c746]
+    rect: [0.75, 26.075, 20.249, 28.551]
+- clau: 8ce95a14c745e8d7
+  pagina: 4
+  tarifa: 12
+  fotos: 16b292a8a940cb69
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [8ce95a14c745e8d7]
+    rect: [0.75, 26.075, 20.249, 28.551]
+- clau: 7faba6a619e72fbc
+  pagina: 5
+  tarifa: 15
+  fotos: 3524e392feb4493c
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: 450BAR
+  taules:
+  - codis: [7faba6a619e72fbc]
+    rect: [0.75, 25.852, 20.278, 28.263]
+- clau: 6959b94e186efeb4
+  pagina: 6
+  tarifa: 18
+  fotos: 545d48b6c976d896
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [6959b94e186efeb4]
+    rect: [0.77, 24.852, 20.269, 28.551]
+- clau: 7c7be7d3a8d94801
+  pagina: 7
+  tarifa: 19
+  fotos: 47b3ec7a450f18c0
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [7c7be7d3a8d94801]
+    rect: [0.77, 26.166, 20.269, 28.585]
+- clau: 36165fefa8aa3a23
+  pagina: 8
+  tarifa: 20
+  fotos: 985f270a1bfaf384
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [36165fefa8aa3a23]
+    rect: [0.75, 26.12, 20.249, 28.534]
+- clau: 2e8f3051578ce920
+  pagina: 9
+  tarifa: 21
+  fotos: 0c3ad4e2f538905f
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [2e8f3051578ce920]
+    rect: [0.75, 25.222, 20.249, 28.28]
+- clau: 291367a2a7a482b8
+  pagina: 10
+  tarifa: 22
+  fotos: 078448d69c1af748
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [291367a2a7a482b8]
+    rect: [0.75, 25.843, 20.249, 28.128]
+- clau: 1c6739041b7f41ba
+  pagina: 11
+  tarifa: 23
+  fotos: 91e2af5eb2e4c5b3
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [1c6739041b7f41ba]
+    rect: [0.75, 25.843, 20.249, 28.263]
+- clau: 67e6f43a398bf153
+  pagina: 12
+  tarifa: 25
+  fotos: f1adf3a6fe07b68c
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [67e6f43a398bf153]
+    rect: [0.75, 24.939, 20.251, 28.077]
+- clau: 8436886f030a7f2e
+  pagina: 13
+  tarifa: 26
+  fotos: 914aba6842fe6a6d
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [8436886f030a7f2e]
+    rect: [0.75, 24.939, 20.251, 28.077]
+- clau: 7124f5fb8ce4425b
+  pagina: 14
+  tarifa: 28
+  fotos: 0b4bbfc4dffcdd39
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [7124f5fb8ce4425b]
+    rect: [0.75, 25.291, 20.25, 28.416]
+- clau: 62a4892aba070bb4
+  pagina: 15
+  tarifa: 31
+  fotos: e006f1211d1887dc
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [62a4892aba070bb4]
+    rect: [0.75, 23.94, 20.25, 28.348]
+- clau: afc042f98f864520
+  pagina: 16
+  tarifa: 32
+  fotos: 458859d61c9966c3
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [afc042f98f864520]
+    rect: [0.75, 23.94, 20.25, 28.348]
+- clau: c074719dbcb4517f
+  pagina: 17
+  tarifa: 33
+  fotos: de7192d0b67adbfc
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [c074719dbcb4517f]
+    rect: [0.75, 25.856, 20.25, 28.348]
+- clau: af085dfb9d0ca241
+  pagina: 18
+  tarifa: 34
+  fotos: 9dca2cb75e754ebf
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [af085dfb9d0ca241]
+    rect: [0.75, 25.856, 20.249, 28.348]
+- clau: 0f62b0abf6ef6661
+  pagina: 19
+  tarifa: 36
+  fotos: f29c54cf5f2d858b
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [0f62b0abf6ef6661]
+    rect: [0.75, 23.905, 20.25, 28.348]
+- clau: 68b19a262630aa48
+  pagina: 20
+  tarifa: 37
+  fotos: 8fea968b1a31f9bf
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [68b19a262630aa48]
+    rect: [0.75, 25.212, 20.249, 28.365]
+- clau: e632ee4b5699a287
+  pagina: 21
+  tarifa: 40
+  fotos: 14393f9d1e8582af
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [e632ee4b5699a287]
+    rect: [0.75, 25.222, 20.25, 28.365]
+- clau: 694bf21694a25465
+  pagina: 22
+  tarifa: 41
+  fotos: 5cf2c4da35d23814
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [694bf21694a25465]
+    rect: [0.75, 26.012, 20.25, 28.5]
+- clau: d4a842d12089f9c5
+  pagina: 23
+  tarifa: 42
+  fotos: 23366bbe98eea523
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [d4a842d12089f9c5]
+    rect: [0.75, 26.012, 20.25, 28.5]
+- clau: 037ebda0c276f4e3
+  pagina: 24
+  tarifa: 43
+  fotos: 26ddc49dd0d0149e
+  pestanyes:
+  - rect: [0.508, 1.778, 3.505, 2.506]
+    text: BAR23
+  taules:
+  - codis: [037ebda0c276f4e3]
+    rect: [0.75, 26.012, 20.25, 28.5]
+- {clau: condicions, pagina: 25, tarifa: 45, fotos: '', dades: e5f9dd33523424c0}
+4:
+- clau: 309a2bc4e7cb45b5
+  pagina: 0
+  tarifa: 98
+  fotos: ee7e20c65c51699f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [309a2bc4e7cb45b5]
+    rect: [0.721, 23.163, 20.22, 28.018]
+- clau: 885e5154ce72c706
+  pagina: 1
+  tarifa: 99
+  fotos: 2ea9b8cbfc35cbc5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [885e5154ce72c706]
+    rect: [0.721, 23.163, 20.22, 28.018]
+- clau: 7e14da56313e8c0d
+  pagina: 2
+  tarifa: 100
+  fotos: c633c02f7041d503
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [7e14da56313e8c0d]
+    rect: [0.718, 21.271, 20.218, 28.018]
+- clau: 4cb378cddf4341cb
+  pagina: 3
+  tarifa: 101
+  fotos: 34a9cac0020b63ed
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [4cb378cddf4341cb]
+    rect: [0.702, 25.425, 20.201, 28.009]
+- clau: 746f862ffb946704
+  pagina: 4
+  tarifa: 102
+  fotos: 34a9cac0020b63ed
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [746f862ffb946704]
+    rect: [0.702, 25.425, 20.201, 28.009]
+- clau: f7b118bd5d1e2f1f
+  pagina: 5
+  tarifa: 103
+  fotos: d44618582b978f77
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [f7b118bd5d1e2f1f]
+    rect: [0.721, 25.442, 20.22, 28.035]
+- clau: 8a16372d805dc3c2
+  pagina: 6
+  tarifa: 104
+  fotos: baaed4f48d89df92
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [8a16372d805dc3c2]
+    rect: [0.721, 26.12, 20.22, 28.018]
+- clau: e115c4cd9beb474d
+  pagina: 7
+  tarifa: 105
+  fotos: bc27dcf7981ff44e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [e115c4cd9beb474d]
+    rect: [0.749, 23.442, 20.248, 28.018]
+- clau: 1e77bc469084b818
+  pagina: 8
+  tarifa: 106
+  fotos: 441b3290b61d1287
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [1e77bc469084b818]
+    rect: [0.733, 23.442, 20.232, 28.018]
+- clau: 894b980711dc15a1
+  pagina: 9
+  tarifa: 107
+  fotos: b3fff64f27d88fea
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [894b980711dc15a1]
+    rect: [0.75, 24.036, 20.249, 28.018]
+- clau: 696fd2c95deb81c8
+  pagina: 10
+  tarifa: 108
+  fotos: f4ddd067bbd78ec2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [696fd2c95deb81c8]
+    rect: [0.718, 26.116, 20.218, 28.018]
+- clau: 3c526557951ae07d
+  pagina: 11
+  tarifa: 111
+  fotos: 40a0441ffe99b8d5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [3c526557951ae07d]
+    rect: [0.731, 24.077, 20.23, 27.967]
+- clau: 8eaf0a720b5f6cdd
+  pagina: 12
+  tarifa: 112
+  fotos: 357c073136368433
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [8eaf0a720b5f6cdd]
+    rect: [0.731, 25.436, 20.23, 27.933]
+- clau: 999311746f827ca0
+  pagina: 13
+  tarifa: 113
+  fotos: e732fed27659b9b2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [999311746f827ca0]
+    rect: [0.77, 24.852, 20.269, 28.534]
+- clau: 939f955e7d5831d5
+  pagina: 14
+  tarifa: 116
+  fotos: 50502d5da8f4f5b4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [939f955e7d5831d5]
+    rect: [0.743, 22.678, 20.238, 28.018]
+- clau: 69beef0666c33f69
+  pagina: 15
+  tarifa: 117
+  fotos: 2093c1504cf09dd1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [69beef0666c33f69]
+    rect: [0.743, 21.258, 20.238, 28.018]
+- clau: 1d0096190b3f02dd
+  pagina: 16
+  tarifa: 118
+  fotos: 1caae6126aa96431
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [1d0096190b3f02dd]
+    rect: [0.743, 22.678, 20.238, 28.018]
+- clau: 297d94795e452aa4
+  pagina: 17
+  tarifa: 119
+  fotos: 8a750dfcf87b6aba
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [297d94795e452aa4]
+    rect: [0.733, 22.678, 20.228, 28.018]
+- clau: f74ebe0517362369
+  pagina: 18
+  tarifa: 120
+  fotos: 77f5e20f7b61a257
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [f74ebe0517362369]
+    rect: [0.743, 21.295, 20.238, 28.018]
+- clau: 40f8a70e044fefb6
+  pagina: 19
+  tarifa: 121
+  fotos: e26a919b3a6d6327
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [40f8a70e044fefb6]
+    rect: [0.743, 22.678, 20.238, 28.018]
+- clau: 6f095fbac1687e3c
+  pagina: 20
+  tarifa: 124
+  fotos: 5f051d702ad6d0b8
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [6f095fbac1687e3c]
+    rect: [0.718, 24.032, 20.213, 28.018]
+- clau: 5f79ea40017f342c
+  pagina: 21
+  tarifa: 125
+  fotos: 469174bc3ec2cf85
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [5f79ea40017f342c]
+    rect: [0.718, 25.421, 20.213, 28.018]
+- clau: 6b71e95a6c81eba0
+  pagina: 22
+  tarifa: 126
+  fotos: 2d76df43448c7aa2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [6b71e95a6c81eba0]
+    rect: [0.718, 24.032, 20.213, 28.018]
+- clau: c9619884888ded11
+  pagina: 23
+  tarifa: 129
+  fotos: c55f372357ced821
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [c9619884888ded11]
+    rect: [0.721, 25.5, 20.22, 28.035]
+- clau: ac4b0a505868dd9a
+  pagina: 24
+  tarifa: 130
+  fotos: 25e692d5f104b8a3
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [ac4b0a505868dd9a]
+    rect: [0.731, 23.337, 20.23, 28.018]
+- clau: 96c9f8cbea794275
+  pagina: 25
+  tarifa: 131
+  fotos: 5adb036f54945558
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [96c9f8cbea794275]
+    rect: [0.729, 23.332, 20.228, 28.001]
+- clau: 1c658cb35bc13737
+  pagina: 26
+  tarifa: 132
+  fotos: b0fa1fc47b9eb682
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [1c658cb35bc13737]
+    rect: [0.735, 25.5, 20.23, 28.035]
+- clau: cf9e72915e875292
+  pagina: 27
+  tarifa: 133
+  fotos: 53f61497023f1ff1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [cf9e72915e875292]
+    rect: [0.718, 24.036, 20.213, 28.018]
+- clau: babc48bb5011ea0b
+  pagina: 28
+  tarifa: 134
+  fotos: 41065cc9818ec86c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [babc48bb5011ea0b]
+    rect: [0.749, 24.036, 20.248, 28.018]
+- clau: 17c11202479936de
+  pagina: 29
+  tarifa: 137
+  fotos: 2dd18209d74792f5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [17c11202479936de]
+    rect: [0.718, 25.5, 20.217, 28.035]
+- clau: 41acd96c3c156e95
+  pagina: 30
+  tarifa: 138
+  fotos: a2d556fd510007a2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [41acd96c3c156e95]
+    rect: [0.718, 25.5, 20.217, 28.026]
+- clau: 5a5a23b102166808
+  pagina: 31
+  tarifa: 139
+  fotos: 2c7a617b7c605c2a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [5a5a23b102166808]
+    rect: [0.721, 25.5, 20.22, 28.035]
+- clau: 8f22a453880fc304
+  pagina: 32
+  tarifa: 142
+  fotos: 1d47b83a05296874
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [8f22a453880fc304]
+    rect: [0.75, 20.692, 20.249, 28.035]
+- clau: 329f3ea6c7786a2c
+  pagina: 33
+  tarifa: 143
+  fotos: cbf90b66c22bac56
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [329f3ea6c7786a2c]
+    rect: [0.738, 26.237, 20.237, 28.06]
+- clau: 81da1b82fbaabda0
+  pagina: 34
+  tarifa: 144
+  fotos: 6db83f2a522832a9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  taules:
+  - codis: [81da1b82fbaabda0]
+    rect: [0.699, 22.021, 20.195, 27.984]
+- clau: ca99fe2c94285fcf
+  pagina: 35
+  tarifa: 145
+  fotos: 8b3933ab2e0e6692
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  dades: be2c111096076300
+  preus:
+    '31630000':
+    - [14.266, 13.959, 14.751, 14.281]
+    '31950000':
+    - [9.711, 20.021, 10.035, 20.343]
+    '31960000':
+    - [9.711, 20.707, 10.035, 21.029]
+    4A010710:
+    - [9.593, 7.49, 10.078, 7.813]
+    4A115997:
+    - [19.346, 27.802, 19.831, 28.124]
+    4A556021:
+    - [18.068, 7.499, 18.392, 7.821]
+    4A595022:
+    - [9.711, 21.359, 10.035, 21.681]
+    A4000806:
+    - [19.346, 27.158, 19.831, 27.481]
+    C9500009:
+    - [9.305, 27.167, 9.629, 27.489]
+    CP1106X1:
+    - [19.423, 20.004, 19.747, 20.326]
+    CP210651:
+    - [19.423, 20.69, 19.747, 21.012]
+- clau: d610e94c810bd208
+  pagina: 36
+  tarifa: 146
+  fotos: 222d8886df6d47a5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  dades: 61fd0b6b9a52d9c3
+  preus:
+    4A026021:
+    - [9.906, 8.93, 10.391, 9.252]
+    4A026022:
+    - [9.271, 17.972, 9.595, 18.294]
+    4A056022:
+    - [9.195, 18.632, 9.68, 18.955]
+    4A066021:
+    - [19.651, 8.134, 20.136, 8.456]
+    4A085021:
+    - [9.957, 27.59, 10.281, 27.913]
+    4A096021:
+    - [9.195, 16.998, 9.68, 17.321]
+    4A526021:
+    - [19.651, 8.93, 20.136, 9.252]
+    4A536021:
+    - [9.906, 8.134, 10.391, 8.456]
+    4A575021:
+    - [9.271, 15.949, 9.595, 16.271]
+    4A700916:
+    - [19.346, 27.59, 19.831, 27.913]
+    4A805997:
+    - [9.195, 19.301, 9.68, 19.624]
+    4A905997:
+    - [9.195, 19.97, 9.68, 20.293]
+    4ACELECT:
+    - [19.634, 16.965, 20.119, 17.287]
+- clau: 38a76bfa930a830d
+  pagina: 37
+  tarifa: 147
+  fotos: 54f8c545e26ad893
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '700'
+  dades: e7557937ab5a4bd7
+  preus:
+    4A125993:
+    - [19.634, 25.914, 20.119, 26.236]
+    4A200913:
+    - [9.872, 17.108, 10.357, 17.431]
+    4A205997:
+    - [19.541, 16.6, 20.026, 16.923]
+    4A225993:
+    - [19.634, 26.523, 20.119, 26.846]
+    4A325993:
+    - [19.634, 27.141, 20.119, 27.464]
+    4A335993:
+    - [9.889, 24.72, 10.374, 25.042]
+    4A405997:
+    - [9.889, 27.768, 10.374, 28.09]
+    4A425993:
+    - [19.634, 27.751, 20.119, 28.073]
+    4A435993:
+    - [9.889, 25.321, 10.374, 25.643]
+    4A535993:
+    - [9.889, 25.939, 10.374, 26.262]
+    4A550611:
+    - [19.566, 18.785, 20.051, 19.107]
+    4A635993:
+    - [9.889, 26.549, 10.374, 26.871]
+    4A795021:
+    - [19.727, 9.243, 20.051, 9.565]
+    4A925993:
+    - [9.644, 7.44, 10.128, 7.762]
+    4A975993:
+    - [9.889, 27.158, 10.374, 27.481]
+    '93085':
+    - [19.727, 8.633, 20.051, 8.956]
+    '96107':
+    - [19.727, 8.015, 20.051, 8.338]
+    '96108':
+    - [19.727, 7.406, 20.051, 7.728]
+- {clau: condicions, pagina: 38, tarifa: 149, fotos: '', dades: 3071695c079d8ba5}
+5:
+- clau: 1d427c505712c85c
+  pagina: 0
+  tarifa: 156
+  fotos: 7c42a1bca9410444
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [1d427c505712c85c]
+    rect: [0.733, 22.712, 20.232, 28.018]
+- clau: 322daa8bf7c0becc
+  pagina: 1
+  tarifa: 157
+  fotos: 896b2c02fb38003e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [322daa8bf7c0becc]
+    rect: [0.733, 22.712, 20.232, 28.018]
+- clau: 6db0b96d768b5369
+  pagina: 2
+  tarifa: 158
+  fotos: 77fb9bffec274630
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [6db0b96d768b5369]
+    rect: [0.718, 21.271, 20.217, 28.018]
+- clau: 34e582276c17ed7b
+  pagina: 3
+  tarifa: 159
+  fotos: 971c86a539611da2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [34e582276c17ed7b]
+    rect: [0.72, 25.425, 20.219, 28.009]
+- clau: fdb4e04f6bc22ea6
+  pagina: 4
+  tarifa: 160
+  fotos: 825a2a0b5a5abb85
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [fdb4e04f6bc22ea6]
+    rect: [0.72, 24.027, 20.219, 27.992]
+- clau: 2797f3eca95954bb
+  pagina: 5
+  tarifa: 161
+  fotos: 780078108029896c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [2797f3eca95954bb]
+    rect: [0.718, 24.726, 20.217, 28.018]
+- clau: 440dd94a649d607f
+  pagina: 6
+  tarifa: 162
+  fotos: df45d45e1dd8646c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [440dd94a649d607f]
+    rect: [0.731, 23.442, 20.23, 28.018]
+- clau: 9d068ddb12204e6d
+  pagina: 7
+  tarifa: 163
+  fotos: 6f8f2f349c413f23
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [9d068ddb12204e6d]
+    rect: [0.745, 23.442, 20.244, 28.018]
+- clau: f03a88a3a75ce5ee
+  pagina: 8
+  tarifa: 164
+  fotos: aa23ef1e5f6b9a23
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [f03a88a3a75ce5ee]
+    rect: [0.718, 24.731, 20.217, 28.018]
+- clau: faae2c71c861de1c
+  pagina: 9
+  tarifa: 165
+  fotos: aa23ef1e5f6b9a23
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [faae2c71c861de1c]
+    rect: [0.721, 24.726, 20.254, 28.018]
+- clau: a323bfd1ffe7f683
+  pagina: 10
+  tarifa: 168
+  fotos: 76b7b79486169698
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [a323bfd1ffe7f683]
+    rect: [0.731, 24.161, 20.23, 28.051]
+- clau: 523478cb456ebbf1
+  pagina: 11
+  tarifa: 169
+  fotos: dab7da791abc4414
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [523478cb456ebbf1]
+    rect: [0.731, 25.436, 20.23, 27.933]
+- clau: edb3eeee590538d3
+  pagina: 12
+  tarifa: 170
+  fotos: 7da66b5f06f46a95
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [edb3eeee590538d3]
+    rect: [0.77, 24.852, 20.269, 28.534]
+- clau: 5e027b5bdfbde1fe
+  pagina: 13
+  tarifa: 173
+  fotos: c1ae5c68dbaca483
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [5e027b5bdfbde1fe]
+    rect: [0.735, 22.678, 20.23, 28.018]
+- clau: 0137ce602a6d0d8b
+  pagina: 14
+  tarifa: 174
+  fotos: 51795b25e466a95a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [0137ce602a6d0d8b]
+    rect: [0.75, 22.647, 20.249, 28.018]
+- clau: 34b9a398cade66c5
+  pagina: 15
+  tarifa: 175
+  fotos: 964f5110f8e28d41
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [34b9a398cade66c5]
+    rect: [0.743, 22.678, 20.238, 28.018]
+- clau: f51603584478a359
+  pagina: 16
+  tarifa: 176
+  fotos: 99c62a370ccc220f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [f51603584478a359]
+    rect: [0.718, 22.678, 20.213, 28.018]
+- clau: ea9f6bb4bee19c62
+  pagina: 17
+  tarifa: 177
+  fotos: a67c316e43546dae
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [ea9f6bb4bee19c62]
+    rect: [0.718, 22.647, 20.217, 28.018]
+- clau: f295555abd7318fa
+  pagina: 18
+  tarifa: 178
+  fotos: e26a919b3a6d6327
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [f295555abd7318fa]
+    rect: [0.743, 22.72, 20.238, 28.018]
+- clau: bf39afd1bca3b486
+  pagina: 19
+  tarifa: 181
+  fotos: 056e2c9427f32d62
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [bf39afd1bca3b486]
+    rect: [0.748, 24.726, 20.243, 28.018]
+- clau: 3849cbb4ef08bb8c
+  pagina: 20
+  tarifa: 182
+  fotos: 09ed1431f143ea50
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [3849cbb4ef08bb8c]
+    rect: [0.748, 24.726, 20.243, 28.018]
+- clau: bb0c26ad6bee1863
+  pagina: 21
+  tarifa: 183
+  fotos: cc12addb4a3185a5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [bb0c26ad6bee1863]
+    rect: [0.718, 25.421, 20.213, 28.018]
+- clau: 0ec984a9ed0ddb48
+  pagina: 22
+  tarifa: 184
+  fotos: c8767898f982668c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [0ec984a9ed0ddb48]
+    rect: [0.718, 24.032, 20.213, 28.018]
+- clau: 3dede6c6abfd752a
+  pagina: 23
+  tarifa: 187
+  fotos: d2f66d8c88230f92
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [3dede6c6abfd752a]
+    rect: [0.755, 24.032, 20.254, 28.018]
+- clau: d2916c475a0a3c40
+  pagina: 24
+  tarifa: 188
+  fotos: e3c25b1b8c4a07f1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [d2916c475a0a3c40]
+    rect: [0.733, 23.352, 20.232, 28.026]
+- clau: 9621f28e0c23fb13
+  pagina: 25
+  tarifa: 189
+  fotos: 9c0d61d215e489c5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [9621f28e0c23fb13]
+    rect: [0.743, 25.5, 20.238, 28.018]
+- clau: 210100084cb4860e
+  pagina: 26
+  tarifa: 190
+  fotos: f7e1f9df662a0cf8
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [210100084cb4860e]
+    rect: [0.731, 24.036, 20.226, 28.018]
+- clau: a90e9bf27d0d69b8
+  pagina: 27
+  tarifa: 191
+  fotos: 5116a5752982afa2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [a90e9bf27d0d69b8]
+    rect: [0.743, 24.036, 20.242, 28.018]
+- clau: 3f665242c2d90e40
+  pagina: 28
+  tarifa: 194
+  fotos: c8d2b696d716feb2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [3f665242c2d90e40]
+    rect: [0.743, 21.232, 20.242, 27.984]
+- clau: 475e4cc9adceb3ce
+  pagina: 29
+  tarifa: 195
+  fotos: 043542657f2ff5c9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [475e4cc9adceb3ce]
+    rect: [0.747, 23.341, 20.246, 28.018]
+- clau: 370ce5aa66a82770
+  pagina: 30
+  tarifa: 198
+  fotos: 1d47b83a05296874
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [370ce5aa66a82770]
+    rect: [0.743, 20.667, 20.242, 28.009]
+- clau: 36272ab9520e864a
+  pagina: 31
+  tarifa: 199
+  fotos: e3cb572f4de7a28b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [36272ab9520e864a]
+    rect: [0.753, 25.5, 20.252, 28.035]
+- clau: b43e74dc8401ee7c
+  pagina: 32
+  tarifa: 200
+  fotos: 8ff11375148594ee
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [b43e74dc8401ee7c]
+    rect: [0.717, 22.716, 20.213, 28.018]
+- clau: e45f7b6433f132e1
+  pagina: 33
+  tarifa: 201
+  fotos: 8b3933ab2e0e6692
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  dades: 329d6482899d77b1
+  preus:
+    '31630000':
+    - [14.503, 14.89, 14.988, 15.213]
+    '31950000':
+    - [9.745, 20.123, 10.069, 20.445]
+    '31960000':
+    - [9.745, 20.808, 10.069, 21.131]
+    4A000502:
+    - [19.143, 27.158, 19.628, 27.481]
+    4A067310:
+    - [9.627, 7.49, 10.111, 7.813]
+    4A385993:
+    - [19.143, 27.802, 19.628, 28.124]
+    4A595022:
+    - [9.745, 21.469, 10.069, 21.791]
+    4A835993:
+    - [18.102, 7.499, 18.426, 7.821]
+    C9500009:
+    - [8.729, 27.167, 9.053, 27.489]
+    CP1106X1:
+    - [19.456, 20.106, 19.78, 20.428]
+    CP210651:
+    - [19.456, 20.791, 19.78, 21.114]
+- clau: 48c8a898227cc6a4
+  pagina: 34
+  tarifa: 202
+  fotos: a3948fc8577e88b2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  taules:
+  - codis: [af00bb90e22cfa92]
+    rect: [0.753, 5.984, 20.251, 10.322]
+  - codis: [14b5679f2a626204]
+    rect: [0.751, 14.254, 10.534, 20.144]
+  - codis: [21d3371f50a2b946]
+    rect: [10.502, 14.254, 20.249, 18.823]
+  - codis: [1c05dac86a500d5f]
+    rect: [0.748, 24.248, 10.531, 27.501]
+  - codis: [7f6cece8b48e9846]
+    rect: [10.502, 24.246, 20.248, 28.187]
+- clau: f84a87ac790226ea
+  pagina: 35
+  tarifa: 203
+  fotos: b04a2ff04af4ee1f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: '900'
+  dades: df7a8baf2d1b24b5
+  preus:
+    4A125993:
+    - [19.346, 25.711, 19.831, 26.033]
+    4A200913:
+    - [9.872, 17.108, 10.357, 17.431]
+    4A205993:
+    - [19.541, 16.668, 20.026, 16.991]
+    4A225993:
+    - [19.346, 26.413, 19.831, 26.736]
+    4A325993:
+    - [19.346, 27.065, 19.831, 27.388]
+    4A335993:
+    - [9.61, 24.737, 10.095, 25.059]
+    4A425993:
+    - [19.346, 27.726, 19.831, 28.048]
+    4A435993:
+    - [9.61, 25.347, 10.095, 25.669]
+    4A535993:
+    - [9.61, 25.948, 10.095, 26.27]
+    4A550611:
+    - [19.566, 18.785, 20.051, 19.107]
+    4A635993:
+    - [9.61, 26.557, 10.095, 26.88]
+    4A735993:
+    - [9.61, 27.768, 10.095, 28.09]
+    4A795021:
+    - [19.473, 9.446, 19.797, 9.768]
+    4A925993:
+    - [9.39, 7.643, 9.874, 7.965]
+    4A975993:
+    - [9.61, 27.158, 10.095, 27.481]
+    '93085':
+    - [19.473, 8.837, 19.797, 9.159]
+    '96107':
+    - [19.473, 8.218, 19.797, 8.541]
+    '96108':
+    - [19.473, 7.609, 19.797, 7.931]
+- {clau: condicions, pagina: 36, tarifa: 205, fotos: '', dades: 901126605dd0b96c}
+6:
+- clau: 8dbdf6a22ffa831d
+  pagina: 0
+  tarifa: 212
+  fotos: 1db1fb92e9037c3b
+  taules:
+  - codis: [8dbdf6a22ffa831d]
+    rect: [1.004, 25.62, 19.999, 28.221]
+- clau: 4f56bb5e665be6d2
+  pagina: 1
+  tarifa: 213
+  fotos: 3bc2a8080e28f0b9
+  taules:
+  - codis: [4f56bb5e665be6d2]
+    rect: [1.004, 25.62, 19.999, 28.221]
+- clau: c2e31851092b6b3f
+  pagina: 2
+  tarifa: 214
+  fotos: 7b91b6837e66eccd
+  taules:
+  - codis: [c2e31851092b6b3f]
+    rect: [1.004, 25.62, 19.999, 28.221]
+- clau: 603e4b22ae181f71
+  pagina: 3
+  tarifa: 215
+  fotos: 30432b8bf3216437
+  taules:
+  - codis: [603e4b22ae181f71]
+    rect: [0.74, 24.758, 20.235, 28.018]
+- clau: 6245da3b14502edc
+  pagina: 4
+  tarifa: 216
+  fotos: e7418c13b4aa1edd
+  taules:
+  - codis: [6245da3b14502edc]
+    rect: [0.76, 24.758, 20.255, 28.018]
+- clau: 93f6f09cc694a4fc
+  pagina: 5
+  tarifa: 219
+  fotos: 6a63a594c25594a0
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 2
+  taules:
+  - codis: [93f6f09cc694a4fc]
+    rect: [1.0, 22.653, 20.499, 27.975]
+- clau: f697245d3b6f431e
+  pagina: 6
+  tarifa: 220
+  fotos: e2f4059f665244b8
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 5
+  taules:
+  - codis: [f697245d3b6f431e]
+    rect: [1.0, 21.401, 20.499, 28.018]
+- clau: dae5e2a6934ae8d6
+  pagina: 7
+  tarifa: 221
+  fotos: fa009a21f109819e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 5
+  taules:
+  - codis: [dae5e2a6934ae8d6]
+    rect: [0.701, 24.034, 20.2, 28.018]
+- clau: f7901fff80c3ee18
+  pagina: 8
+  tarifa: 222
+  fotos: e66fdb257c24df7b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 8
+  taules:
+  - codis: [f7901fff80c3ee18]
+    rect: [0.76, 22.79, 20.259, 28.018]
+- clau: 8befc701255b30f1
+  pagina: 9
+  tarifa: 225
+  fotos: 4abf6c2ea44189eb
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 2
+  taules:
+  - codis: [8befc701255b30f1]
+    rect: [0.76, 18.905, 20.259, 28.026]
+- clau: 77cbe8403eb90d01
+  pagina: 10
+  tarifa: 226
+  fotos: 3304169fff6279dc
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 3
+  taules:
+  - codis: [77cbe8403eb90d01]
+    rect: [0.76, 19.736, 20.26, 28.018]
+- clau: fb902bfe576d10de
+  pagina: 11
+  tarifa: 227
+  fotos: a036e2227b246356
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 4
+  taules:
+  - codis: [fb902bfe576d10de]
+    rect: [0.76, 18.905, 20.259, 28.026]
+- clau: 813cdd883f2ace48
+  pagina: 12
+  tarifa: 228
+  fotos: 79f559558a0137c3
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 5
+  taules:
+  - codis: [813cdd883f2ace48]
+    rect: [0.76, 22.783, 20.259, 28.018]
+- clau: 8a0b7c3dc05c5355
+  pagina: 13
+  tarifa: 229
+  fotos: de06759eea7e1091
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 6
+  taules:
+  - codis: [8a0b7c3dc05c5355]
+    rect: [0.76, 21.681, 20.26, 28.018]
+- clau: 7c822158c173b18a
+  pagina: 14
+  tarifa: 230
+  fotos: 7018bc52ffb9d127
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 7
+  taules:
+  - codis: [7c822158c173b18a]
+    rect: [0.76, 22.787, 20.26, 28.018]
+- clau: 064dd3f57dd52e56
+  pagina: 15
+  tarifa: 231
+  fotos: 32a028dd5fdf512a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 8
+  taules:
+  - codis: [064dd3f57dd52e56]
+    rect: [0.76, 22.787, 20.26, 28.018]
+- clau: 3d3d2c527ab95e64
+  pagina: 16
+  tarifa: 234
+  fotos: 9d037ca2f43f1a09
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 2
+  taules:
+  - codis: [3d3d2c527ab95e64]
+    rect: [0.74, 24.063, 20.235, 28.018]
+- clau: 77ec6f953f32593e
+  pagina: 17
+  tarifa: 235
+  fotos: fed97274c7e3d6ce
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 2
+  taules:
+  - codis: [77ec6f953f32593e]
+    rect: [0.74, 24.063, 20.235, 28.018]
+- clau: af02e5bd68615bae
+  pagina: 18
+  tarifa: 236
+  fotos: f3617f8eabad1b73
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 5
+  taules:
+  - codis: [af02e5bd68615bae]
+    rect: [0.74, 24.063, 20.235, 28.018]
+- clau: 34b498a1b803f39d
+  pagina: 19
+  tarifa: 237
+  fotos: 8f39b6d083d591fa
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 8
+  taules:
+  - codis: [34b498a1b803f39d]
+    rect: [0.74, 24.726, 20.235, 28.018]
+- clau: 1fb8f17f60252ee6
+  pagina: 20
+  tarifa: 238
+  fotos: 212f0d6713a68d37
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: Serie 8
+  taules:
+  - codis: [1fb8f17f60252ee6]
+    rect: [0.74, 24.726, 20.235, 28.018]
+- clau: e0b2e5c97162eb08
+  pagina: 21
+  tarifa: 241
+  fotos: 955a5ee938ba1632
+  taules:
+  - codis: [e0b2e5c97162eb08]
+    rect: [1.053, 22.996, 20.548, 28.339]
+- clau: 151b3a52fa28823f
+  pagina: 22
+  tarifa: 242
+  fotos: 2741f052a3653308
+  taules:
+  - codis: [151b3a52fa28823f]
+    rect: [1.053, 22.996, 20.548, 28.339]
+- clau: b13fac81dca44277
+  pagina: 23
+  tarifa: 243
+  fotos: bb2b40382d05b842
+  dades: 846163094b81751b
+  preus:
+    4A10BHCE:
+    - [19.075, 27.175, 19.56, 27.498]
+    4A10PA42:
+    - [9.593, 7.49, 10.078, 7.813]
+    4A10PE42:
+    - [9.593, 17.625, 10.078, 17.947]
+    4A10PL42:
+    - [9.593, 16.939, 10.078, 17.261]
+    4A10RHCE:
+    - [9.491, 27.184, 9.976, 27.506]
+    4A555075:
+    - [19.499, 8.269, 19.823, 8.592]
+    4A556021:
+    - [9.677, 8.176, 10.001, 8.498]
+    4A795021:
+    - [19.677, 17.362, 20.001, 17.685]
+    '93085':
+    - [19.677, 16.744, 20.001, 17.067]
+    '96107':
+    - [19.677, 16.135, 20.001, 16.457]
+- clau: 54718b752a8e4b42
+  pagina: 24
+  tarifa: 244
+  fotos: 27d3fdd053a6fb82
+  dades: 47153dc22890ff1b
+  preus:
+    4A011009:
+    - [9.186, 20.223, 10.018, 20.545]
+    4A021009:
+    - [9.186, 20.909, 10.018, 21.231]
+    4A051009:
+    - [9.186, 21.595, 10.018, 21.916]
+    4A061009:
+    - [9.186, 22.28, 10.018, 22.602]
+    4A062530:
+    - [18.881, 12.796, 19.687, 13.153]
+    4A600009:
+    - [19.075, 20.909, 19.636, 21.231]
+    4A633932:
+    - [9.771, 27.911, 10.145, 28.233]
+    4A910009:
+    - [19.075, 20.223, 19.636, 20.545]
+    4AW01421:
+    - [19.431, 27.919, 19.992, 28.241]
+- {clau: condicions, pagina: 25, tarifa: 246, fotos: '', dades: e5cbbcb284f4fa03}
+7:
+- clau: 64381103f51387bf
+  pagina: 0
+  tarifa: 252
+  fotos: 4358b598b555e300
+  taules:
+  - codis: [64381103f51387bf]
+    rect: [0.75, 25.511, 20.249, 28.018]
+- clau: 2689da1f9c36dc80
+  pagina: 1
+  tarifa: 253
+  fotos: 7a3de9f8c7282235
+  taules:
+  - codis: [2689da1f9c36dc80]
+    rect: [0.75, 24.122, 20.249, 28.018]
+- clau: f695208fc468c3e2
+  pagina: 2
+  tarifa: 254
+  fotos: f96060fbdaee93b4
+  taules:
+  - codis: [f695208fc468c3e2]
+    rect: [0.75, 24.122, 20.249, 28.018]
+- clau: 48c7363c3c3e4f4d
+  pagina: 3
+  tarifa: 255
+  fotos: 71e644ab699015cc
+  taules:
+  - codis: [48c7363c3c3e4f4d]
+    rect: [0.75, 24.122, 20.249, 28.018]
+- clau: 694f13f679cb95c1
+  pagina: 4
+  tarifa: 258
+  fotos: cb945e0e9b275877
+  taules:
+  - codis: [694f13f679cb95c1]
+    rect: [0.75, 24.037, 20.249, 28.018]
+- clau: 25118250c6a8e771
+  pagina: 5
+  tarifa: 259
+  fotos: b3587804d8178388
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: FAST
+  taules:
+  - codis: [25118250c6a8e771]
+    rect: [0.768, 24.726, 20.267, 28.018]
+- clau: fefa23ec1ebe6fee
+  pagina: 6
+  tarifa: 260
+  fotos: bbe053ffb8092efc
+  taules:
+  - codis: [fefa23ec1ebe6fee]
+    rect: [0.768, 26.116, 20.267, 28.018]
+- clau: 97db34fd328d7ea0
+  pagina: 7
+  tarifa: 261
+  fotos: 4782527e4a4dfcd3
+  taules:
+  - codis: [97db34fd328d7ea0]
+    rect: [0.768, 25.41, 20.267, 28.009]
+- clau: cebb1331254d65d5
+  pagina: 8
+  tarifa: 264
+  fotos: d1d1c50b43825bda
+  taules:
+  - codis: [cebb1331254d65d5]
+    rect: [1.0, 23.387, 20.499, 28.001]
+- clau: aad7254747d171c8
+  pagina: 9
+  tarifa: 265
+  fotos: 04e648bf8b42d52b
+  taules:
+  - codis: [aad7254747d171c8]
+    rect: [1.0, 24.081, 20.499, 28.001]
+- clau: a9a274a9705dabdc
+  pagina: 10
+  tarifa: 266
+  fotos: ad3fa9f075b21245
+  taules:
+  - codis: [a9a274a9705dabdc]
+    rect: [0.768, 25.41, 20.267, 28.009]
+- clau: 0b0244e13dd03a36
+  pagina: 11
+  tarifa: 269
+  fotos: 56f7c2de19ef1a33
+  taules:
+  - codis: [0b0244e13dd03a36]
+    rect: [0.768, 23.337, 20.267, 28.018]
+- clau: 9132c54c04fb26ff
+  pagina: 12
+  tarifa: 270
+  fotos: 465efb0be9bbabb7
+  taules:
+  - codis: [9132c54c04fb26ff]
+    rect: [0.768, 24.726, 20.267, 28.018]
+- clau: 08d36f8ab1b0a4ac
+  pagina: 13
+  tarifa: 271
+  fotos: cd820f42009daab5
+  taules:
+  - codis: [08d36f8ab1b0a4ac]
+    rect: [0.768, 24.0, 20.267, 27.992]
+- clau: c8a190d8fec5b16b
+  pagina: 14
+  tarifa: 274
+  fotos: 1b90078bc0d4a7e3
+  taules:
+  - codis: [c8a190d8fec5b16b]
+    rect: [0.768, 23.337, 20.267, 28.018]
+- clau: da65e2add74e2fba
+  pagina: 15
+  tarifa: 275
+  fotos: 164c2f22ff11d07d
+  taules:
+  - codis: [da65e2add74e2fba]
+    rect: [0.768, 23.337, 20.267, 28.018]
+- clau: 5c64b283d8be6351
+  pagina: 16
+  tarifa: 276
+  fotos: ec990f681ea52a9d
+  taules:
+  - codis: [5c64b283d8be6351]
+    rect: [0.768, 24.726, 20.267, 28.018]
+- clau: ccdb47e5a339e9ac
+  pagina: 17
+  tarifa: 277
+  fotos: d0f1a4fce59cb0f4
+  taules:
+  - codis: [ccdb47e5a339e9ac]
+    rect: [0.768, 25.421, 20.267, 28.018]
+- clau: 25a491525ae66d78
+  pagina: 18
+  tarifa: 280
+  fotos: ac4e7f2c3f5e5955
+  taules:
+  - codis: [25a491525ae66d78]
+    rect: [0.768, 24.726, 20.268, 28.018]
+- clau: 145e0d3451cef784
+  pagina: 19
+  tarifa: 281
+  fotos: 32904be6374891d6
+  taules:
+  - codis: [145e0d3451cef784]
+    rect: [0.768, 23.169, 20.267, 27.848]
+- clau: 4e89d8aafda45c20
+  pagina: 20
+  tarifa: 282
+  fotos: f10119ca411eb8ad
+  dades: cdc499fdcca8cb6c
+  preus:
+    '31950000':
+    - [19.804, 21.198, 20.128, 21.52]
+    '31960000':
+    - [19.804, 20.588, 20.128, 20.911]
+    492002P:
+    - [9.627, 8.108, 10.111, 8.431]
+    4A003009:
+    - [19.372, 8.794, 19.857, 9.117]
+    4A008009:
+    - [19.372, 8.108, 19.857, 8.431]
+    4A009100:
+    - [19.169, 15.754, 19.653, 16.076]
+    4A085021:
+    - [19.804, 27.87, 20.128, 28.192]
+    4A205997:
+    - [14.393, 27.87, 14.878, 28.192]
+    4A288100:
+    - [19.169, 14.543, 19.653, 14.865]
+    4A310301:
+    - [9.703, 15.153, 10.188, 15.475]
+    4A358100:
+    - [19.169, 15.153, 19.653, 15.475]
+    4A775401:
+    - [9.703, 14.552, 10.188, 14.874]
+    4A916601:
+    - [9.703, 15.762, 10.188, 16.085]
+    CP1102X1:
+    - [5.173, 23.331, 5.497, 23.654]
+    CP1104X1:
+    - [5.173, 23.899, 5.497, 24.221]
+    CP1106X1:
+    - [5.173, 24.466, 5.497, 24.788]
+    CP1110X1:
+    - [5.173, 25.033, 5.497, 25.356]
+    CP111501:
+    - [5.173, 25.601, 5.497, 25.923]
+    CP112001:
+    - [5.173, 26.168, 5.497, 26.49]
+    CP121501:
+    - [10.025, 22.188, 10.349, 22.511]
+    CP122001:
+    - [10.025, 22.764, 10.349, 23.087]
+    CP131501:
+    - [10.025, 23.899, 10.349, 24.221]
+    CP132001:
+    - [10.025, 24.466, 10.349, 24.788]
+    CP141001:
+    - [10.025, 25.601, 10.349, 25.923]
+    CP141501:
+    - [10.025, 26.168, 10.349, 26.49]
+    CP161001:
+    - [10.025, 27.294, 10.349, 27.616]
+    CP161501:
+    - [10.025, 27.87, 10.349, 28.192]
+    CP210401:
+    - [5.173, 21.062, 5.497, 21.385]
+    CP210651:
+    - [5.173, 21.621, 5.497, 21.944]
+    CP211001:
+    - [5.173, 22.188, 5.497, 22.511]
+    CP230401:
+    - [5.173, 27.294, 5.497, 27.616]
+    CP231501:
+    - [5.173, 27.87, 5.497, 28.192]
+    CP232001:
+    - [10.025, 21.062, 10.349, 21.385]
+    SEPAGN11:
+    - [14.817, 20.588, 15.141, 20.911]
+    SEPAGN13:
+    - [14.901, 21.198, 15.064, 21.52]
+- {clau: condicions, pagina: 21, tarifa: 340, fotos: '', dades: f720534565ca57cf}
+8:
+- clau: 109579ca193e9161
+  pagina: 0
+  tarifa: 291
+  fotos: c2c9a048e7275638
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE SMALL
+  - rect: [3.996, 1.753, 10.998, 2.498]
+    text: 3 - 340x240 ó 3 GN 1/2
+  - rect: [12.996, 1.753, 19.998, 2.498]
+    text: 4 - 430x340 ó 4 GN 2/3
+  taules:
+  - codis: [109579ca193e9161]
+    rect: [0.75, 24.035, 20.249, 28.018]
+- clau: dca957be2661d44f
+  pagina: 1
+  tarifa: 292
+  fotos: 682936ee34b7cb89
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE SMALL
+  - rect: [12.996, 1.753, 19.998, 2.498]
+    text: 4 EN 600x400 ó 4 GN 1/1
+  taules:
+  - codis: [dca957be2661d44f]
+    rect: [0.75, 23.765, 20.25, 27.823]
+- clau: d21f6a72ee9e81eb
+  pagina: 2
+  tarifa: 296
+  fotos: a90e27c83a42e583
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  - rect: [12.996, 1.753, 19.998, 2.498]
+    text: 5 GN 1/1 ó 5 EN 600x400
+  taules:
+  - codis: [d21f6a72ee9e81eb]
+    rect: [0.75, 24.659, 20.249, 28.018]
+- clau: 7db502e1d53d5637
+  pagina: 3
+  tarifa: 297
+  fotos: 3c08f369f91b7fde
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  - rect: [12.014, 1.753, 19.998, 2.498]
+    text: 10 GN 1/1 ó 10 EN 600x400
+  taules:
+  - codis: [7db502e1d53d5637]
+    rect: [0.75, 24.659, 20.25, 28.018]
+- clau: 2ee77acf5f1a3dfc
+  pagina: 4
+  tarifa: 298
+  fotos: 1ea53c4d099db1f9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 5 GN 1/1 ó 5 EN 600x400
+  taules:
+  - codis: [2ee77acf5f1a3dfc]
+    rect: [0.75, 23.374, 20.249, 28.018]
+- clau: 8cae8f197a342dbb
+  pagina: 5
+  tarifa: 299
+  fotos: d292417e86bc904d
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 10 GN 1/1 - 10 EN 600x400
+  taules:
+  - codis: [8cae8f197a342dbb]
+    rect: [0.75, 23.374, 20.249, 28.018]
+- clau: 0b24011bac7d9277
+  pagina: 6
+  tarifa: 303
+  fotos: 1ed2549517e8e48f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE MINI
+  - rect: [15.799, 1.753, 19.998, 2.498]
+    text: 6 GN 1/1
+  taules:
+  - codis: [0b24011bac7d9277]
+    rect: [1.0, 26.045, 20.0, 27.967]
+- clau: 07dabb46dcc2e92c
+  pagina: 7
+  tarifa: 304
+  fotos: 5cb8a3feaca3dbcb
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE MINI
+  - rect: [15.799, 1.753, 19.998, 2.498]
+    text: 10 GN 1/1
+  taules:
+  - codis: [07dabb46dcc2e92c]
+    rect: [1.0, 26.045, 20.0, 27.967]
+- clau: 781781ff2f6cd360
+  pagina: 8
+  tarifa: 308
+  fotos: 384eb80d5985881f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 6 GN 1/1
+  taules:
+  - codis: [781781ff2f6cd360]
+    rect: [0.75, 25.499, 20.249, 28.001]
+- clau: cf5150b9d106bd7a
+  pagina: 9
+  tarifa: 309
+  fotos: 237243174e208463
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 6 GN 2/1
+  taules:
+  - codis: [cf5150b9d106bd7a]
+    rect: [0.75, 25.52, 20.249, 28.018]
+- clau: e2b46850ab648135
+  pagina: 10
+  tarifa: 310
+  fotos: 56f92334009df105
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 10 GN 1/1
+  taules:
+  - codis: [e2b46850ab648135]
+    rect: [0.75, 25.499, 20.249, 28.001]
+- clau: d54f5a099ed5ce11
+  pagina: 11
+  tarifa: 311
+  fotos: bcf2b71820bfa058
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 10 GN 2/1
+  taules:
+  - codis: [d54f5a099ed5ce11]
+    rect: [0.75, 25.499, 20.249, 28.001]
+- clau: c329a08b88c2eaef
+  pagina: 12
+  tarifa: 312
+  fotos: 55c75fcb0f8b9ad1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 20 GN 1/1
+  taules:
+  - codis: [c329a08b88c2eaef]
+    rect: [0.75, 25.499, 20.249, 28.001]
+- clau: 3bf98825017bedd3
+  pagina: 13
+  tarifa: 313
+  fotos: ff3d2baef4a8f45b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  - rect: [12.471, 1.753, 19.998, 2.498]
+    text: 20 GN 2/1
+  taules:
+  - codis: [3bf98825017bedd3]
+    rect: [0.75, 25.52, 20.249, 28.018]
+- clau: 9bf2e3659817cf15
+  pagina: 14
+  tarifa: 317
+  fotos: 9c41158e7f24d70c
+  taules:
+  - codis: [9bf2e3659817cf15]
+    rect: [0.75, 23.339, 20.249, 28.018]
+- clau: 6a3c6f079b8d4a2b
+  pagina: 15
+  tarifa: 318
+  fotos: bf0a8e0cb501bb47
+  taules:
+  - codis: [6a3c6f079b8d4a2b]
+    rect: [0.75, 21.949, 20.249, 28.018]
+- clau: 5a2875256b2a04c3
+  pagina: 16
+  tarifa: 319
+  fotos: 506e321063c3cc08
+  taules:
+  - codis: [5a2875256b2a04c3]
+    rect: [0.75, 24.124, 20.249, 28.018]
+- clau: 0a42016ccf98008d
+  pagina: 17
+  tarifa: 320
+  fotos: b7588e9d2f6b9af1
+  taules:
+  - codis: [0a42016ccf98008d]
+    rect: [0.75, 24.525, 20.249, 27.874]
+- clau: cacefddf59468e4c
+  pagina: 18
+  tarifa: 325
+  fotos: 21923292fb1076b9
+  taules:
+  - codis: [cacefddf59468e4c]
+    rect: [0.75, 24.503, 20.25, 28.018]
+- clau: ab14367b3d85cf7e
+  pagina: 19
+  tarifa: 326
+  fotos: 096b474b5f790128
+  taules:
+  - codis: [ab14367b3d85cf7e]
+    rect: [0.75, 24.537, 20.249, 28.018]
+- clau: f2ee453808e00326
+  pagina: 20
+  tarifa: 327
+  fotos: ccf2382ea6d88f39
+  taules:
+  - codis: [f2ee453808e00326]
+    rect: [0.75, 22.376, 20.249, 28.018]
+- clau: c78b22509d2e677c
+  pagina: 21
+  tarifa: 328
+  fotos: 9864f21cebe38470
+  taules:
+  - codis: [c78b22509d2e677c]
+    rect: [0.75, 22.376, 20.249, 28.018]
+- clau: eb1b4dbb36c8c6b2
+  pagina: 22
+  tarifa: 333
+  fotos: 476304ef5ae4aec2
+  taules:
+  - codis: [eb1b4dbb36c8c6b2]
+    rect: [0.75, 21.329, 20.249, 28.043]
+- clau: 4314cf594c29c036
+  pagina: 23
+  tarifa: 334
+  fotos: db899d226b3efa89
+  dades: 957f0c91aa97c975
+  preus:
+    '52022077':
+    - [18.991, 27.539, 19.721, 27.862]
+    '52401005':
+    - [18.915, 24.483, 19.806, 24.805]
+    '52401021':
+    - [18.915, 25.093, 19.806, 25.415]
+    '52401054':
+    - [18.991, 23.264, 19.721, 23.586]
+    '52401094':
+    - [18.915, 23.873, 19.806, 24.196]
+    '52452077':
+    - [18.991, 26.93, 19.721, 27.252]
+    '52542077':
+    - [19.118, 25.711, 19.603, 26.033]
+    '52942077':
+    - [18.991, 26.32, 19.721, 26.643]
+- clau: 0bb50c37606b7ee8
+  pagina: 24
+  tarifa: 335
+  fotos: 0610cb07fa472a9a
+  dades: 2fa4c3f4e984111d
+  preus:
+    '40217202':
+    - [19.025, 8.904, 19.349, 9.227]
+    '40800202':
+    - [15.189, 26.202, 15.674, 26.524]
+    '41215202':
+    - [15.189, 26.811, 15.674, 27.134]
+    '41217202':
+    - [18.948, 8.405, 19.433, 8.727]
+    '41350807':
+    - [19.27, 20.207, 19.755, 20.53]
+    '42215202':
+    - [15.189, 27.421, 15.674, 27.743]
+    '42217202':
+    - [18.948, 7.397, 19.433, 7.72]
+    '42500807':
+    - [8.67, 20.207, 9.155, 20.53]
+    '42948202':
+    - [18.948, 7.905, 19.433, 8.228]
+    '43000807':
+    - [19.355, 14.221, 19.84, 14.544]
+    '44210006':
+    - [9.601, 14.221, 10.086, 14.544]
+    '46534202':
+    - [15.189, 25.601, 15.674, 25.923]
+- clau: 82d826fe8ccb13a2
+  pagina: 25
+  tarifa: 336
+  fotos: 100040a9072d6622
+  dades: bcc90a1948ac7979
+  preus:
+    '21031320':
+    - [12.909, 15.584, 13.236, 15.907]
+    '31940000':
+    - [6.466, 16.211, 6.793, 16.533]
+    '31950000':
+    - [6.469, 16.838, 6.793, 17.16]
+    '31960000':
+    - [6.469, 17.473, 6.793, 17.795]
+    3770INOX:
+    - [19.439, 9.328, 19.763, 9.65]
+    '37711000':
+    - [6.466, 18.099, 6.793, 18.421]
+    '41182000':
+    - [19.439, 15.584, 19.763, 15.907]
+    4A01H018:
+    - [6.5, 8.117, 6.826, 8.439]
+    4A10H018:
+    - [12.943, 8.718, 13.27, 9.04]
+    4A21H068:
+    - [19.437, 8.117, 19.763, 8.439]
+    4A30H028:
+    - [6.466, 15.584, 6.793, 15.907]
+    4A70H068:
+    - [19.437, 8.718, 19.763, 9.04]
+    4A90H018:
+    - [12.943, 8.117, 13.27, 8.439]
+    CP1102X1:
+    - [14.901, 22.756, 15.225, 23.078]
+    CP110402:
+    - [5.072, 25.575, 5.396, 25.897]
+    CP1104X1:
+    - [14.901, 23.357, 15.225, 23.679]
+    CP110652:
+    - [5.072, 26.185, 5.396, 26.507]
+    CP1106X1:
+    - [14.901, 23.966, 15.225, 24.289]
+    CP111002:
+    - [5.072, 26.786, 5.396, 27.108]
+    CP1110X1:
+    - [14.901, 24.703, 15.225, 25.025]
+    CP1204X1:
+    - [14.901, 25.922, 15.225, 26.245]
+    CP1206X1:
+    - [14.901, 26.659, 15.225, 26.981]
+    CP210201:
+    - [19.744, 22.756, 20.068, 23.078]
+    CP210401:
+    - [19.744, 23.357, 20.068, 23.679]
+    CP210402:
+    - [9.948, 25.575, 10.272, 25.897]
+    CP210651:
+    - [19.744, 23.966, 20.068, 24.289]
+    CP210652:
+    - [9.864, 26.185, 10.349, 26.507]
+    CP211001:
+    - [19.744, 24.703, 20.068, 25.025]
+    CP211002:
+    - [9.864, 26.786, 10.349, 27.108]
+    CP230401:
+    - [19.744, 25.922, 20.068, 26.245]
+    CP230651:
+    - [19.744, 26.659, 20.068, 26.981]
+    P1230600:
+    - [6.502, 8.718, 6.826, 9.04]
+    PI231600:
+    - [12.946, 9.328, 13.27, 9.65]
+- clau: c1a8ad8eab042938
+  pagina: 26
+  tarifa: 337
+  fotos: 959c24ce904145c7
+  dades: 9a7988f850048977
+  preus:
+    '20100008':
+    - [18.931, 10.394, 19.416, 10.717]
+    '41023301':
+    - [4.953, 10.403, 5.438, 10.725]
+    4A100059:
+    - [10.77, 26.185, 11.094, 26.507]
+    4A300509:
+    - [19.346, 26.185, 19.67, 26.507]
+    4A403050:
+    - [5.944, 26.185, 6.428, 26.507]
+    4A500059:
+    - [15.477, 26.185, 15.801, 26.507]
+    4A623301:
+    - [19.259, 17.473, 19.749, 17.795]
+    4A708000:
+    - [5.944, 26.794, 6.428, 27.117]
+    4A772301:
+    - [9.461, 17.481, 9.951, 17.803]
+    4A882301:
+    - [9.825, 10.394, 10.315, 10.717]
+- clau: 14bacf6d4f9b12c4
+  pagina: 27
+  tarifa: 338
+  fotos: e23d8d171e9e653e
+  dades: f48fb64aec20c775
+  preus:
+    4A010059:
+    - [9.229, 27.082, 9.553, 27.405]
+    4A021009:
+    - [9.339, 11.089, 9.824, 11.411]
+    4A021079:
+    - [9.339, 20.14, 9.824, 20.462]
+    4A021109:
+    - [19.092, 11.089, 19.577, 11.411]
+    4A030059:
+    - [19.262, 27.641, 19.747, 27.963]
+    4A050009:
+    - [9.339, 9.853, 9.824, 10.175]
+    4A050079:
+    - [9.339, 19.521, 9.824, 19.844]
+    4A050109:
+    - [19.092, 9.853, 19.577, 10.175]
+    4A221009:
+    - [9.339, 11.724, 9.824, 12.046]
+    4A221069:
+    - [19.092, 20.165, 19.577, 20.487]
+    4A221109:
+    - [19.092, 11.724, 19.577, 12.046]
+    4A250009:
+    - [9.339, 10.462, 9.824, 10.784]
+    4A250069:
+    - [19.092, 19.538, 19.577, 19.861]
+    4A250109:
+    - [19.092, 10.462, 19.577, 10.784]
+    4A294009:
+    - [9.339, 9.226, 9.824, 9.548]
+    4A294069:
+    - [19.092, 18.903, 19.577, 19.226]
+    4A294109:
+    - [19.092, 9.226, 19.577, 9.548]
+    4A520059:
+    - [19.262, 27.031, 19.747, 27.354]
+    4A540009:
+    - [9.339, 7.964, 9.824, 8.287]
+    4A540109:
+    - [19.092, 7.964, 19.577, 8.287]
+    4A940009:
+    - [9.339, 8.591, 9.824, 8.913]
+    4A940079:
+    - [9.339, 18.903, 9.824, 19.226]
+    4A940109:
+    - [19.092, 8.591, 19.577, 8.913]
+- {clau: condicions, pagina: 28, tarifa: 340, fotos: '', dades: d5c69a6100d80dec}
+9:
+- clau: 85ae895bf0f857c9
+  pagina: 0
+  tarifa: 348
+  fotos: 043a93953499df70
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [85ae895bf0f857c9]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 31227345bad4735f
+  pagina: 1
+  tarifa: 349
+  fotos: 5c354955d97beefb
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [31227345bad4735f]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: ac607379ce30aea2
+  pagina: 2
+  tarifa: 350
+  fotos: 3122abd1e4d807b7
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [ac607379ce30aea2]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 63e75e1e3727e16e
+  pagina: 3
+  tarifa: 351
+  fotos: bd750d38c648fab4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [63e75e1e3727e16e]
+    rect: [0.733, 25.682, 20.232, 28.297]
+- clau: fde1a6ab6918bbb8
+  pagina: 4
+  tarifa: 352
+  fotos: 483a2f8d5096306f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [fde1a6ab6918bbb8]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 05c6ffe751c10c66
+  pagina: 5
+  tarifa: 353
+  fotos: 9602e8145f93af10
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [05c6ffe751c10c66]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 3c02f9fc7de36691
+  pagina: 6
+  tarifa: 354
+  fotos: 4e14101e60904184
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [3c02f9fc7de36691]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 7dcf2ea3af1b348f
+  pagina: 7
+  tarifa: 355
+  fotos: e61f43d4430837d1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [7dcf2ea3af1b348f]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: cba22d14525a9b2d
+  pagina: 8
+  tarifa: 356
+  fotos: c5ca9d208a4101b3
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [cba22d14525a9b2d]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: b2111b7422104703
+  pagina: 9
+  tarifa: 357
+  fotos: 51bfac4ef3bb309f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [b2111b7422104703]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 6b30ea85ba1341c0
+  pagina: 10
+  tarifa: 358
+  fotos: caf96a6c1520ccd2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [6b30ea85ba1341c0]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 8f324263378f3728
+  pagina: 11
+  tarifa: 359
+  fotos: d39f6b59cfee863b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [8f324263378f3728]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 30807a1570d47b6b
+  pagina: 12
+  tarifa: 360
+  fotos: 861161a8cd870f6c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [30807a1570d47b6b]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 7414ec732d5b2c6e
+  pagina: 13
+  tarifa: 361
+  fotos: d7917e9988588be5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [7414ec732d5b2c6e]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 20a6185b9675fdd3
+  pagina: 14
+  tarifa: 362
+  fotos: d9fb924d32c0a2c1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [20a6185b9675fdd3]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: c6b2491629ea947f
+  pagina: 15
+  tarifa: 363
+  fotos: be37aa96f2d0f985
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [c6b2491629ea947f]
+    rect: [0.733, 25.498, 20.232, 28.068]
+- clau: 44022033201b2cf9
+  pagina: 16
+  tarifa: 364
+  fotos: 6025639801d334b3
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [44022033201b2cf9]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: f2271b1709e89b34
+  pagina: 17
+  tarifa: 365
+  fotos: 12a8a3837423678a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [f2271b1709e89b34]
+    rect: [0.733, 25.402, 20.232, 27.95]
+- clau: 103532a4cea2209b
+  pagina: 18
+  tarifa: 366
+  fotos: 6f6a28bdcd3b7dbe
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [103532a4cea2209b]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 8ea6fecfd80b1fae
+  pagina: 19
+  tarifa: 367
+  fotos: 573b55cc0c0a8a09
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [8ea6fecfd80b1fae]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 60506d267a840605
+  pagina: 20
+  tarifa: 368
+  fotos: 28f474b885271950
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE M24
+  taules:
+  - codis: [60506d267a840605]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 698a0c7711461549
+  pagina: 21
+  tarifa: 372
+  fotos: 877dd880d3682adc
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE P
+  taules:
+  - codis: [698a0c7711461549]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 867b8553375f91bc
+  pagina: 22
+  tarifa: 373
+  fotos: 0e418ba654b6414f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE P
+  taules:
+  - codis: [867b8553375f91bc]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: a5925271c839f643
+  pagina: 23
+  tarifa: 374
+  fotos: 6109805ae92083a2
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE P
+  taules:
+  - codis: [a5925271c839f643]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 6d44e61839428b75
+  pagina: 24
+  tarifa: 375
+  fotos: 4614187ff73a6dc6
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE P
+  taules:
+  - codis: [6d44e61839428b75]
+    rect: [0.733, 25.402, 20.232, 27.967]
+- clau: 1ef4bae2613b1b61
+  pagina: 25
+  tarifa: 378
+  fotos: c2089c58f612b85c
+  taules:
+  - codis: [1ef4bae2613b1b61]
+    rect: [0.733, 25.402, 20.232, 28.018]
+- clau: 594f39e3f0c39eea
+  pagina: 26
+  tarifa: 379
+  fotos: 446f99a05fd642b4
+  taules:
+  - codis: [594f39e3f0c39eea]
+    rect: [0.75, 24.018, 20.25, 28.018]
+- clau: 5348cd0db35590b6
+  pagina: 27
+  tarifa: 382
+  fotos: e34674fa60f71a0e
+  taules:
+  - codis: [5348cd0db35590b6]
+    rect: [0.75, 24.722, 20.249, 28.018]
+- clau: 806e9f6f9b44b110
+  pagina: 28
+  tarifa: 383
+  fotos: 63d7d2e0c2079905
+  taules:
+  - codis: [806e9f6f9b44b110]
+    rect: [0.75, 25.418, 20.249, 28.018]
+- clau: 8c21a560408feabf
+  pagina: 29
+  tarifa: 384
+  fotos: 57712bfc8b5ecb60
+  taules:
+  - codis: [8c21a560408feabf]
+    rect: [0.75, 25.418, 20.249, 28.018]
+- clau: 925788a080ec8790
+  pagina: 30
+  tarifa: 385
+  fotos: a5c80c8dd7192b45
+  dades: b72864fe9e513af1
+  preus:
+    4A000261:
+    - [12.666, 8.853, 12.99, 9.176]
+    4A007610:
+    - [19.355, 27.294, 19.84, 27.616]
+    4A100261:
+    - [12.666, 8.244, 12.99, 8.566]
+    4A107611:
+    - [9.694, 17.286, 10.179, 17.609]
+    4A137611:
+    - [19.355, 27.903, 19.84, 28.226]
+    4A207610:
+    - [9.601, 27.903, 10.086, 28.226]
+    4A265611:
+    - [9.694, 16.66, 10.179, 16.982]
+    4A565611:
+    - [19.355, 16.668, 19.84, 16.991]
+    4A765611:
+    - [19.355, 17.286, 19.84, 17.609]
+    '70260498':
+    - [6.299, 8.252, 6.623, 8.575]
+    702M0069:
+    - [19.058, 8.244, 19.95, 8.566]
+    702M0079:
+    - [19.219, 8.862, 19.78, 9.184]
+- clau: 6f54330574c83a87
+  pagina: 31
+  tarifa: 386
+  fotos: bb2e657226bdfded
+  dades: c25cc6c04935aa2b
+  preus:
+    4A010059:
+    - [9.229, 26.896, 9.553, 27.218]
+    4A030059:
+    - [19.058, 27.497, 19.543, 27.819]
+    4A050909:
+    - [6.333, 11.563, 6.818, 11.885]
+    4A100059:
+    - [13.022, 11.554, 13.346, 11.877]
+    4A300509:
+    - [19.346, 11.571, 19.67, 11.894]
+    4A500059:
+    - [13.022, 12.164, 13.346, 12.486]
+    4A520059:
+    - [19.058, 26.887, 19.543, 27.21]
+- clau: 0d6b0a1474199c87
+  pagina: 32
+  tarifa: 387
+  fotos: 4de43029a164eb59
+  dades: c20583b21263bec8
+  preus:
+    4A005329:
+    - [9.644, 26.117, 10.128, 26.439]
+    4A015329:
+    - [19.643, 10.039, 20.128, 10.361]
+    4A105329:
+    - [19.727, 26.109, 20.051, 26.431]
+    4A115329:
+    - [19.727, 26.727, 20.051, 27.049]
+    4A220009:
+    - [9.644, 8.803, 10.128, 9.125]
+    4A222009:
+    - [9.644, 9.438, 10.128, 9.76]
+    4A222109:
+    - [19.643, 8.794, 20.128, 9.117]
+    4A320009:
+    - [9.644, 10.047, 10.128, 10.37]
+    4A320109:
+    - [19.643, 9.421, 20.128, 9.743]
+    4A422109:
+    - [9.644, 18.302, 10.128, 18.625]
+    4A440209:
+    - [19.643, 18.294, 20.128, 18.616]
+    4A515329:
+    - [9.644, 10.657, 10.128, 10.979]
+    4A540209:
+    - [19.643, 18.92, 20.128, 19.243]
+- {clau: condicions, pagina: 33, tarifa: 340, fotos: '', dades: 1e31e40fadf2c07c}
+10:
+- clau: 5a4328e7a5fe9e77
+  pagina: 0
+  tarifa: 395
+  fotos: 54e295052636e5c4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [5a4328e7a5fe9e77]
+    rect: [0.75, 24.965, 20.249, 28.018]
+- clau: 7ea952fa1ce9a71f
+  pagina: 1
+  tarifa: 396
+  fotos: ad177a754cfba800
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [7ea952fa1ce9a71f]
+    rect: [0.75, 24.965, 20.249, 28.018]
+- clau: 59cb269ad759edac
+  pagina: 2
+  tarifa: 398
+  fotos: fad07ce1871a4b68
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [59cb269ad759edac]
+    rect: [0.75, 22.365, 20.262, 28.043]
+- clau: 739d6a21920efe30
+  pagina: 3
+  tarifa: 399
+  fotos: fad07ce1871a4b68
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [739d6a21920efe30]
+    rect: [0.75, 23.011, 20.249, 28.043]
+- clau: 6a52031d91921f18
+  pagina: 4
+  tarifa: 400
+  fotos: 2fa1c9b235c5c672
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [6a52031d91921f18]
+    rect: [0.75, 24.961, 20.249, 28.018]
+- clau: d120a11bb71d3f4d
+  pagina: 5
+  tarifa: 401
+  fotos: 2fa1c9b235c5c672
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [d120a11bb71d3f4d]
+    rect: [0.75, 24.961, 20.249, 28.018]
+- clau: c8939793bdeb99f2
+  pagina: 6
+  tarifa: 403
+  fotos: 64d5ad1e675a5498
+  taules:
+  - codis: [c8939793bdeb99f2]
+    rect: [0.75, 23.036, 20.249, 28.06]
+- clau: 9068a070ef6b0164
+  pagina: 7
+  tarifa: 406
+  fotos: 02190dd5ae052978
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [9068a070ef6b0164]
+    rect: [0.75, 20.4, 20.249, 28.035]
+- clau: 7688f3b47a7cd664
+  pagina: 8
+  tarifa: 407
+  fotos: 45c4109a2eb87554
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [7688f3b47a7cd664]
+    rect: [0.75, 21.688, 20.249, 28.018]
+- clau: afaf52c2d7e97c44
+  pagina: 9
+  tarifa: 408
+  fotos: e204e27ed031d888
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [afaf52c2d7e97c44]
+    rect: [0.75, 21.688, 20.249, 28.018]
+- clau: 6560987c14a4e819
+  pagina: 10
+  tarifa: 409
+  fotos: 013019ebfbe19c34
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [6560987c14a4e819]
+    rect: [0.75, 24.304, 20.249, 28.018]
+- clau: a4bf372630569b10
+  pagina: 11
+  tarifa: 410
+  fotos: 2a2acbb80d823ee4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [a4bf372630569b10]
+    rect: [0.75, 22.371, 20.249, 28.018]
+- clau: 8cd519da8beead82
+  pagina: 12
+  tarifa: 411
+  fotos: 89c2bb60aa0c5634
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [8cd519da8beead82]
+    rect: [0.75, 21.659, 20.249, 28.018]
+- clau: 1c74614c5719f35b
+  pagina: 13
+  tarifa: 412
+  fotos: caa822eb7e1b4216
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [1c74614c5719f35b]
+    rect: [0.75, 22.306, 20.249, 28.018]
+- clau: a63536e46513bf0b
+  pagina: 14
+  tarifa: 414
+  fotos: 2a44fb675373b0d9
+  dades: e289a003eebf75b2
+  preus:
+    3108PG13:
+    - [19.101, 20.018, 19.908, 20.375]
+    3109PG13:
+    - [19.101, 20.662, 19.908, 21.018]
+    3110PG13:
+    - [19.101, 21.314, 19.908, 21.67]
+    3111PG13:
+    - [19.101, 21.966, 19.908, 22.322]
+    3112PG13:
+    - [19.101, 22.618, 19.908, 22.974]
+    3129PG13:
+    - [19.101, 23.295, 19.908, 23.651]
+    3130PG13:
+    - [19.101, 23.939, 19.908, 24.295]
+    3131PG13:
+    - [19.101, 24.582, 19.908, 24.938]
+    3132PG13:
+    - [19.101, 25.234, 19.908, 25.59]
+    3133PG13:
+    - [19.101, 25.877, 19.908, 26.234]
+    3134PG13:
+    - [19.101, 26.529, 19.908, 26.886]
+    3135PG13:
+    - [19.101, 27.173, 19.908, 27.529]
+    3136PG13:
+    - [19.101, 27.825, 19.908, 28.181]
+- clau: 53be1023b27a7008
+  pagina: 15
+  tarifa: 415
+  fotos: d523e861bf947804
+  taules:
+  - codis: [53be1023b27a7008]
+    rect: [0.75, 22.018, 20.249, 28.018]
+- clau: fb78d12f83b872ed
+  pagina: 16
+  tarifa: 418
+  fotos: 09cb3c261f75b4b9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [fb78d12f83b872ed]
+    rect: [0.75, 16.762, 20.249, 28.018]
+- clau: ef19a40572add94e
+  pagina: 17
+  tarifa: 419
+  fotos: 74320b7a83d5183a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [ef19a40572add94e]
+    rect: [0.75, 18.703, 20.249, 28.018]
+- clau: dea914d260b10b9d
+  pagina: 18
+  tarifa: 420
+  fotos: 33f4f3dceeba400e
+  dades: ca4abbae69e6acea
+  preus:
+    '80000200':
+    - [19.329, 19.062, 19.865, 19.418]
+    '80010250':
+    - [19.329, 19.629, 19.865, 19.985]
+    '80020250':
+    - [19.329, 20.196, 19.865, 20.553]
+    '80030300':
+    - [19.329, 20.764, 19.865, 21.12]
+    '80040000':
+    - [19.329, 21.331, 19.865, 21.687]
+    '80050000':
+    - [19.329, 21.898, 19.865, 22.254]
+    '80060000':
+    - [19.329, 22.457, 19.865, 22.813]
+    '80074000':
+    - [19.329, 23.041, 19.865, 23.397]
+    '80080000':
+    - [19.329, 23.617, 19.865, 23.973]
+    '80090000':
+    - [19.329, 24.193, 19.865, 24.549]
+    '80100000':
+    - [19.329, 24.768, 19.865, 25.125]
+    '80110000':
+    - [19.329, 25.344, 19.865, 25.7]
+    '80120000':
+    - [19.329, 25.92, 19.865, 26.276]
+    '80130000':
+    - [19.329, 26.495, 19.865, 26.852]
+    '80140000':
+    - [19.329, 27.071, 19.865, 27.428]
+    '80400000':
+    - [5.842, 8.351, 6.2, 8.708]
+    '80400150':
+    - [5.842, 7.843, 6.2, 8.2]
+    '80410000':
+    - [5.842, 8.859, 6.2, 9.216]
+    '80420000':
+    - [5.842, 9.376, 6.2, 9.732]
+    '80430000':
+    - [5.842, 9.884, 6.2, 10.24]
+    '80440000':
+    - [5.842, 10.4, 6.2, 10.757]
+    '80450000':
+    - [5.842, 10.908, 6.2, 11.265]
+    '80460000':
+    - [5.842, 11.416, 6.2, 11.773]
+    '80470000':
+    - [5.842, 11.933, 6.2, 12.289]
+    '80480000':
+    - [10.422, 8.36, 10.781, 8.716]
+    '80480150':
+    - [10.507, 7.843, 10.687, 8.2]
+    '80490000':
+    - [10.422, 8.868, 10.781, 9.224]
+    '80500000':
+    - [10.422, 9.376, 10.781, 9.732]
+    '80510000':
+    - [10.422, 9.884, 10.781, 10.24]
+    '80520000':
+    - [10.422, 10.4, 10.781, 10.757]
+    '80530000':
+    - [10.422, 10.908, 10.781, 11.265]
+    '80540000':
+    - [10.422, 11.425, 10.781, 11.781]
+    '80550000':
+    - [10.422, 11.933, 10.781, 12.289]
+    '80560000':
+    - [15.105, 8.351, 15.463, 8.708]
+    '80560150':
+    - [15.105, 7.835, 15.463, 8.191]
+    '80570000':
+    - [15.105, 8.859, 15.463, 9.216]
+    '80580000':
+    - [15.105, 9.359, 15.463, 9.715]
+    '80590000':
+    - [15.105, 9.867, 15.463, 10.223]
+    '80600000':
+    - [15.105, 10.383, 15.463, 10.74]
+    '80610000':
+    - [15.105, 10.9, 15.463, 11.256]
+    '80620000':
+    - [15.105, 11.416, 15.463, 11.773]
+    '80630000':
+    - [15.105, 11.933, 15.463, 12.289]
+    '80640000':
+    - [12.632, 17.885, 12.99, 18.241]
+    '80650000':
+    - [12.632, 18.41, 12.99, 18.766]
+    '80660000':
+    - [12.632, 18.935, 12.99, 19.291]
+    '80670000':
+    - [12.632, 19.46, 12.99, 19.816]
+    '80680000':
+    - [12.632, 19.959, 12.99, 20.316]
+    '80690000':
+    - [12.632, 20.493, 12.99, 20.849]
+    '80700000':
+    - [12.632, 20.992, 12.99, 21.348]
+    '80710000':
+    - [12.632, 21.509, 12.99, 21.865]
+    '80720000':
+    - [4.25, 18.376, 4.608, 18.732]
+    '80720150':
+    - [4.25, 17.843, 4.608, 18.199]
+    '80730000':
+    - [4.25, 18.901, 4.608, 19.257]
+    '80740000':
+    - [4.25, 19.426, 4.608, 19.782]
+    '80750000':
+    - [4.25, 19.942, 4.608, 20.299]
+    '80760000':
+    - [4.25, 20.467, 4.608, 20.824]
+    '80770000':
+    - [4.166, 20.992, 4.701, 21.348]
+    '80780000':
+    - [4.166, 21.517, 4.701, 21.873]
+    '80790000':
+    - [4.166, 22.034, 4.701, 22.39]
+    '80800000':
+    - [19.566, 8.351, 19.925, 8.708]
+    '80800150':
+    - [19.566, 7.835, 19.925, 8.191]
+    '80810000':
+    - [19.566, 8.859, 19.925, 9.216]
+    '80820000':
+    - [19.566, 9.376, 19.925, 9.732]
+    '80830000':
+    - [19.473, 9.884, 20.009, 10.24]
+    '80840000':
+    - [19.473, 10.4, 20.009, 10.757]
+    '80850000':
+    - [19.473, 10.908, 20.009, 11.265]
+    '80860000':
+    - [19.473, 11.425, 20.009, 11.781]
+    '80870000':
+    - [19.473, 11.933, 20.009, 12.289]
+    '80880013':
+    - [8.374, 18.384, 8.909, 18.741]
+    '80880150':
+    - [8.374, 17.859, 8.909, 18.216]
+    '80890013':
+    - [8.374, 18.918, 8.909, 19.274]
+    '80900013':
+    - [8.374, 19.443, 8.909, 19.799]
+    '80910013':
+    - [8.374, 19.951, 8.909, 20.307]
+    '80920013':
+    - [8.374, 20.476, 8.909, 20.832]
+    '80930013':
+    - [8.374, 20.984, 8.909, 21.34]
+    '80940013':
+    - [8.374, 21.509, 8.909, 21.865]
+    '80950013':
+    - [8.374, 22.025, 8.909, 22.381]
+    80MCR150:
+    - [19.329, 17.927, 19.865, 18.284]
+    80MCR200:
+    - [19.329, 18.494, 19.865, 18.851]
+    '81030000':
+    - [6.037, 27.579, 6.573, 27.936]
+    '81040000':
+    - [12.404, 27.579, 12.762, 27.936]
+- clau: db31a95d6a7b5f2d
+  pagina: 19
+  tarifa: 421
+  fotos: 1dfbeb4a02a1cb2b
+  dades: 5d3df30a3effe78a
+  preus:
+    318200AR:
+    - [19.016, 14.704, 19.501, 15.026]
+    318200RE:
+    - [9.254, 14.704, 9.739, 15.026]
+    8001A561:
+    - [19.092, 19.301, 19.577, 19.624]
+    8002A561:
+    - [19.016, 19.767, 19.662, 20.089]
+    800301MR:
+    - [9.398, 19.318, 9.883, 19.641]
+    8003A561:
+    - [18.974, 20.233, 19.704, 20.555]
+    800502MR:
+    - [9.398, 19.784, 9.883, 20.106]
+    '80100230':
+    - [19.135, 26.32, 19.62, 26.643]
+    801003MR:
+    - [9.398, 20.25, 9.883, 20.572]
+    '80100400':
+    - [12.387, 26.32, 12.872, 26.643]
+    '80150230':
+    - [19.135, 26.811, 19.62, 27.134]
+    '80150400':
+    - [12.387, 26.811, 12.872, 27.134]
+    '80200230':
+    - [19.135, 27.277, 19.62, 27.599]
+    '80200400':
+    - [12.387, 27.277, 12.872, 27.599]
+    80310MCR:
+    - [19.135, 7.505, 19.493, 7.861]
+    '80320000':
+    - [19.135, 8.013, 19.493, 8.369]
+    '80330000':
+    - [19.135, 8.521, 19.493, 8.877]
+    '80340230':
+    - [19.135, 25.855, 19.62, 26.177]
+    '80340400':
+    - [12.387, 25.855, 12.872, 26.177]
+    '80350000':
+    - [19.042, 9.029, 19.577, 9.385]
+    '80360000':
+    - [19.042, 9.545, 19.577, 9.902]
+    '80400230':
+    - [19.135, 27.734, 19.62, 28.057]
+    '80400400':
+    - [12.387, 27.734, 12.872, 28.057]
+    8055A561:
+    - [18.974, 20.707, 19.704, 21.029]
+- {clau: condicions, pagina: 20, tarifa: 423, fotos: '', dades: d7be8f4e0e07a471}
+11:
+- clau: 20e44e214e807cba
+  pagina: 0
+  tarifa: 431
+  fotos: 1c994c8e4f7d9758
+  taules:
+  - codis: [20e44e214e807cba]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: bf3fe399c3566273
+  pagina: 1
+  tarifa: 432
+  fotos: 11043b2b172b1561
+  taules:
+  - codis: [bf3fe399c3566273]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: fbeb99e0f2121f92
+  pagina: 2
+  tarifa: 433
+  fotos: ce4edd33f04ca30c
+  taules:
+  - codis: [fbeb99e0f2121f92]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: 5f05c123a3c1f755
+  pagina: 3
+  tarifa: 434
+  fotos: f8dacec357e23f2f
+  taules:
+  - codis: [5f05c123a3c1f755]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: df68fcf3c4117598
+  pagina: 4
+  tarifa: 435
+  fotos: cdf2730e8109e679
+  taules:
+  - codis: [df68fcf3c4117598]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: 7f8e541ae8c61734
+  pagina: 5
+  tarifa: 436
+  fotos: 712270fd311fef02
+  taules:
+  - codis: [7f8e541ae8c61734]
+    rect: [0.75, 22.826, 20.249, 28.018]
+- clau: 2cbb112b20679598
+  pagina: 6
+  tarifa: 437
+  fotos: 4fbc6fbd01776595
+  taules:
+  - codis: [2cbb112b20679598]
+    rect: [0.75, 20.062, 20.249, 28.018]
+- clau: c1fec9930523b184
+  pagina: 7
+  tarifa: 438
+  fotos: e0cfe3ff2edfa404
+  taules:
+  - codis: [c1fec9930523b184]
+    rect: [0.75, 21.442, 20.249, 28.018]
+- clau: 0b9364c27cfc7176
+  pagina: 8
+  tarifa: 439
+  fotos: 7d8a31bd88feea66
+  taules:
+  - codis: [0b9364c27cfc7176]
+    rect: [0.75, 24.203, 20.25, 28.018]
+- clau: 609607ac527ee452
+  pagina: 9
+  tarifa: 440
+  fotos: 7ee7353488774651
+  taules:
+  - codis: [609607ac527ee452]
+    rect: [0.75, 25.589, 20.25, 28.018]
+- clau: a45bb40c9bdedb3a
+  pagina: 10
+  tarifa: 444
+  fotos: c77a540cd5f08ea0
+  taules:
+  - codis: [a45bb40c9bdedb3a]
+    rect: [0.75, 24.899, 20.249, 28.018]
+- clau: 661020c698851a6d
+  pagina: 11
+  tarifa: 445
+  fotos: 20b6d9ed7d96b83e
+  taules:
+  - codis: [661020c698851a6d]
+    rect: [0.75, 24.899, 20.249, 28.018]
+- clau: 4430571321bc98a0
+  pagina: 12
+  tarifa: 446
+  fotos: 2fc6ace19bf82301
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [4430571321bc98a0]
+    rect: [0.75, 24.988, 20.25, 28.018]
+- clau: 68c8823b275d5918
+  pagina: 13
+  tarifa: 447
+  fotos: a6cba3209f152eef
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  dades: b622176f9baed5a8
+  preus:
+    '74699209':
+    - [18.957, 26.081, 19.764, 26.437]
+    '75699209':
+    - [18.957, 26.775, 19.764, 27.131]
+    '76699209':
+    - [18.957, 27.461, 19.764, 27.817]
+- clau: e77159992ed6c4a0
+  pagina: 14
+  tarifa: 448
+  fotos: be34d70c2c763e97
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [e77159992ed6c4a0]
+    rect: [0.75, 24.899, 20.249, 28.018]
+- clau: c09cc2afdb791092
+  pagina: 15
+  tarifa: 449
+  fotos: f1fc8edb6078f335
+  taules:
+  - codis: [c09cc2afdb791092]
+    rect: [0.75, 25.595, 20.249, 28.018]
+- clau: 503b5ad4c6618a13
+  pagina: 16
+  tarifa: 450
+  fotos: 1b12a4d3393c172e
+  taules:
+  - codis: [503b5ad4c6618a13]
+    rect: [0.75, 24.9, 20.249, 28.018]
+- clau: 2ffd143aad010934
+  pagina: 17
+  tarifa: 463
+  fotos: 811ab1f5c476ead4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  dades: 4881d8220bd40ef6
+  preus:
+    70A09XRC:
+    - [18.948, 26.766, 19.755, 27.123]
+    70A39XRC:
+    - [18.948, 27.461, 19.755, 27.817]
+- clau: d19b852ea14e4dd2
+  pagina: 18
+  tarifa: 465
+  fotos: 6f4c20fe185602d8
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [2ff20d6a27d81904, dafb210da8edb7fe]
+    rect: [0.75, 23.58, 20.249, 28.018]
+    ordre: [701A09RC, 7C1A09RC, 702A39RC, 7C2A39RC]
+- clau: dd3663a1ec5be15c
+  pagina: 19
+  tarifa: 466
+  fotos: 6c5681cae751e82f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [dd3663a1ec5be15c]
+    rect: [0.75, 24.203, 20.249, 28.018]
+- clau: fb1dafc3d6688eb7
+  pagina: 20
+  tarifa: 464
+  fotos: c1fcccfb2b8ea80a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [fb1dafc3d6688eb7]
+    rect: [0.745, 24.247, 20.245, 28.018]
+- clau: 7eb52a9791a9904f
+  pagina: 21
+  tarifa: 454
+  fotos: 7cbf8e01f3a7ce3d
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: MESAS F E PATISSER F TOURS R SERIE 2
+  taules:
+  - codis: [78b34f1a395a5860, 30eccdbe01c0a776]
+    rect: [0.745, 23.599, 20.245, 27.975]
+    ordre: [74A09PRC, 7CA09PRC, 75A39PRC, 7CA39PRC, 76A39MRC]
+- clau: 78b6d5401075179a
+  pagina: 22
+  tarifa: 455
+  fotos: 9c72e755cb7d2d1e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: MESAS F E PATISSER F TOURS R SERIE 5
+  taules:
+  - codis: [78b6d5401075179a]
+    rect: [0.75, 25.589, 20.249, 28.018]
+- clau: f667520d31181b1a
+  pagina: 23
+  tarifa: 456
+  fotos: f7469f8a98e06e83
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: MESAS F E PATISSER F TOURS R SERIE 8
+  taules:
+  - codis: [f667520d31181b1a]
+    rect: [0.75, 24.899, 20.249, 28.018]
+- clau: 3435cce0efff561a
+  pagina: 24
+  tarifa: 458
+  fotos: e7a1d23116b727c9
+  taules:
+  - codis: [3435cce0efff561a]
+    rect: [0.75, 20.062, 20.249, 27.992]
+- clau: 97f1a1b91b22f091
+  pagina: 25
+  tarifa: 459
+  fotos: 8020d445a7103f39
+  taules:
+  - codis: [97f1a1b91b22f091]
+    rect: [0.75, 20.166, 20.249, 27.916]
+- clau: f0e139398ea8db72
+  pagina: 26
+  tarifa: 479
+  fotos: 707d85627cb71a39
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [f0e139398ea8db72]
+    rect: [0.75, 24.208, 20.249, 28.077]
+- clau: 878d97cf973876c5
+  pagina: 27
+  tarifa: 480
+  fotos: c68bf9932806bc8e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [878d97cf973876c5]
+    rect: [0.75, 23.447, 20.249, 27.933]
+- clau: 65a6671e8202292f
+  pagina: 28
+  tarifa: 481
+  fotos: 06d445b03afc4c50
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [65a6671e8202292f]
+    rect: [0.75, 23.447, 20.249, 27.933]
+- clau: 0cf188508ecfbfd9
+  pagina: 29
+  tarifa: 482
+  fotos: 88cabc373f63cbf4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [0cf188508ecfbfd9]
+    rect: [0.75, 25.593, 20.249, 28.018]
+- clau: 1213867f5e421ad7
+  pagina: 30
+  tarifa: 483
+  fotos: 8049b7994af0a30f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [1213867f5e421ad7]
+    rect: [0.75, 23.52, 20.249, 28.018]
+- clau: 2d0f563bbfc2b5f4
+  pagina: 31
+  tarifa: 484
+  fotos: adc914bdd56f6938
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [2d0f563bbfc2b5f4]
+    rect: [0.75, 23.52, 20.249, 28.018]
+- clau: 6a1417d37c8c6b3b
+  pagina: 32
+  tarifa: 485
+  fotos: 47c1b33da86575e0
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [6a1417d37c8c6b3b]
+    rect: [0.75, 23.52, 20.249, 28.018]
+- clau: 4234121ffd6eb07f
+  pagina: 33
+  tarifa: 470
+  fotos: 03c4da9712446e3a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [4234121ffd6eb07f]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: 29b9ed3fbefd1878
+  pagina: 34
+  tarifa: 471
+  fotos: ba17ab44e9747a84
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [29b9ed3fbefd1878]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: 00f5a3cb5d3e6a5f
+  pagina: 35
+  tarifa: 474
+  fotos: e4bf733d73567759
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [00f5a3cb5d3e6a5f]
+    rect: [0.75, 25.589, 20.249, 28.018]
+- clau: c296a4c8d4737e7c
+  pagina: 36
+  tarifa: 473
+  fotos: 09add8119d683da9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [c296a4c8d4737e7c]
+    rect: [0.75, 25.589, 20.249, 28.018]
+- clau: 5c956b6599f563be
+  pagina: 37
+  tarifa: 472
+  fotos: bead5bf9a5d30580
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [5c956b6599f563be]
+    rect: [0.75, 25.595, 20.249, 28.018]
+- clau: 8ffab8ff4493d285
+  pagina: 38
+  tarifa: 476
+  fotos: 02ff15bf4b22507f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [8ffab8ff4493d285]
+    rect: [0.75, 24.9, 20.25, 28.018]
+- clau: a89f9b279a6cf8de
+  pagina: 39
+  tarifa: 475
+  fotos: ae4ef7fbcfb162b7
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [a89f9b279a6cf8de]
+    rect: [0.75, 25.615, 20.249, 28.018]
+- {clau: condicions, pagina: 40, tarifa: 496, fotos: '', dades: 067fbf67c0923a0a}
+12:
+- clau: de26d0dbd254544b
+  pagina: 0
+  tarifa: 504
+  fotos: 55cff462728efb8e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [de26d0dbd254544b]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: e9ba0e6155a1e035
+  pagina: 1
+  tarifa: 505
+  fotos: e93046e7d708b582
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [e9ba0e6155a1e035]
+    rect: [0.75, 24.213, 20.249, 28.018]
+- clau: 7c3b5c169c204412
+  pagina: 2
+  tarifa: 506
+  fotos: 97ee953cf2fb2715
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [7c3b5c169c204412]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: d477d02b0acb02e2
+  pagina: 3
+  tarifa: 507
+  fotos: 5d4cee1fe0e356f6
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE SUSHI
+  taules:
+  - codis: [d477d02b0acb02e2]
+    rect: [0.75, 25.584, 20.249, 28.018]
+- clau: e47782dc8da05c43
+  pagina: 4
+  tarifa: 508
+  fotos: 2cafee3c4dc95cd9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE HOT
+  taules:
+  - codis: [e47782dc8da05c43]
+    rect: [0.75, 25.584, 20.249, 28.018]
+- clau: 284ae527c9ff80f8
+  pagina: 5
+  tarifa: 509
+  fotos: 4d200e4a5de3b536
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE NEUTRAL
+  taules:
+  - codis: [284ae527c9ff80f8]
+    rect: [0.75, 24.888, 20.249, 28.018]
+- clau: c9d529f0f85b4f9a
+  pagina: 6
+  tarifa: 512
+  fotos: fa7e32283e41ad0e
+  taules:
+  - codis: [c9d529f0f85b4f9a]
+    rect: [0.75, 24.903, 20.188, 28.018]
+- clau: 6339326001963e93
+  pagina: 7
+  tarifa: 513
+  fotos: 6d6fff62371b7638
+  taules:
+  - codis: [6339326001963e93]
+    rect: [0.75, 24.903, 20.188, 28.018]
+- clau: 98bf80d1637153e7
+  pagina: 8
+  tarifa: 514
+  fotos: e0509b5da1c92110
+  taules:
+  - codis: [98bf80d1637153e7]
+    rect: [0.75, 24.903, 20.188, 28.018]
+- clau: 47a3575a06402564
+  pagina: 9
+  tarifa: 517
+  fotos: bb7172c509fb8056
+  taules:
+  - codis: [47a3575a06402564]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: a82703a7f419babf
+  pagina: 10
+  tarifa: 518
+  fotos: b76e502d779bfbd9
+  taules:
+  - codis: [a82703a7f419babf]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: a8b7b4805dfd2718
+  pagina: 11
+  tarifa: 521
+  fotos: 6c251e9b884234c5
+  taules:
+  - codis: [a8b7b4805dfd2718]
+    rect: [0.75, 23.528, 20.188, 28.018]
+- clau: b3a9359dd64cd569
+  pagina: 12
+  tarifa: 522
+  fotos: 21755e7aeb17c2a3
+  taules:
+  - codis: [b3a9359dd64cd569]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: 0e4f7972f5e2a4f7
+  pagina: 13
+  tarifa: 525
+  fotos: 0d2ef3c10d02e80d
+  taules:
+  - codis: [0e4f7972f5e2a4f7]
+    rect: [0.75, 24.903, 20.188, 28.018]
+- clau: 29a4aa4fe205458b
+  pagina: 14
+  tarifa: 526
+  fotos: 1433ca1c9e70d61c
+  taules:
+  - codis: [29a4aa4fe205458b]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: bc1a7d396a27e32a
+  pagina: 15
+  tarifa: 528
+  fotos: 3090e77cd02ae945
+  taules:
+  - codis: [bc1a7d396a27e32a]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: c3f28dc30cb7c0f9
+  pagina: 16
+  tarifa: 532
+  fotos: d462b916cd60c599
+  taules:
+  - codis: [c3f28dc30cb7c0f9]
+    rect: [0.75, 22.832, 20.188, 28.018]
+- clau: e1ad4df26faa8876
+  pagina: 17
+  tarifa: 533
+  fotos: f6f2ce6f31e5ae9c
+  taules:
+  - codis: [e1ad4df26faa8876]
+    rect: [0.75, 22.832, 20.188, 28.018]
+- clau: a82f477e53c267b4
+  pagina: 18
+  tarifa: 534
+  fotos: 1bbabd43ae299638
+  taules:
+  - codis: [a82f477e53c267b4]
+    rect: [0.75, 24.903, 20.188, 28.018]
+- clau: 34600bb495391c34
+  pagina: 19
+  tarifa: 537
+  fotos: 563d9ca091f67968
+  taules:
+  - codis: [34600bb495391c34]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: ae9d0981e0a61a88
+  pagina: 20
+  tarifa: 538
+  fotos: 2ed46f7cc1e543a4
+  taules:
+  - codis: [ae9d0981e0a61a88]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: 93509a3b6449bb2e
+  pagina: 21
+  tarifa: 539
+  fotos: f50133ac94d11b5a
+  taules:
+  - codis: [93509a3b6449bb2e]
+    rect: [0.75, 25.593, 20.188, 28.018]
+- clau: ff433993fe041101
+  pagina: 22
+  tarifa: 544
+  fotos: a2182abb88f49d66
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [ff433993fe041101]
+    rect: [0.75, 24.361, 20.249, 28.018]
+- clau: ca6720768477fe92
+  pagina: 23
+  tarifa: 545
+  fotos: b405b93455ae60da
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 3
+  taules:
+  - codis: [ca6720768477fe92]
+    rect: [0.75, 25.671, 20.249, 28.018]
+- clau: 227645430fea590e
+  pagina: 24
+  tarifa: 546
+  fotos: f6493a9df65331b5
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 4
+  taules:
+  - codis: [227645430fea590e]
+    rect: [0.75, 24.38, 20.249, 28.035]
+- clau: 8f031b6b2abb32dd
+  pagina: 25
+  tarifa: 547
+  fotos: 715b6100fe30a957
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [8f031b6b2abb32dd]
+    rect: [0.75, 25.008, 20.249, 28.018]
+- clau: 49b51834249455d2
+  pagina: 26
+  tarifa: 548
+  fotos: 88782445b31f995c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [49b51834249455d2]
+    rect: [0.75, 25.008, 20.249, 28.018]
+- clau: 171cec2118e4dba8
+  pagina: 27
+  tarifa: 549
+  fotos: 7ef7a0321fe6467b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [171cec2118e4dba8]
+    rect: [0.75, 24.38, 20.249, 28.051]
+- clau: c3a73afe6ff7c86a
+  pagina: 28
+  tarifa: 550
+  fotos: 8e08f84d3544771e
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [c3a73afe6ff7c86a]
+    rect: [0.75, 24.348, 20.249, 28.018]
+- clau: 462788dd10a462ee
+  pagina: 29
+  tarifa: 554
+  fotos: 2618467cb062370d
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 1
+  taules:
+  - codis: [462788dd10a462ee]
+    rect: [0.75, 25.671, 20.249, 28.018]
+- clau: 28ce5e8e8328b4ed
+  pagina: 30
+  tarifa: 555
+  fotos: 6859594d3c2a22a9
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [28ce5e8e8328b4ed]
+    rect: [0.75, 25.02, 20.249, 28.018]
+- clau: f3823c01c003daf8
+  pagina: 31
+  tarifa: 556
+  fotos: 7d08b7463b823ac4
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 3
+  taules:
+  - codis: [f3823c01c003daf8]
+    rect: [0.75, 25.02, 20.249, 28.018]
+- clau: 1f6220ef441a8add
+  pagina: 32
+  tarifa: 557
+  fotos: 86f360938030c2d6
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 4
+  taules:
+  - codis: [1f6220ef441a8add]
+    rect: [0.75, 25.671, 20.25, 28.018]
+- clau: fae805c19a9035fe
+  pagina: 33
+  tarifa: 558
+  fotos: 2a2146b3ea11339d
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [fae805c19a9035fe]
+    rect: [0.75, 24.262, 20.25, 27.992]
+- clau: 95a92e84005dbe15
+  pagina: 34
+  tarifa: 559
+  fotos: b509624f8ca9ef05
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [95a92e84005dbe15]
+    rect: [0.75, 25.637, 20.25, 28.018]
+- clau: 40adcad1fb9721d5
+  pagina: 35
+  tarifa: 562
+  fotos: 27a4184d8429231d
+  taules:
+  - codis: [40adcad1fb9721d5]
+    rect: [0.75, 24.33, 20.249, 27.984]
+- clau: e3b43a4171fcb755
+  pagina: 36
+  tarifa: 565
+  fotos: 3f3aac8de0b2c6dd
+  taules:
+  - codis: [e3b43a4171fcb755]
+    rect: [0.75, 22.832, 20.249, 28.018]
+- clau: dd4fc1252817420e
+  pagina: 37
+  tarifa: 566
+  fotos: 68404e99ce6be438
+  taules:
+  - codis: [dd4fc1252817420e]
+    rect: [0.75, 22.832, 20.249, 28.018]
+- clau: 6c432546e9a66f63
+  pagina: 38
+  tarifa: 567
+  fotos: b85f1b8a7a7a0774
+  taules:
+  - codis: [6c432546e9a66f63]
+    rect: [0.75, 22.832, 20.249, 28.018]
+- clau: 7d99772ad59dfa37
+  pagina: 39
+  tarifa: 568
+  fotos: abbe96aa56abd250
+  taules:
+  - codis: [7d99772ad59dfa37]
+    rect: [0.75, 22.832, 20.249, 28.018]
+- clau: 2104aa6f8fd8eaa2
+  pagina: 40
+  tarifa: 569
+  fotos: 069cbc1d5dad12d6
+  taules:
+  - codis: [2104aa6f8fd8eaa2]
+    rect: [0.75, 22.832, 20.249, 28.018]
+- clau: 9257bcea1ca433d0
+  pagina: 41
+  tarifa: 572
+  fotos: f6c166115b1e4aef
+  taules:
+  - codis: [9257bcea1ca433d0]
+    rect: [0.75, 24.125, 20.249, 27.941]
+- clau: 1d3b8acff515ce8b
+  pagina: 42
+  tarifa: 573
+  fotos: 40aa7db2c3a37cc0
+  taules:
+  - codis: [1d3b8acff515ce8b]
+    rect: [0.75, 22.823, 20.249, 28.018]
+- clau: d9973240447bee6e
+  pagina: 43
+  tarifa: 576
+  fotos: 3694af257428e556
+  taules:
+  - codis: [d9973240447bee6e]
+    rect: [0.75, 24.213, 20.249, 28.018]
+- clau: beb7fc1b1348fbfd
+  pagina: 44
+  tarifa: 577
+  fotos: ca584939728ebb9c
+  taules:
+  - codis: [beb7fc1b1348fbfd]
+    rect: [0.75, 25.593, 20.25, 28.018]
+- clau: d52f34d35f2c401f
+  pagina: 45
+  tarifa: 580
+  fotos: 980817ce9f23d77e
+  taules:
+  - codis: [d52f34d35f2c401f]
+    rect: [0.75, 26.283, 20.249, 28.018]
+- clau: 93a5b17d89370a77
+  pagina: 46
+  tarifa: 581
+  fotos: 799a5fc6a7d8c778
+  taules:
+  - codis: [93a5b17d89370a77]
+    rect: [0.75, 24.903, 20.249, 28.018]
+- clau: 10f9e34ddbc651f3
+  pagina: 47
+  tarifa: 584
+  fotos: 1a13f3c4e3605587
+  taules:
+  - codis: [10f9e34ddbc651f3]
+    rect: [0.75, 23.098, 20.249, 28.018]
+- clau: 0712ef91b592e4c6
+  pagina: 48
+  tarifa: 585
+  fotos: 68dcc72f81d1a8ae
+  taules:
+  - codis: [0712ef91b592e4c6]
+    rect: [0.75, 23.098, 20.249, 28.018]
+- clau: 820284b409ac955e
+  pagina: 49
+  tarifa: 586
+  fotos: 56c9c8e97180d232
+  dades: cc3d1430e117189b
+  preus:
+    '19084854':
+    - [9.872, 27.311, 10.196, 27.633]
+    '19084855':
+    - [9.872, 25.804, 10.196, 26.126]
+    '19098444':
+    - [9.872, 26.202, 10.196, 26.524]
+    '19105372':
+    - [9.872, 26.608, 10.196, 26.93]
+    4A8A5AC0:
+    - [9.229, 16.634, 9.714, 16.957]
+    4AE5TVC0:
+    - [18.982, 11.554, 19.467, 11.877]
+    4AE5TVCD:
+    - [18.982, 11.148, 19.467, 11.47]
+    4AE5TWRP:
+    - [18.982, 10.75, 19.467, 11.072]
+    4AVM15C0:
+    - [18.703, 26.794, 19.188, 27.117]
+    4AVM19C0:
+    - [18.703, 27.201, 19.188, 27.523]
+    4AVM24C0:
+    - [18.703, 27.607, 19.188, 27.93]
+    CP1304X1:
+    - [9.72, 8.566, 10.044, 8.888]
+- {clau: condicions, pagina: 50, tarifa: 588, fotos: '', dades: d50768b5d94e52d3}
+13:
+- clau: b67ceb93ac81f4d9
+  pagina: 0
+  tarifa: 596
+  fotos: 4702eed007a738ac
+  taules:
+  - codis: [b67ceb93ac81f4d9]
+    rect: [0.75, 16.504, 20.249, 28.001]
+- clau: 5b537a1be26702f1
+  pagina: 1
+  tarifa: 597
+  fotos: c24749489a5c523b
+  taules:
+  - codis: [5b537a1be26702f1]
+    rect: [0.75, 20.418, 20.25, 28.018]
+- clau: b15539368070e391
+  pagina: 2
+  tarifa: 598
+  fotos: 80c4f36e40006bc8
+  taules:
+  - codis: [b15539368070e391]
+    rect: [0.75, 20.418, 20.25, 28.018]
+- clau: 911f2bbb0f368b22
+  pagina: 3
+  tarifa: 599
+  fotos: 9dd4bb01360cac75
+  taules:
+  - codis: [911f2bbb0f368b22]
+    rect: [0.75, 21.069, 20.25, 28.026]
+- clau: ff471dd97d777325
+  pagina: 4
+  tarifa: 600
+  fotos: 1f22bb5d3cc3b7a8
+  taules:
+  - codis: [ff471dd97d777325]
+    rect: [0.778, 19.1, 20.277, 28.001]
+- clau: e8fe7a975f7224ec
+  pagina: 5
+  tarifa: 601
+  fotos: 4aaec62f398b5353
+  taules:
+  - codis: [e8fe7a975f7224ec]
+    rect: [0.75, 24.303, 20.25, 28.018]
+- clau: 6fcda742c12942f0
+  pagina: 6
+  tarifa: 602
+  fotos: 327d527dc9eb7dd3
+  taules:
+  - codis: [6fcda742c12942f0]
+    rect: [0.75, 24.303, 20.25, 28.018]
+- clau: 898100bcdc9f6f1d
+  pagina: 7
+  tarifa: 603
+  fotos: 13f71eefe3f7ff68
+  taules:
+  - codis: [898100bcdc9f6f1d]
+    rect: [0.75, 23.001, 20.25, 28.018]
+- clau: bc5771af5826297c
+  pagina: 8
+  tarifa: 604
+  fotos: f181f2100d238f27
+  taules:
+  - codis: [bc5771af5826297c]
+    rect: [0.75, 24.303, 20.25, 28.018]
+- clau: 86412c4cadc84290
+  pagina: 9
+  tarifa: 605
+  fotos: 9d5c32a16de5f5e5
+  taules:
+  - codis: [86412c4cadc84290]
+    rect: [0.75, 25.606, 20.25, 28.018]
+- clau: 54e491dbf048171a
+  pagina: 10
+  tarifa: 606
+  fotos: b9517a1cd5c56b03
+  taules:
+  - codis: [54e491dbf048171a]
+    rect: [0.75, 25.61, 20.249, 28.018]
+- clau: f613015f5d5b8367
+  pagina: 11
+  tarifa: 609
+  fotos: 3c4ddfe3d87ecc82
+  taules:
+  - codis: [f613015f5d5b8367]
+    rect: [0.75, 25.61, 20.249, 28.018]
+- clau: d24b0d507c8d7189
+  pagina: 12
+  tarifa: 610
+  fotos: 982651163a4853a6
+  dades: ee44b638e8c7ebeb
+  preus:
+    '16000123':
+    - [10.914, 19.107, 11.398, 19.429]
+    '16000124':
+    - [4.674, 19.166, 5.158, 19.488]
+    160100R6:
+    - [9.906, 27.175, 10.391, 27.498]
+    - [4.538, 27.184, 5.023, 27.506]
+    1601KMEN:
+    - [9.779, 26.566, 10.509, 26.888]
+    160300R6:
+    - [9.906, 27.802, 10.391, 28.124]
+    '22111134':
+    - [3.209, 10.538, 3.694, 10.861]
+    '22111135':
+    - [8.467, 10.538, 8.791, 10.861]
+    '22222233':
+    - [17.822, 27.802, 18.146, 28.124]
+    '22222236':
+    - [13.318, 10.538, 13.803, 10.861]
+    '22222237':
+    - [17.822, 27.175, 18.146, 27.498]
+    '22222239':
+    - [17.738, 26.54, 18.223, 26.863]
+    '22222299':
+    - [17.738, 25.922, 18.223, 26.245]
+    '26568109':
+    - [18.127, 17.235, 18.612, 17.558]
+- clau: 9dfe0f003db14bc9
+  pagina: 13
+  tarifa: 613
+  fotos: 224bb33285658655
+  taules:
+  - codis: [9dfe0f003db14bc9]
+    rect: [0.75, 22.347, 20.249, 28.018]
+- clau: 95ecd394246edc40
+  pagina: 14
+  tarifa: 614
+  fotos: 60a378c1627b215a
+  taules:
+  - codis: [95ecd394246edc40]
+    rect: [0.75, 23.005, 20.25, 28.018]
+- clau: 53f6132d198cdad2
+  pagina: 15
+  tarifa: 615
+  fotos: dfb005860400e10b
+  taules:
+  - codis: [53f6132d198cdad2]
+    rect: [0.75, 24.949, 20.25, 28.018]
+- clau: 71a5cb5b19bdbeb7
+  pagina: 16
+  tarifa: 618
+  fotos: c1fbfb7cf9b90f93
+  taules:
+  - codis: [71a5cb5b19bdbeb7]
+    rect: [0.75, 24.299, 20.249, 28.018]
+- clau: d217d477790601a1
+  pagina: 17
+  tarifa: 619
+  fotos: 2f31e00f55f7d182
+  taules:
+  - codis: [d217d477790601a1]
+    rect: [0.75, 25.6, 20.25, 28.018]
+- clau: 4501dcf2cc4d8e11
+  pagina: 18
+  tarifa: 622
+  fotos: c67e28dfad7e35ba
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [4501dcf2cc4d8e11]
+    rect: [0.75, 24.955, 20.25, 28.018]
+- clau: 860d4635b256a781
+  pagina: 19
+  tarifa: 623
+  fotos: 11edd650f947a41d
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [860d4635b256a781]
+    rect: [0.75, 24.303, 20.249, 28.018]
+- clau: 32aa8eaede9b6e38
+  pagina: 20
+  tarifa: 624
+  fotos: bbc03de88e9ed34a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [32aa8eaede9b6e38]
+    rect: [0.75, 25.606, 20.25, 28.018]
+- clau: 082491f2eb9204ad
+  pagina: 21
+  tarifa: 625
+  fotos: c0d926b5fe784f06
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [082491f2eb9204ad]
+    rect: [0.75, 24.955, 20.249, 28.026]
+- clau: 51c53913871146d8
+  pagina: 22
+  tarifa: 626
+  fotos: 8fbe1da81bd7790b
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [51c53913871146d8]
+    rect: [0.799, 26.25, 20.298, 28.018]
+- clau: ad5d00df09ffa303
+  pagina: 23
+  tarifa: 627
+  fotos: 020fcf101383556f
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [ad5d00df09ffa303]
+    rect: [0.75, 24.955, 20.25, 28.018]
+- clau: 34cbcb0fa80e74a2
+  pagina: 24
+  tarifa: 630
+  fotos: c7d209cb4eb91090
+  taules:
+  - codis: [34cbcb0fa80e74a2]
+    rect: [0.75, 23.035, 20.249, 28.035]
+- clau: 7bc5f3e9665523ee
+  pagina: 25
+  tarifa: 631
+  fotos: f0d26de3bd09ff82
+  taules:
+  - codis: [7bc5f3e9665523ee]
+    rect: [0.75, 21.741, 20.249, 28.026]
+- clau: 5ae4b1fe912ef663
+  pagina: 26
+  tarifa: 632
+  fotos: 8cd1d0fadaf1f4d4
+  taules:
+  - codis: [5ae4b1fe912ef663]
+    rect: [0.75, 21.741, 20.249, 28.026]
+- clau: 0d78ea427c1f2561
+  pagina: 27
+  tarifa: 633
+  fotos: 913abb02ec3e51d5
+  taules:
+  - codis: [0d78ea427c1f2561]
+    rect: [0.75, 23.02, 20.249, 28.018]
+- clau: 8e331bf263c480c4
+  pagina: 28
+  tarifa: 636
+  fotos: 2e4b59daa00db857
+  taules:
+  - codis: [8e331bf263c480c4]
+    rect: [0.75, 21.741, 20.249, 28.026]
+- clau: 68466ecd9f79b756
+  pagina: 29
+  tarifa: 637
+  fotos: aaf5f0e5abf10c11
+  taules:
+  - codis: [68466ecd9f79b756]
+    rect: [0.75, 24.307, 20.249, 28.018]
+- clau: 1ce3ad36f0da64a3
+  pagina: 30
+  tarifa: 638
+  fotos: d879db208e4b3154
+  taules:
+  - codis: [1ce3ad36f0da64a3]
+    rect: [0.75, 23.658, 20.249, 28.035]
+- clau: 6c6f4f43bbe13a58
+  pagina: 31
+  tarifa: 641
+  fotos: 59f1c4ebb80aca08
+  taules:
+  - codis: [6c6f4f43bbe13a58]
+    rect: [0.75, 24.955, 20.249, 28.026]
+- clau: d5d427ecffa5d10c
+  pagina: 32
+  tarifa: 642
+  fotos: 379dbff1772c24dd
+  taules:
+  - codis: [d5d427ecffa5d10c]
+    rect: [0.75, 24.955, 20.249, 28.026]
+- clau: ce3809e62caef24b
+  pagina: 33
+  tarifa: 643
+  fotos: 8ffb93a7daf42bca
+  taules:
+  - codis: [ce3809e62caef24b]
+    rect: [0.75, 24.955, 20.249, 28.026]
+- clau: ff63f28be909ef0d
+  pagina: 34
+  tarifa: 644
+  fotos: d9ae6e0a2b36e59e
+  taules:
+  - codis: [ff63f28be909ef0d]
+    rect: [0.75, 24.955, 20.249, 28.026]
+- clau: 02c8b969a5369ec4
+  pagina: 35
+  tarifa: 645
+  fotos: 9ec0ecaaba321167
+  taules:
+  - codis: [02c8b969a5369ec4]
+    rect: [0.75, 25.61, 20.249, 28.018]
+- clau: 4f74ae7fe5d7570a
+  pagina: 36
+  tarifa: 646
+  fotos: 73defa6238c713a1
+  dades: 67acbe5161ab62b0
+  preus:
+    4A28000P:
+    - [8.678, 9.717, 9.409, 10.039]
+    4A28DJAY:
+    - [18.11, 27.607, 18.595, 27.93]
+    4A28EMS2:
+    - [19.287, 19.42, 20.017, 19.742]
+    4A28EMS3:
+    - [19.287, 20.038, 20.017, 20.36]
+    4A28MNEM:
+    - [5.368, 20.859, 6.098, 21.182]
+    4A28MNIV:
+    - [10.871, 20.859, 11.602, 21.182]
+    4A28MSAB:
+    - [19.067, 9.717, 19.958, 10.039]
+    4A28MSAI:
+    - [19.067, 10.327, 19.958, 10.649]
+- clau: 3df307171795e816
+  pagina: 37
+  tarifa: 649
+  fotos: 266dcb5add1dcc0a
+  taules:
+  - codis: [3df307171795e816]
+    rect: [0.798, 26.25, 20.297, 28.018]
+- clau: d1c2e476654bcff8
+  pagina: 38
+  tarifa: 650
+  fotos: a490ceae4ee02a2a
+  taules:
+  - codis: [d1c2e476654bcff8]
+    rect: [0.75, 24.303, 20.25, 28.018]
+- clau: 919969dd01dfe29d
+  pagina: 39
+  tarifa: 651
+  fotos: 0cf6e650cc346877
+  taules:
+  - codis: [919969dd01dfe29d]
+    rect: [0.75, 24.955, 20.25, 28.018]
+- clau: 15b1304d5c9fc91b
+  pagina: 40
+  tarifa: 652
+  fotos: 2f8450db2b331ea6
+  taules:
+  - codis: [15b1304d5c9fc91b]
+    rect: [0.75, 24.942, 20.249, 28.018]
+- clau: 5bfb98c66175b08b
+  pagina: 41
+  tarifa: 653
+  fotos: e514155dea50a665
+  taules:
+  - codis: [5bfb98c66175b08b]
+    rect: [0.75, 22.987, 20.249, 28.018]
+- clau: f52e78e7bac375b1
+  pagina: 42
+  tarifa: 654
+  fotos: 92294be424b5b28b
+  dades: e769dab2e6762046
+  preus:
+    '16000027':
+    - [13.276, 27.438, 13.761, 27.76]
+    '16000028':
+    - [14.275, 9.251, 14.599, 9.574]
+    '40130200':
+    - [9.271, 9.869, 9.756, 10.192]
+    410000DA:
+    - [19.524, 9.251, 19.848, 9.574]
+    410000EP:
+    - [19.118, 17.261, 19.603, 17.583]
+    41000ACB:
+    - [9.271, 9.26, 9.756, 9.582]
+    41000AVA:
+    - [12.615, 17.252, 12.939, 17.575]
+    '41030520':
+    - [19.355, 27.438, 19.679, 27.76]
+    '41223009':
+    - [7.044, 17.252, 7.368, 17.575]
+    420000EP:
+    - [19.118, 17.862, 19.603, 18.184]
+    42000AVA:
+    - [12.615, 17.854, 12.939, 18.176]
+    '42223009':
+    - [7.044, 17.854, 7.368, 18.176]
+    430000EP:
+    - [19.118, 18.472, 19.603, 18.794]
+    43000AVA:
+    - [12.615, 18.472, 12.939, 18.794]
+    440000EO:
+    - [19.118, 19.073, 19.603, 19.395]
+    44000AVA:
+    - [12.615, 19.081, 12.939, 19.404]
+    '49030200':
+    - [9.271, 10.479, 9.756, 10.801]
+    4D004500:
+    - [7.163, 24.398, 7.648, 24.721]
+    4D005500:
+    - [7.163, 25.617, 7.648, 25.94]
+    4D005600:
+    - [7.163, 26.828, 7.648, 27.151]
+    4I004500:
+    - [7.163, 25.008, 7.648, 25.33]
+    4I005500:
+    - [7.163, 26.219, 7.648, 26.541]
+    4I005600:
+    - [7.163, 27.438, 7.648, 27.76]
+- clau: 9e5044e41d0a2ef7
+  pagina: 43
+  tarifa: 655
+  fotos: 0da4759abfa82998
+  dades: 6ea0d4bc269dd96a
+  preus:
+    '918107':
+    - [7.764, 14.543, 8.249, 14.865]
+    '92146':
+    - [7.849, 12.714, 8.173, 13.037]
+    '92462':
+    - [7.849, 12.105, 8.173, 12.427]
+    '92491':
+    - [7.849, 13.324, 8.173, 13.646]
+    '95000':
+    - [7.849, 13.933, 8.173, 14.256]
+    '95016':
+    - [19.406, 27.311, 19.73, 27.633]
+    '95019':
+    - [19.406, 26.701, 19.73, 27.024]
+    '95030':
+    - [7.849, 26.083, 8.173, 26.406]
+    '96642':
+    - [19.49, 26.092, 19.653, 26.414]
+- clau: 12c7627f7ad9c46c
+  pagina: 44
+  tarifa: 656
+  fotos: 69a994d574d50fee
+  dades: b8845bcafe626c24
+  preus:
+    '95001':
+    - [18.195, 22.256, 18.519, 22.579]
+    '95160':
+    - [18.195, 10.572, 18.519, 10.895]
+    '95161':
+    - [18.195, 20.427, 18.519, 20.75]
+    '95250':
+    - [18.195, 11.173, 18.519, 11.496]
+    '95251':
+    - [18.195, 21.037, 18.519, 21.359]
+    '95360':
+    - [18.195, 11.791, 18.519, 12.114]
+    '95361':
+    - [18.195, 21.647, 18.519, 21.969]
+- clau: cf8074ea6fef24b7
+  pagina: 45
+  tarifa: 658
+  fotos: 966b9a43819eb879
+  dades: 492d17c64afee795
+  preus:
+    '16000008':
+    - [9.754, 27.099, 10.238, 27.422]
+    '16000012':
+    - [9.754, 27.785, 10.238, 28.107]
+    4005000P:
+    - [9.627, 9.04, 10.111, 9.362]
+    4A001707:
+    - [9.627, 18.751, 10.111, 19.073]
+    4A045914:
+    - [19.372, 18.065, 19.857, 18.388]
+    4A243999:
+    - [9.627, 18.065, 10.111, 18.388]
+    4A453999:
+    - [9.627, 17.379, 10.111, 17.702]
+    4A600897:
+    - [19.372, 9.04, 19.857, 9.362]
+    4A743999:
+    - [19.372, 17.379, 19.857, 17.702]
+- {clau: condicions, pagina: 46, tarifa: 660, fotos: '', dades: 592bc49f03904844}
+14:
+- clau: aaa3d7f047d5d0c4
+  pagina: 0
+  tarifa: 667
+  fotos: e3cfae0e789f92db
+  taules:
+  - codis: [aaa3d7f047d5d0c4]
+    rect: [0.75, 24.321, 20.249, 28.018]
+- clau: fa3081c0153ba8c8
+  pagina: 1
+  tarifa: 668
+  fotos: 6ec9a217292a759b
+  taules:
+  - codis: [fa3081c0153ba8c8]
+    rect: [0.75, 23.027, 20.249, 28.043]
+- clau: 38eb8c35dbc42deb
+  pagina: 2
+  tarifa: 671
+  fotos: ffc2b12444825784
+  taules:
+  - codis: [38eb8c35dbc42deb]
+    rect: [0.75, 21.731, 20.249, 28.043]
+- clau: d392be824bd596ea
+  pagina: 3
+  tarifa: 672
+  fotos: 794a1a17b8f9a249
+  taules:
+  - codis: [d392be824bd596ea]
+    rect: [0.75, 24.321, 20.249, 28.018]
+- clau: f5b1af71d661f4b6
+  pagina: 4
+  tarifa: 673
+  fotos: 1ac2eb4bfa397dc7
+  taules:
+  - codis: [f5b1af71d661f4b6]
+    rect: [0.75, 24.294, 20.249, 28.018]
+- clau: c0fa73692253ab54
+  pagina: 5
+  tarifa: 674
+  fotos: 19e20a52c444b906
+  taules:
+  - codis: [c0fa73692253ab54]
+    rect: [0.75, 25.609, 20.25, 28.018]
+- clau: 29de880f36151ae1
+  pagina: 6
+  tarifa: 675
+  fotos: f801d59998b214a2
+  taules:
+  - codis: [29de880f36151ae1]
+    rect: [0.75, 22.969, 20.249, 28.009]
+- clau: 10d67f69e16449dd
+  pagina: 7
+  tarifa: 680
+  fotos: 1a67229df3f4a936
+  taules:
+  - codis: [10d67f69e16449dd]
+    rect: [0.75, 15.119, 20.249, 28.035]
+- clau: 5302d13e6699d551
+  pagina: 8
+  tarifa: 681
+  fotos: df50abbc5d910767
+  taules:
+  - codis: [5302d13e6699d551]
+    rect: [0.75, 15.119, 20.249, 28.026]
+- clau: 570ed48f7067353c
+  pagina: 9
+  tarifa: 682
+  fotos: e53549cedbc63a88
+  taules:
+  - codis: [570ed48f7067353c]
+    rect: [0.75, 15.119, 20.249, 28.035]
+- clau: 20f0f08a933af720
+  pagina: 10
+  tarifa: 683
+  fotos: 11188e8582fb906f
+  taules:
+  - codis: [20f0f08a933af720]
+    rect: [0.75, 15.119, 20.249, 28.026]
+- clau: 8304536731ef0bc8
+  pagina: 11
+  tarifa: 684
+  fotos: 7527d5cea7fce51c
+  taules:
+  - codis: [8304536731ef0bc8]
+    rect: [0.75, 15.119, 20.249, 28.018]
+- clau: 6f09c80e6033b88e
+  pagina: 12
+  tarifa: 685
+  fotos: f0797a39514b33e6
+  taules:
+  - codis: [6f09c80e6033b88e]
+    rect: [0.75, 20.977, 20.249, 28.018]
+- clau: 745577e47ce36043
+  pagina: 13
+  tarifa: 686
+  fotos: d8c58a36aed449aa
+  taules:
+  - codis: [745577e47ce36043]
+    rect: [0.75, 19.134, 20.249, 28.018]
+- clau: aeafc5a12e869c3e
+  pagina: 14
+  tarifa: 687
+  fotos: 8ba6767a8c6bfd66
+  taules:
+  - codis: [aeafc5a12e869c3e]
+    rect: [0.75, 19.157, 20.249, 28.043]
+- clau: 044f8a521cf2a293
+  pagina: 15
+  tarifa: 688
+  fotos: 4d5de570ac052b4e
+  taules:
+  - codis: [044f8a521cf2a293]
+    rect: [0.75, 22.308, 20.25, 28.009]
+- clau: 2eb3266b6e6e263d
+  pagina: 16
+  tarifa: 689
+  fotos: 696e48098969fec7
+  taules:
+  - codis: [2eb3266b6e6e263d]
+    rect: [0.75, 22.301, 20.249, 28.018]
+- clau: c6eedea8df0705f5
+  pagina: 17
+  tarifa: 690
+  fotos: 3becfd3901119748
+  taules:
+  - codis: [c6eedea8df0705f5]
+    rect: [0.75, 21.704, 20.25, 28.043]
+- clau: 0d45773a35c5fb2a
+  pagina: 18
+  tarifa: 691
+  fotos: 8d0237861a453729
+  taules:
+  - codis: [0d45773a35c5fb2a]
+    rect: [0.77, 19.061, 20.31, 28.018]
+- clau: 4f7890aa13993ba5
+  pagina: 19
+  tarifa: 696
+  fotos: 2e6ce67ec71a8823
+  taules:
+  - codis: [4f7890aa13993ba5]
+    rect: [0.75, 22.331, 20.25, 28.043]
+- clau: 3bb2cd7c51a08d9d
+  pagina: 20
+  tarifa: 697
+  fotos: 437ef48ede3b12dc
+  taules:
+  - codis: [3bb2cd7c51a08d9d]
+    rect: [0.75, 23.016, 20.25, 28.026]
+- clau: bcbebaaffdfaaf58
+  pagina: 21
+  tarifa: 698
+  fotos: 99b4126132a6ed8e
+  taules:
+  - codis: [bcbebaaffdfaaf58]
+    rect: [0.75, 21.712, 20.249, 28.018]
+- clau: 45062aa3d2b15207
+  pagina: 22
+  tarifa: 699
+  fotos: dbc59d4dfd97fb78
+  taules:
+  - codis: [45062aa3d2b15207]
+    rect: [0.75, 24.321, 20.249, 28.035]
+- clau: e6a37624220b5a51
+  pagina: 23
+  tarifa: 700
+  fotos: 0fe5bd12b6a2dc3b
+  taules:
+  - codis: [e6a37624220b5a51]
+    rect: [0.75, 23.019, 20.25, 28.018]
+- clau: 1b9e343b483636b9
+  pagina: 24
+  tarifa: 703
+  fotos: 712d7c1cf73cbcf0
+  taules:
+  - codis: [1b9e343b483636b9]
+    rect: [0.75, 19.08, 20.25, 28.026]
+- clau: 9594823a579ccb26
+  pagina: 25
+  tarifa: 704
+  fotos: 6ccf1645d4e1bd8e
+  taules:
+  - codis: [9594823a579ccb26]
+    rect: [0.75, 15.219, 20.29, 28.035]
+- clau: 37f984c5cfd954d2
+  pagina: 26
+  tarifa: 705
+  fotos: a8ba0e538a650eaa
+  taules:
+  - codis: [37f984c5cfd954d2]
+    rect: [0.75, 25.602, 20.29, 28.018]
+- clau: 4b57f36018ffadee
+  pagina: 27
+  tarifa: 706
+  fotos: 165851bcfbb41af7
+  taules:
+  - codis: [4b57f36018ffadee]
+    rect: [0.75, 24.31, 20.29, 28.018]
+- clau: 28566998b9ab4fdc
+  pagina: 28
+  tarifa: 707
+  fotos: 6d957b1da252d367
+  taules:
+  - codis: [28566998b9ab4fdc]
+    rect: [0.75, 16.494, 20.25, 28.051]
+- clau: 8e35bac176632fbc
+  pagina: 29
+  tarifa: 708
+  fotos: 74f8c5f446f9c90b
+  taules:
+  - codis: [8e35bac176632fbc]
+    rect: [0.75, 17.648, 20.249, 28.043]
+- clau: 7b41c1db5b0b0f39
+  pagina: 30
+  tarifa: 709
+  fotos: 27da69c5ea59a53d
+  taules:
+  - codis: [7b41c1db5b0b0f39]
+    rect: [0.75, 10.718, 20.249, 28.043]
+- clau: ad7501a753451823
+  pagina: 31
+  tarifa: 710
+  fotos: 10e670be9ad2632a
+  taules:
+  - codis: [ad7501a753451823]
+    rect: [0.75, 10.718, 20.249, 28.043]
+- clau: c899c6d242fef014
+  pagina: 32
+  tarifa: 711
+  fotos: ed31561f59a76fd1
+  taules:
+  - codis: [c899c6d242fef014]
+    rect: [0.75, 17.548, 20.249, 28.043]
+- clau: 4d7e9eb468726ca4
+  pagina: 33
+  tarifa: 715
+  fotos: 986e1acc8ad2f02a
+  taules:
+  - codis: [4d7e9eb468726ca4]
+    rect: [0.77, 20.409, 20.31, 28.018]
+- clau: 8001639709e912d9
+  pagina: 34
+  tarifa: 716
+  fotos: 24c25fba1996cb93
+  taules:
+  - codis: [8001639709e912d9]
+    rect: [0.77, 19.745, 20.31, 28.009]
+- clau: 3abdf2a696dccfbc
+  pagina: 35
+  tarifa: 717
+  fotos: 7668fe7ce9e735f9
+  taules:
+  - codis: [3abdf2a696dccfbc]
+    rect: [0.77, 20.392, 20.215, 28.018]
+- clau: 9d57f1c7dde0807d
+  pagina: 36
+  tarifa: 720
+  fotos: 61d30609662a5051
+  taules:
+  - codis: [9d57f1c7dde0807d]
+    rect: [0.75, 25.063, 20.249, 28.145]
+- clau: 3dc35e8b54dd0d5c
+  pagina: 37
+  tarifa: 721
+  fotos: 7656d73ec66b922c
+  taules:
+  - codis: [3dc35e8b54dd0d5c]
+    rect: [0.75, 25.61, 20.249, 28.018]
+- clau: b84c2cab5b892340
+  pagina: 38
+  tarifa: 722
+  fotos: e94d1df0bbc38108
+  taules:
+  - codis: [b84c2cab5b892340]
+    rect: [0.75, 23.035, 20.249, 28.068]
+- clau: fae6e5e7b032ea96
+  pagina: 39
+  tarifa: 725
+  fotos: e98ad861555b87db
+  taules:
+  - codis: [fae6e5e7b032ea96]
+    rect: [0.75, 22.333, 20.249, 28.018]
+- clau: 52619f9d02b25b91
+  pagina: 40
+  tarifa: 726
+  fotos: 5d0708d05efd8f1d
+  taules:
+  - codis: [52619f9d02b25b91]
+    rect: [0.728, 24.292, 20.227, 28.018]
+- clau: 774a1e9ebab24822
+  pagina: 41
+  tarifa: 727
+  fotos: 00c9bbaaa811ad3c
+  taules:
+  - codis: [774a1e9ebab24822]
+    rect: [0.728, 24.291, 20.228, 28.018]
+- clau: 5370c5cd21cff097
+  pagina: 42
+  tarifa: 728
+  fotos: 74fac7642f1940f1
+  dades: 7da25d70cf8bde81
+  preus:
+    '42130200':
+    - [19.372, 25.838, 19.857, 26.16]
+    4A00206E:
+    - [9.169, 9.277, 9.654, 9.599]
+    4A00207E:
+    - [19.101, 9.277, 19.586, 9.599]
+    4A00600L:
+    - [9.627, 26.422, 10.111, 26.744]
+    4A00700L:
+    - [9.627, 27.04, 10.111, 27.362]
+    4A00800L:
+    - [9.627, 27.675, 10.111, 27.997]
+    4A02106E:
+    - [9.169, 8.066, 9.654, 8.388]
+    4A02107E:
+    - [19.101, 8.066, 19.586, 8.388]
+    4A05500L:
+    - [9.627, 25.821, 10.111, 26.143]
+    4A06106E:
+    - [9.169, 8.676, 9.654, 8.998]
+    4A06107E:
+    - [19.101, 8.676, 19.586, 8.998]
+    4A08006E:
+    - [9.169, 7.465, 9.654, 7.787]
+    4A08007E:
+    - [19.101, 7.465, 19.586, 7.787]
+    4A500000:
+    - [19.101, 17.015, 19.586, 17.338]
+    4A510000:
+    - [19.101, 16.414, 19.586, 16.737]
+    4A600000:
+    - [9.169, 17.015, 9.654, 17.338]
+    4A610000:
+    - [9.169, 16.414, 9.654, 16.737]
+    4A700000:
+    - [19.101, 17.625, 19.586, 17.947]
+    4A710000:
+    - [19.101, 18.226, 19.586, 18.548]
+    4A800000:
+    - [9.169, 17.625, 9.654, 17.947]
+    4A810000:
+    - [9.169, 18.226, 9.654, 18.548]
+- clau: 40d93491978600ed
+  pagina: 43
+  tarifa: 729
+  fotos: cf6a7ab9279a0018
+  dades: 4a274540004bef1f
+  preus:
+    '16000028':
+    - [18.5, 6.788, 18.824, 7.11]
+    40R0000R:
+    - [10.414, 6.788, 10.738, 7.11]
+    42AD000R:
+    - [10.414, 8.625, 10.738, 8.947]
+    4A012062:
+    - [12.344, 18.353, 12.829, 18.675]
+    4A608140:
+    - [8.746, 27.014, 9.231, 27.337]
+    4A702062:
+    - [18.847, 18.362, 19.332, 18.684]
+    4A902062:
+    - [5.842, 18.345, 6.327, 18.667]
+    4EV0000R:
+    - [10.414, 7.414, 10.738, 7.736]
+    4MA0000R:
+    - [10.414, 8.024, 10.738, 8.346]
+    CP131001:
+    - [18.398, 27.624, 18.722, 27.946]
+    CP161001:
+    - [18.398, 27.014, 18.722, 27.337]
+- {clau: condicions, pagina: 44, tarifa: 731, fotos: '', dades: 337907000dd9fea5}
+15:
+- clau: e3a9df9b2890ff8b
+  pagina: 0
+  tarifa: 738
+  fotos: f589dd574662f836
+  taules:
+  - codis: [e3a9df9b2890ff8b]
+    rect: [0.75, 23.167, 20.249, 28.204]
+- clau: 232cdad5684796f8
+  pagina: 1
+  tarifa: 739
+  fotos: c5f76718d65fa8a3
+  taules:
+  - codis: [232cdad5684796f8]
+    rect: [0.75, 23.167, 20.249, 28.204]
+- clau: 97efef1962ae7f3d
+  pagina: 2
+  tarifa: 742
+  fotos: 87e2488f07b6a356
+  taules:
+  - codis: [97efef1962ae7f3d]
+    rect: [0.75, 25.958, 20.249, 28.373]
+- clau: 5db9be89b126daf7
+  pagina: 3
+  tarifa: 743
+  fotos: 1ce45b50a54df47e
+  taules:
+  - codis: [5db9be89b126daf7]
+    rect: [0.75, 25.958, 20.249, 28.373]
+- clau: bfaa4a251dc80dea
+  pagina: 4
+  tarifa: 744
+  fotos: 5933f07b070c277b
+  taules:
+  - codis: [bfaa4a251dc80dea]
+    rect: [0.75, 25.29, 20.249, 28.373]
+- clau: 5390c1f0db625d12
+  pagina: 5
+  tarifa: 747
+  fotos: 751260c95ca19f75
+  taules:
+  - codis: [5390c1f0db625d12]
+    rect: [0.75, 24.549, 20.249, 28.255]
+- clau: 74d7bd46e4d09168
+  pagina: 6
+  tarifa: 748
+  fotos: 0a91b1d211bb9b52
+  taules:
+  - codis: [74d7bd46e4d09168]
+    rect: [0.75, 24.549, 20.249, 28.255]
+- clau: 493b7733bb22f221
+  pagina: 7
+  tarifa: 749
+  fotos: 63eb06c862c75dd7
+  taules:
+  - codis: [493b7733bb22f221]
+    rect: [0.75, 24.549, 20.249, 28.255]
+- clau: 07e3aecd0b9fe91a
+  pagina: 8
+  tarifa: 750
+  fotos: 9b8b6ecf27eac34a
+  taules:
+  - codis: [07e3aecd0b9fe91a]
+    rect: [0.75, 25.017, 20.249, 28.077]
+- clau: 7ad5826334f4103f
+  pagina: 9
+  tarifa: 753
+  fotos: 9a68bf192c1e5091
+  taules:
+  - codis: [7ad5826334f4103f]
+    rect: [0.75, 19.369, 20.25, 28.263]
+- clau: 1a3d2ef999e51074
+  pagina: 10
+  tarifa: 754
+  fotos: 8153c48b175871ac
+  taules:
+  - codis: [1a3d2ef999e51074]
+    rect: [0.75, 26.186, 20.249, 27.958]
+- clau: 84029dc2a9f005e9
+  pagina: 11
+  tarifa: 756
+  fotos: d0e9ea9a31b78dd2
+  taules:
+  - codis: [84029dc2a9f005e9]
+    rect: [0.75, 25.249, 20.25, 28.314]
+- clau: 45f7de9bf813b621
+  pagina: 12
+  tarifa: 761
+  fotos: 3f1105527b3b0113
+  taules:
+  - codis: [45f7de9bf813b621]
+    rect: [0.75, 25.607, 20.249, 28.018]
+- clau: 1c3a85b4c8ad21f2
+  pagina: 13
+  tarifa: 762
+  fotos: 708df76ca9f67a61
+  taules:
+  - codis: [1c3a85b4c8ad21f2]
+    rect: [0.75, 25.607, 20.249, 28.018]
+- clau: 3aabd811de925273
+  pagina: 14
+  tarifa: 763
+  fotos: f1216578da86b47f
+  taules:
+  - codis: [3aabd811de925273]
+    rect: [0.75, 25.607, 20.249, 28.018]
+- clau: 7294039f6044de5b
+  pagina: 15
+  tarifa: 764
+  fotos: 884febe1f2d26126
+  taules:
+  - codis: [7294039f6044de5b]
+    rect: [0.75, 25.607, 20.249, 28.018]
+- clau: c6cd16832bd7777b
+  pagina: 16
+  tarifa: 765
+  fotos: 845c8960b9a09321
+  taules:
+  - codis: [c6cd16832bd7777b]
+    rect: [0.75, 24.96, 20.249, 28.018]
+- clau: 7572b117ab1d0956
+  pagina: 17
+  tarifa: 766
+  fotos: d1be3f835980ef03
+  taules:
+  - codis: [7572b117ab1d0956]
+    rect: [0.75, 24.96, 20.249, 28.018]
+- clau: f1cfc1e170747179
+  pagina: 18
+  tarifa: 771
+  fotos: 9bea3907cb25fed5
+  taules:
+  - codis: [f1cfc1e170747179]
+    rect: [0.75, 24.96, 20.25, 28.018]
+- clau: 6042dab666eab99a
+  pagina: 19
+  tarifa: 772
+  fotos: 9ac97cc378160cfe
+  taules:
+  - codis: [6042dab666eab99a]
+    rect: [0.75, 24.312, 20.249, 28.018]
+- clau: ca37e058ae757aa7
+  pagina: 20
+  tarifa: 773
+  fotos: 0afae19f173efbae
+  taules:
+  - codis: [ca37e058ae757aa7]
+    rect: [0.75, 22.362, 20.249, 28.018]
+- clau: ce59e9e428612ba3
+  pagina: 21
+  tarifa: 775
+  fotos: 69c584f3265cbad1
+  taules:
+  - codis: [ce59e9e428612ba3]
+    rect: [0.75, 25.781, 20.249, 28.195]
+- clau: 4284bf45e53ea988
+  pagina: 22
+  tarifa: 779
+  fotos: 8dc3d7e739b24189
+  taules:
+  - codis: [4284bf45e53ea988]
+    rect: [0.75, 21.07, 20.249, 28.035]
+- clau: 31c337ea4331e488
+  pagina: 23
+  tarifa: 780
+  fotos: b12fbda6d03bea88
+  taules:
+  - codis: [31c337ea4331e488]
+    rect: [0.75, 21.07, 20.249, 28.035]
+- clau: 58f844658366aafb
+  pagina: 24
+  tarifa: 784
+  fotos: aedd1d81051330f6
+  taules:
+  - codis: [58f844658366aafb]
+    rect: [0.75, 21.07, 20.249, 28.035]
+- clau: 0496559854e04eb5
+  pagina: 25
+  tarifa: 785
+  fotos: eb967921137826c4
+  taules:
+  - codis: [0496559854e04eb5]
+    rect: [0.75, 21.07, 20.249, 28.035]
+- clau: 8fe629fee203a446
+  pagina: 26
+  tarifa: 786
+  fotos: 99288090ac0e2cda
+  taules:
+  - codis: [8fe629fee203a446]
+    rect: [0.75, 21.07, 20.249, 28.035]
+- clau: 6aae11c2d514fdb2
+  pagina: 27
+  tarifa: 791
+  fotos: bbd180cae7400381
+  taules:
+  - codis: [6aae11c2d514fdb2]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: b3e5368753cb3bb0
+  pagina: 28
+  tarifa: 792
+  fotos: 1ea93fa3b7a92325
+  taules:
+  - codis: [b3e5368753cb3bb0]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: ec36a4fe797754ae
+  pagina: 29
+  tarifa: 793
+  fotos: ca26c7207fda48f2
+  taules:
+  - codis: [ec36a4fe797754ae]
+    rect: [0.75, 25.58, 20.249, 28.009]
+- clau: c93dea5a955c8eae
+  pagina: 30
+  tarifa: 794
+  fotos: 331fcce677223d56
+  taules:
+  - codis: [c93dea5a955c8eae]
+    rect: [0.75, 26.519, 20.249, 28.263]
+- clau: f09c6e73ace9ecc6
+  pagina: 31
+  tarifa: 797
+  fotos: dcf14796c0e0c5d1
+  taules:
+  - codis: [f09c6e73ace9ecc6]
+    rect: [0.75, 24.208, 20.249, 28.018]
+- clau: 7ea4eba43e49e9e3
+  pagina: 32
+  tarifa: 798
+  fotos: 4c10fe4da86648b0
+  taules:
+  - codis: [7ea4eba43e49e9e3]
+    rect: [0.75, 26.311, 20.249, 28.051]
+- clau: 6bc8fbe20cf9da4f
+  pagina: 33
+  tarifa: 799
+  fotos: 0f76adc3d27f853a
+  taules:
+  - codis: [6bc8fbe20cf9da4f]
+    rect: [0.75, 23.511, 20.249, 28.001]
+- clau: c8eb1b32f3da57f2
+  pagina: 34
+  tarifa: 804
+  fotos: 8903ba7502504df0
+  taules:
+  - codis: [c8eb1b32f3da57f2]
+    rect: [0.75, 23.507, 20.249, 28.009]
+- clau: 56b9444f0922edd7
+  pagina: 35
+  tarifa: 805
+  fotos: 02e0792f06c3ec35
+  taules:
+  - codis: [56b9444f0922edd7]
+    rect: [0.75, 25.573, 20.249, 28.001]
+- clau: 461e34a9c400133b
+  pagina: 36
+  tarifa: 806
+  fotos: 2f6c1a71736a588e
+  taules:
+  - codis: [461e34a9c400133b]
+    rect: [0.75, 25.59, 20.25, 27.924]
+- clau: b7117ca41867d5f1
+  pagina: 37
+  tarifa: 807
+  fotos: 0a5a90bf675ebe55
+  taules:
+  - codis: [b7117ca41867d5f1]
+    rect: [0.75, 24.211, 20.25, 28.018]
+- clau: b15ef054048a33ac
+  pagina: 38
+  tarifa: 808
+  fotos: b64d2bb8d26e8c6e
+  taules:
+  - codis: [b15ef054048a33ac]
+    rect: [0.75, 23.519, 20.25, 28.018]
+- clau: 927f31efda4dfcfd
+  pagina: 39
+  tarifa: 810
+  fotos: 86607744a5a74d10
+  taules:
+  - codis: [927f31efda4dfcfd]
+    rect: [0.75, 22.116, 20.25, 27.992]
+- clau: a1ae6c544c13a659
+  pagina: 40
+  tarifa: 811
+  fotos: 1ca41ed85e123088
+  dades: 976b0ef12e995fb2
+  preus:
+    '10105110':
+    - [19.05, 24.785, 19.586, 25.142]
+    - [19.05, 24.785, 19.586, 25.142]
+    '10164400':
+    - [19.05, 25.886, 19.586, 26.242]
+    - [19.05, 25.886, 19.586, 26.242]
+    '10289300':
+    - [19.05, 27.537, 19.586, 27.893]
+    - [19.05, 27.537, 19.586, 27.893]
+    '10449110':
+    - [19.05, 24.235, 19.586, 24.591]
+    - [19.05, 24.235, 19.586, 24.591]
+    '10644300':
+    - [19.05, 26.987, 19.586, 27.343]
+    - [19.05, 26.987, 19.586, 27.343]
+    '10679300':
+    - [19.05, 26.436, 19.586, 26.793]
+    - [19.05, 26.436, 19.586, 26.793]
+    '10794110':
+    - [19.05, 23.685, 19.586, 24.041]
+    - [19.05, 23.685, 19.586, 24.041]
+    '10817410':
+    - [19.05, 23.1, 19.586, 23.457]
+    - [19.05, 23.1, 19.586, 23.457]
+    '10994110':
+    - [19.05, 25.336, 19.586, 25.692]
+    - [19.05, 25.336, 19.586, 25.692]
+    10F60400:
+    - [18.669, 11.67, 19.205, 12.027]
+    10F60800:
+    - [18.669, 12.221, 19.205, 12.577]
+    10F61200:
+    - [18.669, 12.779, 19.205, 13.136]
+    10F61600:
+    - [18.669, 13.338, 19.205, 13.695]
+    10F6AE45:
+    - [18.669, 13.906, 19.205, 14.262]
+    10F6AE90:
+    - [18.669, 14.456, 19.205, 14.812]
+    10F80400:
+    - [18.669, 11.67, 19.205, 12.027]
+    10F80800:
+    - [18.669, 12.221, 19.205, 12.577]
+    10F81200:
+    - [18.669, 12.779, 19.205, 13.136]
+    10F81600:
+    - [18.669, 13.338, 19.205, 13.695]
+    10F8AE45:
+    - [18.669, 13.906, 19.205, 14.262]
+    10F8AE90:
+    - [18.669, 14.456, 19.205, 14.812]
+    10FA0400:
+    - [18.669, 11.67, 19.205, 12.027]
+    10FA0800:
+    - [18.669, 12.221, 19.205, 12.577]
+    10FA1200:
+    - [18.669, 12.779, 19.205, 13.136]
+    10FA1600:
+    - [18.669, 13.338, 19.205, 13.695]
+    10FAAE45:
+    - [18.669, 13.906, 19.205, 14.262]
+    10FAAE90:
+    - [18.669, 14.456, 19.205, 14.812]
+    10FR0400:
+    - [18.669, 11.67, 19.205, 12.027]
+    10FR0800:
+    - [18.669, 12.221, 19.205, 12.577]
+    10FR1200:
+    - [18.669, 12.779, 19.205, 13.136]
+    10FR1600:
+    - [18.669, 13.338, 19.205, 13.695]
+    10FRAE45:
+    - [18.669, 13.906, 19.205, 14.262]
+    10FRAE90:
+    - [18.669, 14.456, 19.205, 14.812]
+- clau: cb44990459fff36d
+  pagina: 41
+  tarifa: 812
+  fotos: c87f2ca8be13494d
+  dades: 8fcd9c0657582120
+  preus:
+    4A027000:
+    - [13.098, 27.565, 13.422, 27.887]
+    4A085021:
+    - [6.35, 27.531, 6.674, 27.853]
+    4A120300:
+    - [19.524, 27.582, 20.009, 27.904]
+    4ATER100:
+    - [7.984, 10.496, 8.308, 10.818]
+    CP1102X1:
+    - [14.927, 11.08, 15.251, 11.403]
+    CP1106X1:
+    - [14.927, 11.639, 15.251, 11.961]
+    CP1110X1:
+    - [14.927, 12.206, 15.251, 12.529]
+    CP111501:
+    - [14.927, 12.774, 15.251, 13.096]
+    CP120201:
+    - [19.753, 11.08, 20.077, 11.403]
+    CP1206X1:
+    - [19.753, 11.639, 20.077, 11.961]
+    CP1210X1:
+    - [19.753, 12.206, 20.077, 12.529]
+    CP121501:
+    - [19.753, 12.774, 20.077, 13.096]
+    CP1306X1:
+    - [19.753, 13.917, 20.077, 14.239]
+    CP131001:
+    - [19.753, 14.484, 20.077, 14.806]
+    CP131501:
+    - [19.753, 15.051, 20.077, 15.373]
+    CP141001:
+    - [14.927, 16.186, 15.251, 16.508]
+    CP141501:
+    - [14.927, 16.753, 15.251, 17.075]
+    CP161001:
+    - [19.753, 16.186, 20.077, 16.508]
+    CP161501:
+    - [19.753, 16.753, 20.077, 17.075]
+    CP230651:
+    - [14.927, 13.917, 15.251, 14.239]
+    CP231001:
+    - [14.927, 14.484, 15.251, 14.806]
+    CP231501:
+    - [14.927, 15.051, 15.251, 15.373]
+- clau: 3321f4fc50e1f9d4
+  pagina: 42
+  tarifa: 813
+  fotos: 951d82359efffc07
+  dades: 5bf79ab739a4f7f9
+  preus:
+    4A026021:
+    - [9.296, 27.497, 9.781, 27.819]
+    4A066021:
+    - [19.118, 26.727, 19.603, 27.049]
+    4A096021:
+    - [19.448, 16.524, 19.933, 16.847]
+    4A117000:
+    - [9.948, 6.635, 10.433, 6.958]
+    4A526021:
+    - [19.118, 27.497, 19.603, 27.819]
+    4A536021:
+    - [9.296, 26.727, 9.781, 27.049]
+    4A575021:
+    - [19.524, 15.923, 19.848, 16.245]
+    4A795021:
+    - [9.982, 17.117, 10.306, 17.439]
+    '93085':
+    - [9.982, 16.499, 10.306, 16.821]
+    '95160':
+    - [19.092, 6.635, 19.416, 6.958]
+    '96107':
+    - [9.982, 15.889, 10.306, 16.212]
+- {clau: condicions, pagina: 43, tarifa: 815, fotos: '', dades: 2d9ce9d742009edd}
+16:
+- clau: 8904e966492ab67d
+  pagina: 0
+  tarifa: 822
+  fotos: 464e1ed02411c52a
+  taules:
+  - codis: [8904e966492ab67d]
+    rect: [0.75, 23.649, 20.249, 28.018]
+- clau: 7ea3832e68358c38
+  pagina: 1
+  tarifa: 823
+  fotos: 3e31070a97d6d3c1
+  taules:
+  - codis: [7ea3832e68358c38]
+    rect: [0.75, 23.649, 20.249, 28.018]
+- clau: 82934514279fea3a
+  pagina: 2
+  tarifa: 824
+  fotos: b776a8a13d756d43
+  taules:
+  - codis: [5073595ed7279e5b]
+    rect: [0.75, 9.874, 20.249, 12.278]
+  - codis: [dcf594d88839c5fe]
+    rect: [0.75, 23.009, 20.249, 28.035]
+- clau: dbe9e746d3661e0e
+  pagina: 3
+  tarifa: 825
+  fotos: ecf88d117821f74a
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [dbe9e746d3661e0e]
+    rect: [0.778, 24.963, 20.277, 28.018]
+- clau: f64a451d257ee022
+  pagina: 4
+  tarifa: 826
+  fotos: 0e61163a0c4023ac
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [f64a451d257ee022]
+    rect: [0.778, 25.609, 20.277, 28.018]
+- clau: 4c53e24ffdce33ea
+  pagina: 5
+  tarifa: 829
+  fotos: 30ca81022fcbde3c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 2
+  taules:
+  - codis: [4c53e24ffdce33ea]
+    rect: [0.747, 24.318, 20.247, 28.018]
+- clau: 4d7c3214a7ee276b
+  pagina: 6
+  tarifa: 830
+  fotos: f75ae8b7a7842c26
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [4d7c3214a7ee276b]
+    rect: [0.747, 21.73, 20.247, 28.018]
+- clau: 80e05a1990950d44
+  pagina: 7
+  tarifa: 831
+  fotos: ae3e64c38bf3858c
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [80e05a1990950d44]
+    rect: [0.747, 24.311, 20.247, 28.018]
+- clau: fef2e657fafbceee
+  pagina: 8
+  tarifa: 832
+  fotos: d4a3657654f0f4b1
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [fef2e657fafbceee]
+    rect: [0.747, 24.958, 20.247, 28.018]
+- clau: 10dc2b4ef0c8f262
+  pagina: 9
+  tarifa: 835
+  fotos: c68732660d52667c
+  taules:
+  - codis: [10dc2b4ef0c8f262]
+    rect: [0.747, 22.349, 20.247, 28.018]
+- clau: 09dab6b40b4af77d
+  pagina: 10
+  tarifa: 836
+  fotos: f7657c2319213842
+  taules:
+  - codis: [09dab6b40b4af77d]
+    rect: [0.747, 24.958, 20.246, 28.026]
+- clau: 2dd5c1d4d197f714
+  pagina: 11
+  tarifa: 837
+  fotos: b9773093082e98ba
+  dades: 62a6ef294f46687c
+  preus:
+    DF011100:
+    - [4.326, 12.627, 4.862, 12.983]
+    DF041400:
+    - [9.347, 12.627, 9.705, 12.983]
+    DF101010:
+    - [14.182, 13.939, 14.54, 14.296]
+    DF141410:
+    - [14.182, 14.701, 14.54, 15.058]
+    DF25N200:
+    - [4.411, 13.279, 4.769, 13.635]
+    DQ044000:
+    - [8.365, 25.564, 8.901, 25.92]
+    DQ066000:
+    - [8.365, 26.208, 8.901, 26.564]
+    DQ088000:
+    - [8.365, 26.851, 8.901, 27.207]
+    DQ100100:
+    - [8.365, 27.495, 8.901, 27.851]
+    DT021200:
+    - [18.339, 26.208, 18.875, 26.564]
+    DT031300:
+    - [18.339, 26.851, 18.875, 27.207]
+    DT041400:
+    - [18.339, 27.495, 18.875, 27.851]
+    DTV11000:
+    - [18.432, 25.564, 18.79, 25.92]
+    PS081700:
+    - [19.143, 13.287, 19.679, 13.644]
+    PS101800:
+    - [19.143, 13.931, 19.679, 14.287]
+    PS141010:
+    - [19.143, 14.701, 19.679, 15.058]
+- clau: 1ee420ce1ffefb63
+  pagina: 12
+  tarifa: 840
+  fotos: a62e2de2cb292a62
+  taules:
+  - codis: [1ee420ce1ffefb63]
+    rect: [0.747, 24.318, 20.246, 28.018]
+- clau: e1d4199bdb69d847
+  pagina: 13
+  tarifa: 841
+  fotos: c1fac863d39dfea3
+  taules:
+  - codis: [e1d4199bdb69d847]
+    rect: [0.778, 25.609, 20.277, 28.018]
+- clau: db3212f5111bdc6f
+  pagina: 14
+  tarifa: 843
+  fotos: 788463819af2f0c8
+  taules:
+  - codis: [db3212f5111bdc6f]
+    rect: [0.747, 23.674, 20.246, 28.018]
+- clau: 498bc7198afefe99
+  pagina: 15
+  tarifa: 846
+  fotos: 0628d0f759519dda
+  taules:
+  - codis: [498bc7198afefe99]
+    rect: [0.747, 23.719, 20.246, 28.068]
+- clau: bfa74449dfbfa663
+  pagina: 16
+  tarifa: 847
+  fotos: b94c7baa3d9260b0
+  taules:
+  - codis: [bfa74449dfbfa663]
+    rect: [0.778, 26.253, 20.277, 28.018]
+- clau: 7e6df1ae218b7d9b
+  pagina: 17
+  tarifa: 850
+  fotos: 83c0fc202e59ec59
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 5
+  taules:
+  - codis: [7e6df1ae218b7d9b]
+    rect: [0.75, 24.953, 20.249, 28.018]
+- clau: 68d043a92a150403
+  pagina: 18
+  tarifa: 851
+  fotos: e74f7b98e2f34956
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: SERIE 8
+  taules:
+  - codis: [68d043a92a150403]
+    rect: [0.75, 24.937, 20.249, 28.018]
+- clau: ae6ba87459f217bb
+  pagina: 19
+  tarifa: 854
+  fotos: 2ed38dc9d131f386
+  taules:
+  - codis: [ae6ba87459f217bb]
+    rect: [0.747, 24.963, 20.246, 28.018]
+- clau: ddea9f6651e44853
+  pagina: 20
+  tarifa: 855
+  fotos: bf32a9a87b660f6a
+  taules:
+  - codis: [ddea9f6651e44853]
+    rect: [0.747, 25.604, 20.247, 28.018]
+- clau: 34d7c2cf1fc53ce1
+  pagina: 21
+  tarifa: 856
+  fotos: 7a661764d0c02980
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: AISI 304 18/10
+  dades: b00d6157d2cd8553
+  preus:
+    CP1100P1:
+    - [12.844, 22.282, 13.168, 22.604]
+    CP1100X1:
+    - [12.844, 16.059, 13.168, 16.381]
+    CP1102X1:
+    - [12.844, 8.202, 13.168, 8.524]
+    CP110402:
+    - [12.844, 11.901, 13.168, 12.224]
+    CP1104X1:
+    - [12.844, 8.599, 13.168, 8.922]
+    CP110652:
+    - [12.844, 12.308, 13.168, 12.63]
+    CP1106P1:
+    - [12.844, 17.727, 13.168, 18.049]
+    CP1106X1:
+    - [12.844, 9.006, 13.168, 9.328]
+    CP111002:
+    - [12.844, 12.714, 13.168, 13.037]
+    CP1110P1:
+    - [12.844, 18.133, 13.168, 18.455]
+    CP1110X1:
+    - [12.844, 9.412, 13.168, 9.735]
+    CP111501:
+    - [12.844, 9.827, 13.168, 10.149]
+    CP1115P1:
+    - [12.844, 18.539, 13.168, 18.862]
+    CP112001:
+    - [12.844, 10.234, 13.168, 10.556]
+    CP1120P1:
+    - [12.844, 18.946, 13.168, 19.268]
+    CP115000:
+    - [12.844, 14.382, 13.168, 14.705]
+    CP1150P1:
+    - [12.844, 20.614, 13.168, 20.936]
+    CP1200P1:
+    - [19.338, 19.801, 19.662, 20.123]
+    CP1200X1:
+    - [19.338, 13.569, 19.662, 13.892]
+    CP120201:
+    - [19.338, 8.202, 19.662, 8.524]
+    CP1204X1:
+    - [19.338, 8.599, 19.662, 8.922]
+    CP1206P1:
+    - [19.423, 15.237, 19.586, 15.56]
+    CP1206X1:
+    - [19.338, 9.006, 19.662, 9.328]
+    CP1210P1:
+    - [19.338, 15.644, 19.662, 15.966]
+    CP1210X1:
+    - [19.338, 9.412, 19.662, 9.735]
+    CP121501:
+    - [19.338, 9.827, 19.662, 10.149]
+    CP1215P1:
+    - [19.338, 16.059, 19.662, 16.381]
+    CP122001:
+    - [19.338, 10.234, 19.662, 10.556]
+    CP1220P1:
+    - [19.338, 16.465, 19.662, 16.787]
+    CP125000:
+    - [19.338, 11.901, 19.662, 12.224]
+    CP1250P1:
+    - [19.423, 18.133, 19.586, 18.455]
+    CP210201:
+    - [6.342, 8.202, 6.666, 8.524]
+    CP210401:
+    - [6.342, 8.599, 6.666, 8.922]
+    CP210402:
+    - [6.342, 11.893, 6.666, 12.215]
+    CP210651:
+    - [6.342, 9.006, 6.666, 9.328]
+    CP210652:
+    - [6.265, 12.308, 6.75, 12.63]
+    CP211001:
+    - [6.342, 9.412, 6.666, 9.735]
+    CP211002:
+    - [6.265, 12.714, 6.75, 13.037]
+    CP211501:
+    - [6.265, 9.827, 6.75, 10.149]
+    CP212001:
+    - [6.265, 10.234, 6.75, 10.556]
+    CP215000:
+    - [6.265, 14.382, 6.75, 14.705]
+    CP230000:
+    - [6.342, 26.312, 6.666, 26.634]
+    CP230201:
+    - [6.342, 20.944, 6.666, 21.266]
+    CP230401:
+    - [6.342, 21.342, 6.666, 21.664]
+    CP230651:
+    - [6.342, 21.748, 6.666, 22.071]
+    CP231001:
+    - [6.342, 22.155, 6.666, 22.477]
+    CP231501:
+    - [6.342, 22.569, 6.666, 22.892]
+    CP232001:
+    - [6.342, 22.976, 6.666, 23.298]
+    CP235000:
+    - [6.342, 24.644, 6.666, 24.966]
+- clau: 6688c56a1fd15a60
+  pagina: 22
+  tarifa: 857
+  fotos: db5e2697e18247e3
+  pestanyes:
+  - rect: [0.5, 0.499, 3.497, 2.498]
+    text: AISI 304 18/10
+  dades: 7fd7b16b18512d18
+  preus:
+    CP1300P1:
+    - [6.342, 19.098, 6.666, 19.42]
+    CP1300X1:
+    - [6.342, 12.867, 6.666, 13.189]
+    CP1304X1:
+    - [6.342, 7.897, 6.666, 8.219]
+    CP1306P1:
+    - [6.426, 14.535, 6.589, 14.857]
+    CP1306X1:
+    - [6.342, 8.303, 6.666, 8.625]
+    CP131001:
+    - [6.342, 8.71, 6.666, 9.032]
+    CP1310P1:
+    - [6.426, 14.941, 6.589, 15.263]
+    CP131501:
+    - [6.342, 9.116, 6.666, 9.438]
+    CP1315P1:
+    - [6.426, 15.347, 6.589, 15.67]
+    CP132001:
+    - [6.342, 9.531, 6.666, 9.853]
+    CP1320P1:
+    - [6.342, 15.762, 6.666, 16.085]
+    CP135000:
+    - [6.342, 11.199, 6.666, 11.521]
+    CP1350P1:
+    - [6.426, 17.43, 6.589, 17.753]
+    CP1400P1:
+    - [12.929, 18.285, 13.092, 18.608]
+    CP1400X1:
+    - [12.844, 12.46, 13.168, 12.783]
+    CP1406P1:
+    - [12.929, 14.128, 13.092, 14.451]
+    CP1406X1:
+    - [12.844, 7.897, 13.168, 8.219]
+    CP141001:
+    - [12.844, 8.303, 13.168, 8.625]
+    CP1410P1:
+    - [12.929, 14.535, 13.092, 14.857]
+    CP141501:
+    - [12.844, 8.718, 13.168, 9.04]
+    CP1415P1:
+    - [12.929, 14.949, 13.092, 15.272]
+    CP142001:
+    - [12.844, 9.124, 13.168, 9.447]
+    CP145000:
+    - [12.844, 10.792, 13.168, 11.115]
+    CP1450P1:
+    - [12.929, 16.617, 13.092, 16.94]
+    CP160000:
+    - [19.338, 10.792, 19.662, 11.115]
+    CP1600P1:
+    - [19.423, 14.949, 19.586, 15.272]
+    CP160651:
+    - [19.338, 7.897, 19.662, 8.219]
+    CP1606P1:
+    - [19.423, 12.46, 19.586, 12.783]
+    CP161001:
+    - [19.338, 8.303, 19.662, 8.625]
+    CP1610P1:
+    - [19.423, 12.867, 19.586, 13.189]
+    CP161501:
+    - [19.338, 8.718, 19.662, 9.04]
+    CP1615P1:
+    - [19.423, 13.282, 19.586, 13.604]
+    CP162001:
+    - [19.338, 9.124, 19.662, 9.447]
+    CP190000:
+    - [19.338, 23.865, 19.662, 24.187]
+    CP1900P1:
+    - [19.423, 27.616, 19.586, 27.938]
+    CP190651:
+    - [19.338, 21.791, 19.662, 22.113]
+    CP1906P1:
+    - [19.423, 25.533, 19.586, 25.855]
+    CP191001:
+    - [19.338, 22.197, 19.662, 22.519]
+    CP1910P1:
+    - [19.423, 25.948, 19.586, 26.27]
+    SEPAGN11:
+    - [6.672, 27.209, 6.996, 27.532]
+    SEPAGN13:
+    - [6.756, 27.616, 6.92, 27.938]
+- clau: bcda461150f3de03
+  pagina: 23
+  tarifa: 858
+  fotos: 9e8a766f1892b573
+  dades: 2d86aa7902327a31
+  preus:
+    '17238400':
+    - [14.512, 27.565, 14.997, 27.887]
+    '31040020':
+    - [19.372, 17.862, 19.857, 18.184]
+    '33040020':
+    - [19.372, 18.472, 19.857, 18.794]
+    4A000ATP:
+    - [14.512, 8.735, 14.997, 9.057]
+    4A000BTP:
+    - [14.512, 9.345, 14.997, 9.667]
+    4A000FCC:
+    - [9.627, 17.862, 10.111, 18.184]
+- {clau: condicions, pagina: 24, tarifa: 860, fotos: '', dades: 76b1f798f812ab50}

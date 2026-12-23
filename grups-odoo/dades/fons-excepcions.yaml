@@ -1,0 +1,37 @@
+# Excepcions de scripts/fons_original.py (pàgines de la tarifa publicada que fan de fons). «Pàgina» = número de pàgina de la tarifa publicada.
+# canvis: codis mal escrits a la tarifa publicada -> el d'Odoo (el text es torna a escriure).
+canvis:
+  321276E55: 32127E55      # G6: etiqueta amb una xifra de més
+  '52401097': '52401094'   # G8: quadre de mides, la taula diu 1094
+  '52401025': '52401021'
+  3107PP30: 3107PP35       # G10: 3500 mm, la taula diu 3107PP35
+  14AE5052: 14AE5050       # G12: la taula diu 5050
+  '36232313': '36252313'   # G5: a Odoo és 36252313
+  4A000806: A4000806       # G4: a Odoo és A4000806
+  16361UER: 16061UER       # G13: a Odoo és 16061UER
+  # G12 vitrines mostrador (p. 532-533): la publicada imprimeix el codi d'un altre article (925x700x1420, no a la venda) amb les mides i el preu d'aquests
+  '13819660': '13005211'
+  '13029660': '13205211'
+  '13834190': '13405211'
+  '13229660': '13494211'
+  '13429660': '13794211'
+  '13054190': '13894211'
+# esborra: trossos (cm) de la pàgina publicada amb un article que ja no és al catàleg (la foto i la seva etiqueta).
+esborra:
+  385: [[7.25, 9.33, 13.7, 9.95], [11.0, 4.6, 12.9, 5.95]]      # G9 4A031771 (fila de la taula i foto 3)
+  655: [[8.78, 14.0, 20.25, 14.45], [0.7, 26.58, 8.72, 27.2]]   # G13 908107 i 928107 (files de la taula)
+  855: [[7.0, 14.5, 20.0, 23.8]]      # G16 30420G08
+# admesos: codis de la zona de fotos que no són al catàleg però hi poden sortir.
+admesos: [121062RM, 15EV8006]         # G14: text amagat sota l'etiqueta bona (101062RM); G12: model que cita la taula d'accessoris
+# taula_publicada: pàgines de producte que conserven la taula publicada (com els accessoris), perquè hi té dibuixos a dins; els preus, d'Odoo.
+taula_publicada: [414, 811]           # G10 protecció contra incendis: esquemes mural / central; G15 panells: quatre colors per fila
+# preu_compartit: pàgines on un sol preu val per a tots els codis de la fila (G15: un color per columna). Si a Odoo els preus de la fila divergeixen, surt la generada.
+preu_compartit: [811]
+# fora: pàgines publicades que no s'han de fer servir -> motiu
+fora: {}
+# condicions: grup -> pàgina publicada de les condicions de venda, quan la del mateix grup té una línia tallada
+condicions: {7: 340, 9: 340}
+# sostre: cm on comença la taula publicada, quan a sobre la capçalera hi ha ratlles que no en són
+sostre: {403: 22.93}
+# files_noves: articles que no surten a la publicada i s'afegeixen a una taula seva (la taula creix cap amunt; cal espai lliure a sobre)
+files_noves: {254: [49205TA0, 49205TA5], 255: [4920H6R0, 4920H6R5]}
