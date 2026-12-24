@@ -369,7 +369,7 @@ def peu(ctx, p, num_pag):
         ull = next((i for i in pe.get('icones', []) if 'icona-ull' in i), 'assets/peu-icona-ull.png')
         q = pe.get('pos') or {}
         est = f' style="left:{q["x"]}cm;width:{q["w"]}cm"' if q.get('w') else ''
-        petit = ' style="font-size:7pt"' if len(pgs) > 9 else ''   # amb tres o quatre pàgines el títol no hi cap
+        petit = ' style="font-size:6pt"' if len(pgs) > 9 else ''   # amb tres o quatre pàgines el títol no hi cap
         enll = (f'<div class="peu-enllac"{est}><span class="ull">{img(ull)}</span>'
                 f'<div><span class="pg">G{ctx.grup} P.{pgs}</span> <span class="nm"{petit}>{E(t.get("es", ""))}</span>'
                 f'<div class="idi"><span class="lt">E</span>{E(t.get("en", ""))} <span class="lt">F</span>{E(t.get("fr", ""))}</div></div></div>')
