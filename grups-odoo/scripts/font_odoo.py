@@ -796,8 +796,16 @@ class Constructor:
                     a, b = t['enllac_pagines'][0], t['enllac_pagines'][-1]
                     en_card = [i2 for i2 in items if i2['pl'] and i2['pl']['tipus'] == 'producte' and a <= pagen[i2['clau']] <= b]
                     primer = mapa[en_card[0]['clau']][0]
-                    ultim = b if b in gen_n else mapa[en_card[-1]['clau']][-1]
+                    if self.grup == 11:      # la numeració de l'edició nova del G11 no quadra amb les targetes: fins a l'última pàgina de producte seguida
+                        j = next(i for i, i2 in enumerate(items) if i2 is en_card[0])
+                        def dins(i): return i < len(items) and any(items[i] is i2 for i2 in en_card)
+                        while dins(j + 1) or dins(j + 2): j += 1 if dins(j + 1) else 2      # una família d'una altra targeta entremig (l'ordre d'Odoo) no talla el tram
+                        ultim = mapa[items[j]['clau']][-1]
+                    else: ultim = b if b in gen_n else mapa[en_card[-1]['clau']][-1]
                     t2 = copy.deepcopy(t); t2['enllac_pagines'] = list(dict.fromkeys([primer, ultim])); t2['_pi'] = pi
+                    for k_, (c_, falta, *fitxer) in ((U.corr('index_fotos', self.grup) or {}).get(f'{a}/{b}') or {}).items():      # foto d'un article que encara no és al catàleg
+                        foto_ = fitxer[0] if fitxer else self.img_cat.get(c_)
+                        if falta not in marcats and c_ in marcats and foto_: t2['fotos'][k_] = dict(t2['fotos'][k_], asset=foto_, ajust='contain')
                     retalla_fotos(t2)
                     cards.append(t2)
             else:

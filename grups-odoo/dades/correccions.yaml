@@ -17,6 +17,13 @@
 #  peu_pagines       «gN» -> {id de pàgina: [n de les pàgines]}: a quines pàgines de característiques envia el requadre «Pàg.» del peu, quan la dada d'origen s'equivoca
 peu_pagines:
   g11: {p31: [28, 29], 'p45:2': [48], p49: [50, 51]}      # l'edició nova hi porta els números d'altres sèries; «p45:2» és la segona part de la p45 (sèrie 5): la primera (sèrie 2) ja va bé
+#  index_fotos       «gN» -> {targeta de l'índex a gN.yaml: {foto: [article que hi surt, article que falta, fitxer si a Odoo no té foto]}}: mentre «article que falta» no sigui al catàleg, la foto de la tarifa (d'un producte que no hi és) es canvia per la d'un que sí
+index_fotos:
+  g11:
+    40/74: {2: [78600G13, 7H0011PA]}
+    105/130: {0: ['73608409', 7FT209NA], 1: ['71692409', 7FT209NA], 2: ['70692409', 7FT209NA]}
+    131/149: {1: ['78810609', 7FT209NA], 2: [7569240C, 70704XNC]}
+    150/181: {0: ['79880609', '79056909', assets/g11/index-79880609.jpg], 1: ['72774109', 700085RQ], 2: ['73774109', '74541119']}
 faltes_text:
   ACCESSORIOS: ACCESORIOS
   Accessorios: Accesorios

@@ -10,7 +10,7 @@
   python3 scripts/renderitza.py --grup 3 --idioma en     # noms de columna a les capçaleres en anglès (es|en|fr)
   python3 scripts/renderitza.py --grup 3 --data 2026/10  # força la data d'edició (defecte: mes de l'última modificació de les dades del grup a Odoo)
 """
-import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, types
+import argparse, copy, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, types
 from urllib.parse import unquote
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -1122,7 +1122,7 @@ def pagina_portada(ctx, p, n):
     if len(tc) == 1:        # G3-G5, G7, G8, G11, G14, G15: les 4 línies (ES, E, F, D) arriben en un sol text: «CATÁLOGO / TARIFA E CATALOG / PRICE LIST F ...» (o separades per □)
         pt_ = re.split(r'\s+(?:□|E|F|D)\s+(?=[A-ZÁÉÍÓÚ])', tc['es'])
         if len(pt_) == 4: tc = dict(zip(('es', 'en', 'fr', 'de'), [x.strip() for x in pt_]))
-    h += '<div class="cat-tit"><div class="e0">' + E(tc['es']) + '</div>' + ''.join(f'<div><span class="lt lt-o">{l[0].upper()}</span>{E(tc[l])}</div>' for l in ('en', 'fr', 'de') if l in tc) + '</div>'
+    h += '<div class="cat-tit"><div class="e0">' + E(tc['es']) + '</div>' + ''.join(f'<div><span class="lt lt-o">{l[0].upper()}</span>{E(tc[l])}</div>' for l in ('en', 'fr', 'de') if l in tc and (l != 'de' or AMB_DE)) + '</div>'
     return h + '</div>'
 
 
@@ -1164,8 +1164,9 @@ FRANJA_ORIGINAL = {
 }
 
 
-def franja_original(grup):
+def franja_original(grup, abatidors=True):
     mida, linies = FRANJA_ORIGINAL[grup]
+    if grup == 11 and not abatidors: linies = [(linies[0][0], 1.3) + linies[0][2:]]      # cap abatidor al catàleg: la franja no n'anuncia
     cm = mida * 2.54 / 72
     svg = '<svg style="position:absolute;left:0;top:0;overflow:visible" width="4cm" height="29.7cm" viewBox="0 0 4 29.7">'
     for text, x, y0, y1 in linies:
@@ -1194,7 +1195,7 @@ def pagina_index(ctx, p, n):
     if len(bl) == 2 and len(toks) == 3:
         h += franja_dos_logos(bl, toks)
     elif ctx.grup in FRANJA_ORIGINAL:
-        h += franja_original(ctx.grup)
+        h += franja_original(ctx.grup, any('ABATIDOR' in str(U.trio_titol((q.get('capcalera') or {}).get('titol') or {}).get('es')).upper() for q in ctx.pagines if q['tipus'] == 'producte'))
     elif linies:
         llarg = max(len(x) for x in linies)
         h += f'<div class="vt" style="font-size:{max(18, min(34, 50 * 18 / llarg)):.1f}pt;line-height:1.1">' + '<br>'.join(E(x) for x in linies) + '</div>'
@@ -1932,6 +1933,9 @@ def pagina_condicions(ctx, p, n):
 
 def pagina_contraportada(ctx, p, n):
     t = p['capcalera_text']
+    parts = re.split(r'\s+(?:□|E|F|D)\s+(?=[A-Z])', t['es'])
+    if len(parts) == 4: t = dict(zip(('es', 'en', 'fr', 'de'), [x.strip() for x in parts]))      # les quatre llengües en un sol text
+    if not AMB_DE: t = {k: v for k, v in t.items() if k != 'de'}
     h = '<div class="page contra">' + img(p['imatges'][0]['asset'], 'full')
     h += '<div class="contra-bar">' + E(t['es']) + ''.join(f' <span class="lt">{l[0].upper()}</span> {E(t[l])}' for l in ('en', 'fr', 'de') if l in t) + '</div></div>'
     return h
@@ -1978,6 +1982,41 @@ def afegeix_originals(pagines, grup, preus_odoo, avisos):
         out.insert(i, {'n': n_, 'id': f'original-{e["font"]}', 'tipus': 'contraportada' if e.get('sense_peu') else 'pagina_original', '_original': src,
                        'capcalera': {'titol': {'es': e['titol']}}, 'capcalera_text': {'es': ''}, 'imatges': [{'asset': None}], '_preus_lloc': e.get('preus_lloc'), '_substitueix_odoo_id': oid})
     return out
+
+
+def amaga_sense_producte(pagines, font, grup, marcats, avisos):
+    """Treu les pàgines de característiques de famílies que no tenen cap article al catàleg. Regla: a la tarifa d'origen (gN.yaml) hi ha pàgines de
+    producte que hi envien (requadre «Pàg.» del peu) i cap article d'aquelles pàgines no està marcat a Odoo. Quan se'n marca un, la pàgina torna sola.
+    Una pàgina on no envia cap producte (construcció general, fotos, simbologia, condicions, accessoris) no s'amaga mai.
+    Torna (pàgines, claus de diapositiva de les amagades); abans fixa la clau de cada pàgina, perquè amagar-ne una no desplaci les altres."""
+    for p, c in zip(pagines, clau_pagines_slides(types.SimpleNamespace(pagines=pagines))): p['_clau'] = c
+    corr = U.corr('peu_pagines', grup) or {}
+    def envia(p): return {n for k, v in corr.items() if k.split(':')[0] == p.get('id') for n in v} or set((p.get('peu_enllac') or {}).get('pagines') or [])
+    def codis(p): return ({r_['cel_les'].get('codi') for t in p.get('taules') or [] for r_ in t.get('files') or []} | set(p.get('_preus') or {})) - {None}
+    fonts = {}
+    for p in font:
+        if p['tipus'] in ('producte', 'accessoris'):
+            for n in envia(p): fonts.setdefault(n, set()).update(codis(p) & marcats)
+    enviades = {n for p in pagines if p['tipus'] in ('producte', 'accessoris') for n in envia(p)}
+    out, amagades = [], []
+    for i, p in enumerate(pagines, 1):
+        if p['tipus'] == 'informacio_general' and p['n'] in fonts and p['n'] not in enviades:
+            if not fonts[p['n']]: amagades.append((i, p)); continue
+            for q in pagines:      # l'article surt a la taula d'una altra família: el peu d'aquella pàgina també hi ha d'enviar
+                if codis(q) & fonts[p['n']] and q.get('peu_enllac'): q['peu_enllac'] = dict(q['peu_enllac'], pagines=q['peu_enllac']['pagines'] + [p['n']])
+        out.append(p)
+    if amagades: avisos.append(f'{len(amagades)} pàgines de característiques amagades (cap article marcat al catàleg): ' + ', '.join(f'{i} ({p["id"]})' for i, p in amagades))
+    return out, [p['_clau'] for _, p in amagades]
+
+
+def barra_accessoris(pagines, font):
+    """Barra «ACCESORIOS» de l'índex quan els accessoris són pàgines de la tarifa afegides senceres (G11): l'índex automàtic no les veu."""
+    acc = [p['n'] for p in pagines if p.get('_original') and U.net(p['capcalera']['titol']['es']).upper().startswith('ACCES')]
+    idx = [p for p in pagines if p['tipus'] == 'index_grup']
+    barra = next((t for p in font if p['tipus'] == 'index_grup' for t in p['targetes'] if 'ACCES' in str((t.get('etiqueta') or {}).get('es')).upper()), None)
+    if not acc or not idx or not barra or any(t.get('etiqueta') for p in idx for t in p['targetes']): return
+    tg = idx[-1]['targetes']
+    tg.append(dict(copy.deepcopy(barra), enllac_pagines=list(dict.fromkeys([acc[0], acc[-1]])), pos=dict(barra['pos'], x=tg[-1]['pos']['x'], w=tg[-1]['pos']['w'], y=round(tg[-1]['pos']['y'] + 7.24, 3)), fotos=[]))
 
 
 # ----------------------------------------------------------------------------- fons de la tarifa publicada (scripts/fons_original.py)
@@ -2459,6 +2498,7 @@ def baixa_slide(sid, ctx, pag):
 
 def clau_pagines_slides(ctx):
     """Per cada pàgina renderitzada del grup: «<id Odoo>:<k>» (k = ordre dins del mateix registre d'Odoo) o None si no ve d'una pàgina d'Odoo."""
+    if any('_clau' in p for p in ctx.pagines): return [p.get('_clau') for p in ctx.pagines]      # ja fixades (amaga_sense_producte)
     visites, claus = {}, []
     for p in ctx.pagines:
         oid = p.get('_odoo_id')
@@ -2743,6 +2783,24 @@ def clau_simbol(t):
     return re.sub(r'tti|ti|tt|[^a-zø0-9]', '', t.lower())
 
 
+def treu_alemany_simbologia(src, num, dst):
+    """Treu les línies «D» de la simbologia publicada (la del G9 és l'única de G2-G16 que en porta). Escriu «dst» i torna True si n'hi havia."""
+    import fitz
+    with fitz.open(src) as d:
+        out = fitz.open(); out.insert_pdf(d, from_page=num, to_page=num, links=False, annots=False)
+    pg = out[0]; rs = []
+    spans = [s for b in pg.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans'] if s['text'].strip()]
+    for m in spans:
+        if 'gamekeys' not in m['font'].lower() or m['text'].strip() != 'D': continue
+        y = (m['bbox'][1] + m['bbox'][3]) / 2
+        rs += [fitz.Rect(s['bbox']) for s in spans if s['bbox'][1] < y < s['bbox'][3] and (s is m or -2 < s['bbox'][0] - m['bbox'][2] < 12)]
+    for r in rs: pg.add_redact_annot(r + (0, r.height * .25, 0, -r.height * .25), fill=False)      # prima: que no toqui la línia de sobre
+    if rs:
+        pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE); out.save(dst, garbage=3, deflate=True)
+    out.close()
+    return bool(rs)
+
+
 def refes_capcalera_simbologia(src, num, dst):
     """Capçalera de la simbologia original amb E i F i sense D (G2-G16): a sota de la F no hi cap una línia més, i la D quedava a la dreta de
     «SYMBOLS» (Alex 18/12, G2 p16). Es treuen les línies E/F del PDF i es tornen a escriure E, F i D en tres línies més juntes, com la del G1.
@@ -2971,7 +3029,7 @@ def posa_pagines_slides(ctx, pdf):
     for k, sid in brut.items():
         if isinstance(k, str) and ':' in k:
             if k in clau_de: mapa[clau_de.index(k) + 1] = sid
-            else: ctx.avisos.append(f'diapositiva {sid} (clau {k}): aquesta pàgina d\'Odoo ja no existeix al catàleg; no es fa servir')
+            elif k not in ctx.d.get('claus_amagades', ()): ctx.avisos.append(f'diapositiva {sid} (clau {k}): aquesta pàgina d\'Odoo ja no existeix al catàleg; no es fa servir')
         else: mapa[int(k)] = sid
     if OPC['llegenda'] == 'original':       # simbologia = la pàgina de la tarifa publicada (assets/simbologia-original/gN.pdf, vectorial); el peu el posa el generador al damunt
         orig = os.path.join(ROOT, 'assets', 'simbologia-original', f'g{ctx.grup}.pdf')
@@ -3036,8 +3094,11 @@ def posa_pagines_slides(ctx, pdf):
         ctx.avisos[:] = [a for a in ctx.avisos if not a.startswith(f'p{pag}: capçalera sense alemany')]      # eren de la pàgina generada que se substitueix
         if clau_de[pag - 1] not in ctx.originals and not str(sid).startswith('file:'):
             registre = str(clau_de[pag - 1]).split(':')[0]
-            refet = refes_capcalera(ctx, q, src, num_src, cap_n, pag, sum(str(c).split(':')[0] == registre for c in clau_de) <= 2)
+            refet = refes_capcalera(ctx, q, src, num_src, cap_n, pag, sum(str(c).split(':')[0] == registre for c in clau_de + ctx.d.get('claus_amagades', [])) <= 2)
         if refet is not None: src, num_src, extra[pag] = cap_n, '1', refet
+        if q['tipus'] == 'simbologia' and not AMB_DE:
+            nd = pdf + f'.nod{pag}.pdf'
+            if treu_alemany_simbologia(src, int(num_src) - 1, nd): src, num_src = nd, '1'
         if q['tipus'] == 'simbologia' and pag not in extra:
             cap_s = pdf + f'.caps{pag}.pdf'
             h_s = refes_capcalera_simbologia(src, int(num_src) - 1, cap_s)
@@ -3089,6 +3150,15 @@ def treu_text_tapat(pdf):
     if fets: print(f'text tapat tret a {len(fets)} pàgines')
 
 
+def treu_alemany_portada(pg):
+    """Treu de la portada publicada la línia «D KATALOG / PREISLISTE», amb el requadre de la D."""
+    import fitz
+    for r in pg.search_for('KATALOG / PREISLISTE'):
+        m = r.height * .12
+        pg.add_redact_annot(fitz.Rect(r.x0 - 24, r.y0 + m, r.x1 + 4, r.y1 + m), fill=False)
+    pg.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)
+
+
 def aplica_pegats(ctx, pdf):
     """Trossos de la tarifa original (dades/pegats-original.yaml) enganxats damunt les pàgines del grup: es pinta de blanc el rectangle i s'hi
     posa el mateix rectangle de la pàgina original (vectorial, fitz.show_pdf_page). «sencera» substitueix tota la pàgina (portada) i «segell»
@@ -3116,6 +3186,7 @@ def aplica_pegats(ctx, pdf):
             if i is None:
                 ctx.avisos.append(f'pegat {k}: cap pàgina amb aquest títol; no es fa servir'); continue
             if ctx.pagines[i].get('_fons') is not None: continue      # ja porta la pàgina publicada de fons
+        elif str(k) in ctx.d.get('claus_amagades', ()): continue
         elif str(k) not in clau_de:
             ctx.avisos.append(f'pegat {k}: aquesta pàgina d\'Odoo ja no és al catàleg; no es fa servir'); continue
         else: i = clau_de.index(str(k))
@@ -3148,6 +3219,7 @@ def aplica_pegats(ctx, pdf):
             if pg_cfg.get('sencera') or pg_cfg.get('pags') or baix <= PEU_LIM or y <= PEU_CAP: return y
             return min(PEU_LIM, PEU_CAP + (y - PEU_CAP) * (PEU_LIM - PEU_CAP) / (baix - PEU_CAP))
         src = fitz.open(src_p)
+        if str(k) == 'portada' and not AMB_DE: treu_alemany_portada(src[0])
         if pg_cfg.get('sencera'):
             pg.draw_rect(pg.rect, color=None, fill=(1, 1, 1), overlay=True)
             pg.show_pdf_page(pg.rect, src, 0)
@@ -3215,6 +3287,9 @@ def prepara(a):
     preus = dict(estat.get('preus_originals') or {}, **preus)      # també els articles que surten sense estar marcats per al catàleg
     d2['pagines'] = aplica_fons(d2['pagines'], grup, avisos, preus)
     d2['pagines'] = afegeix_originals(d2['pagines'], grup, estat.get('preus_originals') or {}, avisos)
+    font_pag = U.carrega_dades(grup)['pagines']
+    d2['pagines'], d2['claus_amagades'] = amaga_sense_producte(d2['pagines'], font_pag, grup, {p['default_code'] for p in estat['productes']}, avisos)
+    barra_accessoris(d2['pagines'], font_pag)
     data, origen = a.data, 'forçada (--data)'
     if not data and estat.get('data_edicio_auto'): data, origen = estat['data_edicio_auto'], "última modificació de les dades del grup a Odoo"
     if not data: data, origen = dades['grup']['data_edicio'], f'la del .pub (gN.yaml): {"estat sense write_date" if (a.estat or a.cache_estat) else "Odoo no en dóna"}'

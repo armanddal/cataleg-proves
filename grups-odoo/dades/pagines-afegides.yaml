@@ -15,6 +15,9 @@ totes:
   - {font: contraportada-catalegs.pdf, despres_de: final, titol: SOLICITE CATALOGO, sense_peu: true, si_falta_contraportada: true}
 1:
   - {font: contraportada-catalegs-de.pdf, despres_de: final, titol: SOLICITE CATALOGO, sense_peu: true, si_falta_contraportada: true}
+# G6: la contraportada d'Odoo és una imatge sencera amb l'alemany dins.
+6:
+  - {font: contraportada-catalegs.pdf, substitueix: p41, empremta: '03d9cee2ed93d6b2', titol: SOLICITE CATALOGO, sense_peu: true}
 # Accessoris del G11 (tarifa publicada p. 492-494), amb els preus d'Odoo. PI230600 (llauna d'alumini) no és a Odoo: preu en blanc.
 11:
   - {font: g11-edicio-nova-p35.pdf, substitueix: p35, empremta: '66ff12600ce13bd5', titol: RESERVAS FRÍAS DE CONSERVACIÓN CON CAJONES}
