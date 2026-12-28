@@ -16,10 +16,13 @@ canvis:
   '13429660': '13794211'
   '13054190': '13894211'
 # etiquetes: {pàgina: {codi de l'etiqueta d'una foto: el bo}}; la taula no es toca. G12 p. 72: la foto grisa portava els codis de les vermelles i al revés
+# p. 244 (G6 cistells de marmita): la fila «300 l, pack 2» portava el codi d'una graella del G8 i el client la treu (25/12); les dues de sota pugen una fila i s'esborra l'última
 etiquetes:
+  244: {4A021009: 4A051009, 4A051009: 4A061009}
   569: {24P52159: 24P55159, 24P53199: 24P56199, 24P54249: 24P57249, 24P55159: 24P52159, 24P56199: 24P53199, 24P57249: 24P54249}
 # esborra: trossos (cm) de la pàgina publicada amb un article que ja no és al catàleg (la foto i la seva etiqueta).
 esborra:
+  244: [[0.6, 22.18, 10.6, 22.9]]
   385: [[7.25, 9.33, 13.7, 9.95], [11.0, 4.6, 12.9, 5.95]]      # G9 4A031771 (fila de la taula i foto 3)
   855: [[7.0, 14.5, 20.0, 23.8]]      # G16 30420G08
   863: [[7.0, 12.9, 20.4, 24.4], [0.5, 26.99, 20.5, 27.8]]      # G11 edició nova p. 85: 7RA39MRC (foto i fila), que no és a Odoo
@@ -44,6 +47,7 @@ taula_odoo: [103, 104]
 # valors: {pàgina: {codi: {xifra publicada: xifra d'Odoo}}}. Xifres que l'Odoo real (camp i nom de l'article) diu diferents que la publicada, sense que es vegi
 # clar que sigui un error d'Odoo: mana Odoo i s'escriuen a la taula publicada. Llista per revisar amb el client.
 valors:
+  244: {4A051009: {2: 4}, 4A061009: {300: 500}}
   117: {'36371317': {87: 90}, '36471317': {87: 89}, '36571317': {87: 84}, '36671317': {87: 90}, '36412617': {87: 84}, '36512617': {87: 83}, '36612617': {87: 91}, '36712617': {87: 85}}
   168: {'34422613': {85: 72}}
   226: {18V03300: {1290x1240x940: 1320x1330x940}, 18V03400: {1290x1240x1070: 1320x1330x1070}, 18V03500: {1290x1240x1180: 1320x1330x1180}}
