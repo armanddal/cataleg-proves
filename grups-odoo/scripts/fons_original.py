@@ -189,16 +189,18 @@ def linies_alemany(pg, zona_fora):
     return out
 
 
-def corregeix(doc, canvis):
-    """Codis mal escrits a la tarifa publicada: s'esborren i es tornen a escriure bé, amb la mateixa mida."""
+def corregeix(doc, canvis, etiquetes=False):
+    """Codis mal escrits a la tarifa publicada: s'esborren i es tornen a escriure bé, amb la mateixa mida.
+    etiquetes: només el de més amunt de la pàgina (l'etiqueta de la foto), no el de la taula."""
     for pg in doc:
         ws = [w for w in pg.get_text('words') if w[4] in canvis]
+        if etiquetes: ws = [w for w in ws if w[1] < min(x[1] for x in ws if x[4] == w[4]) + 2]
         if not ws: continue
         for w in ws: pg.add_redact_annot(pymupdf.Rect(w[0], w[1] + 1, w[2], w[3] - 1), fill=False)
         pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
         for w in ws:
             t = canvis[w[4]]; fs = (w[3] - w[1]) * .78; a = pymupdf.get_text_length(t[:4], 'hebo', fs); b = pymupdf.get_text_length(t[4:], 'helv', fs)
-            k = min(1, (w[2] - w[0] + 2) / (a + b)); fs *= k; y = w[3] - (w[3] - w[1]) * .24; x = (w[0] + w[2]) / 2 - (a + b) * k / 2
+            k = (w[2] - w[0]) / (a + b) if etiquetes else min(1, (w[2] - w[0] + 2) / (a + b)); fs *= k; y = w[3] - (w[3] - w[1]) * .24; x = (w[0] + w[2]) / 2 - (a + b) * k / 2
             pg.insert_text((x, y), t[:4], fontsize=fs, fontname='hebo'); pg.insert_text((x + a * k, y), t[4:], fontsize=fs, fontname='helv')
 
 
@@ -230,6 +232,7 @@ def main():
         with pymupdf.open(os.path.join(ROOT, 'assets', 'pagines-originals', font)) as d_:
             n0 = len(viu); viu.insert_pdf(d_, links=False, annots=False); gr[g] = list(range(n0, len(viu))) + gr[g]
     corregeix(viu, {str(k): str(v) for k, v in (exc.get('canvis') or {}).items()})
+    for n, cc in (exc.get('etiquetes') or {}).items(): corregeix([viu[n - 1]], {str(k): str(v) for k, v in cc.items()}, True)
     for n, rr in (exc.get('esborra') or {}).items():
         for q in rr: viu[n - 1].add_redact_annot(pymupdf.Rect([v * CM for v in q]), fill=(1, 1, 1))
         viu[n - 1].apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_PIXELS, graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)

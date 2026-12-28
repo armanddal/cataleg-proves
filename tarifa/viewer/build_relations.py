@@ -28,8 +28,8 @@ OUT  = os.path.join(HERE, 'relations.json')
 
 GROUPS_IN_SCOPE = (2, 3, 4)   # G03, G04, G05 (0-indexed)
 
-# Famílies excloses de les relacions: productes d'un ALTRE proveïdor (Casta)
-# dins d'un grup que és majoritàriament Tecnoinox — els suports solts del grup
+# Famílies excloses de les relacions: productes d'una altra sèrie
+# dins del mateix grup — els suports solts del grup
 # NO hi encaixen i no es poden muntar/desmuntar (confirmat per Sergi, 2026-07).
 # Si es detecten més casos (p.ex. algunes planxes), afegir el prefix aquí.
 EXCLUDE_FAMILY_PREFIXES = ('WOK',)

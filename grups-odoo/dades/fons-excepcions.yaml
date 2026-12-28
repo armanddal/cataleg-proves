@@ -7,7 +7,6 @@ canvis:
   3107PP30: 3107PP35       # G10: 3500 mm, la taula diu 3107PP35
   14AE5052: 14AE5050       # G12: la taula diu 5050
   '36232313': '36252313'   # G5: a Odoo és 36252313
-  4A000806: A4000806       # G4: a Odoo és A4000806
   16361UER: 16061UER       # G13: a Odoo és 16061UER
   # G12 vitrines mostrador (p. 532-533): la publicada imprimeix el codi d'un altre article (925x700x1420, no a la venda) amb les mides i el preu d'aquests
   '13819660': '13005211'
@@ -16,6 +15,9 @@ canvis:
   '13229660': '13494211'
   '13429660': '13794211'
   '13054190': '13894211'
+# etiquetes: {pàgina: {codi de l'etiqueta d'una foto: el bo}}; la taula no es toca. G12 p. 72: la foto grisa portava els codis de les vermelles i al revés
+etiquetes:
+  569: {24P52159: 24P55159, 24P53199: 24P56199, 24P54249: 24P57249, 24P55159: 24P52159, 24P56199: 24P53199, 24P57249: 24P54249}
 # esborra: trossos (cm) de la pàgina publicada amb un article que ja no és al catàleg (la foto i la seva etiqueta).
 esborra:
   385: [[7.25, 9.33, 13.7, 9.95], [11.0, 4.6, 12.9, 5.95]]      # G9 4A031771 (fila de la taula i foto 3)
@@ -54,6 +56,9 @@ valors:
   456: {7CFN0063: {'0,27': '0,275'}}
   472: {'77020609': {1200x720x2070: 1400x720x2070}}
   485: {7556006F: {96: 110}}
+  # vitrines de pastisseria: m² d'exposició de la tarifa del fabricant (la publicada porta els de la vitrina normal; client, 25/12)
+  568: {24P37159: {'1,15': '1,44'}, 24P38199: {'1,54': '1,92'}, 24P39249: {'1,92': '2,40'}, 24P40159: {'1,29': '1,44'}, 24P41199: {'1,72': '1,92'}, 24P42249: {'2,15': '2,40'}}
+  569: {24P49159: {'1,15': '1,44'}, 24P50199: {'1,54': '1,92'}, 24P51249: {'1,92': '2,40'}, 24P55159: {'1,29': '1,44'}, 24P56199: {'1,72': '1,92'}, 24P57249: {'2,15': '2,40'}}
   600: {'24600258': {53: 43}}
   738: {111326FC: {1100x610x500: 1100x610x510}, 111426FC: {1430x610x500: 1430x610x510}, 111526FC: {1760x610x500: 1760x610x510},
         111320FC: {1100x610x115: 1100x610x130}, 111420FC: {1430x610x115: 1430x610x130}, 111520FC: {1760x610x115: 1760x610x130}}
