@@ -101,19 +101,24 @@ def valors_diferents(taules, paraules, rects):
     """Valors de les taules d'Odoo que no surten a la fila del seu codi a la pàgina publicada, paraula per paraula (sense els requadres E / F ni els números).
     Les xifres han de ser a la fila; les paraules, a la taula (la publicada parteix textos en files o els posa a la capçalera)."""
     net = lambda x: str(x).upper().replace('×', 'X'); out = []
+    codi = lambda p: CODI.match(p) and not re.match(r'\d+(X\d+)+$', p)      # «176X325X40» és una mida
     for t in taules:
         for r in t['files']:
             for suf in ('', '_2', '_3', '_4'):
                 c = r['cel_les'].get('codi' + suf); w0 = next((w for w in paraules if w[4] == c and any(abs(centre(n).y - centre(w).y) < 5 and n[0] > w[2] for n in paraules)), None)
                 if not c or not w0: continue
-                fila = ''.join(net(w[4]) for w in paraules if abs(centre(w).y - centre(w0).y) < 14)
-                quadre = next((q for q in rects if centre(w0) in q), None); tot = ''.join(net(w[4]) for w in paraules if quadre and centre(w) in quadre)
+                quadre = next((q for q in rects if centre(w0) in q), None)
+                # sense els codis («400» és dins de 4005000P) ni la taula del costat; una xifra ha de ser-hi sencera
+                mots = [net(w[4]) for w in paraules if abs(centre(w).y - centre(w0).y) < 14 and not codi(net(w[4])) and (not quadre or centre(w) in quadre)]
+                codis_f = ' '.join(net(w[4]) for w in paraules if abs(centre(w).y - centre(w0).y) < 14 and codi(net(w[4])))      # columnes que són llistes de codis
+                fila = ''.join(mots); hi_es = lambda p: p in codis_f if codi(p) else any(re.search(r'(?<![\d.,])' + re.escape(p) + r'(?![\d]|[.,]\d)', m) for m in mots + [' '.join(mots)]) if re.search(r'\d', p) else p in fila
+                tot = ''.join(net(w[4]) for w in paraules if quadre and centre(w) in quadre)
                 for k, v in r['cel_les'].items():
                     if k.startswith(('codi', 'preu')) or (k[-2:] in ('_2', '_3', '_4')) != bool(suf) or (suf and not k.endswith(suf)): continue
                     v = v.get('es') if isinstance(v, dict) else v
                     if not isinstance(v, str): continue
                     ps = [p for p in re.sub(r'□ ?\d*', ' ', net(v)).split() if len(p) > 1 or p.isdigit()]
-                    if any(p not in fila and (re.search(r'\d', p) or p not in tot) for p in ps): out.append(v)
+                    if any(not hi_es(p) and (re.search(r'\d', p) or p not in tot) for p in ps): out.append(v)
     return out
 
 
@@ -302,6 +307,9 @@ def main():
                 preus, m2 = preus_pagina(par[i], cod_p, rects_p, i + 1 in (exc.get('preu_compartit') or []))
                 if preus is None: preus, m2 = preus_pagina(par[i], cod_p, [viu[i].rect], i + 1 in (exc.get('preu_compartit') or []))
                 if preus is None: no.append(f'{nom}: pàg. {i + 1}, {motiu}; {m2}'); continue
+                # aquí surt la taula publicada sencera: si Odoo diu una altra cosa s'ha de veure (i corregir a «valors»)
+                dif = valors_diferents(taules, par[i], rects)
+                if dif: print(f'    ATENCIÓ g{g} {ps[0]["n"]}: pàg. {i + 1}, es conserva la taula publicada ({motiu}) i Odoo diu: {dif[:8]}')
             assert not altres or altres <= set(preus or doble or {}), (i + 1, 'sense_marcar només val si la pàgina va en mode preus')
             de_preus = lambda pp: [r + (-1, 0, 1, 0) for rr in pp.values() for r in rr]
             zones_t = [pymupdf.Rect(r.x0 + 1, r.y0 + 1, r.x1 - 1, r.y1) for r, _ in res] if not preus else de_preus(preus)
